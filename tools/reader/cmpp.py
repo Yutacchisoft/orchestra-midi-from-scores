@@ -29,7 +29,7 @@ def load(d,a,z,ns):
     return out
 if __name__=='__main__':
     d,k,a,z=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]); names=sys.argv[5].split(','); fix=dict(tuple(map(int,q.split('='))) for q in sys.argv[6:]) # fix: 系の番号=小節数の補正
-    SY=load(d,a,z,len(names)); r_=os.environ.get('SYR'); SY=[x for q in r_.split(',') for x in SY[slice(*map(int,q.split(':')))]] if r_ else SY; R=(__import__('importlib').import_module(os.environ['MOD']).written() if os.environ.get('MOD') else perform(movements(P+f'dl_{d}/s.pdf')[k-1])); N=len(R.B); n=1; bad=[]
+    SY=load(d,a,z,len(names)); r_=os.environ.get('SYR'); SY=[x for q in r_.split(',') for x in SY[slice(*map(int,q.split(':')))]] if r_ else SY; W_=__import__('importlib').import_module(os.environ['MOD']).written if os.environ.get('MOD') else None; R=((W_(k) if W_.__code__.co_argcount else W_()) if os.environ.get('MOD') else perform(movements(P+f'dl_{d}/s.pdf')[k-1])); N=len(R.B); n=1; bad=[]
     E=defaultdict(list); clef={}
     for q in R.ev:
         p=q.part; p='Fg' if p=='Cfg' and 'Cfg' not in names else p; E[q.bar.no,p].append(q)
