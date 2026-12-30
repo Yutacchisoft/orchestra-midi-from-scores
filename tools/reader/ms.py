@@ -10,7 +10,7 @@ SM.update({0xf4be:'H4',0xf4bd:'H2',0xf4bc:'H1',0xe567:'turn'}) # Dorico の Brav
 DY={0x520:'p',0x521:'m',0x522:'f',0x524:'s',0x525:'z',0x529:'pppp',0x52a:'ppp',0x52b:'pp',0x52c:'mp',0x52d:'mf',0x52f:'ff',0x530:'fff',0x531:'ffff',0x534:'fp',0x535:'fz',0x536:'sf',0x537:'sfp',0x539:'sfz',0x53b:'sffz'}
 MUS=('Leland','Bravura','Emmentaler','MScore','Edwin')
 # Finale の Maestro（文字は Mac の並びを Latin-1 で読んだもの）
-MA={'&':'G','?':'F','B':'C','c':'c','C':'cut','#':'#','b':'b','n':'n','Ü':'x','∑':'R1','·':'R1','î':'R2','Î':'R4','ä':'R8','Å':'R16','w':'H1','ú':'H2','Ï':'H4','J':'fl1','j':'fl1','Ù':'tr','>':'acc','-':'ten','U':'fer','~':'wav'}
+MA={'&':'G','?':'F','B':'C','c':'c','C':'cut','#':'#','b':'b','n':'n','Ü':'x','∑':'R1','·':'R1','î':'R2','Î':'R4','ä':'R8','Å':'R16','w':'H1','ú':'H2','Ï':'H4','J':'fl1','j':'fl1','Ù':'tr','>':'acc','-':'ten','U':'fer','~':'wav','≈':'R16','R':'fl2','r':'fl2','!':'trem1','¾':'trem3','N':'n','A':'b','a':'#','I':'tr','i':'tr','é':'tr','^':'marc'}
 MD={'p':'p','f':'f','π':'pp','Ä':'ff','ê':'fp','F':'mf','P':'mp','S':'sf','Z':'fz'}
 # LilyPond の記号名
 EM={'clefs.G':'G','clefs.F':'F','clefs.C':'C','clefs.G_change':'G','clefs.F_change':'F','clefs.C_change':'C','accidentals.sharp':'#','accidentals.natural':'n','accidentals.flat':'b','accidentals.doublesharp':'x','accidentals.flatflat':'bb','noteheads.s0':'H1','noteheads.s1':'H2','noteheads.s2':'H4','dots.dot':'dot','rests.0':'R1','rests.1':'R2','rests.1o':'R2','rests.0o':'R1','rests.2':'R4','rests.3':'R8','rests.4':'R16','rests.5':'R32','scripts.trill':'tr','scripts.staccato':'st','scripts.ufermata':'fer','scripts.dfermata':'fer','scripts.sforzato':'acc','timesig.C44':'c','timesig.C22':'cut','flags.u3':'fl1','flags.d3':'fl1','flags.u4':'fl2','flags.d4':'fl2','flags.u5':'fl3','flags.d5':'fl3','scripts.ustaccatissimo':'wed','scripts.dstaccatissimo':'wed'}
@@ -68,7 +68,7 @@ def read_ms0(fn,pages=None):
         if sum(1 for l in LN if l[4]<.05)>.8*len(LN)>500: LN,FL=bundle(LN,FL); S0_=[0]*10
         if any(g[2]=='Maestro' and g[5]=='œ' for g in G): # 文字の番号が Mac の並びでなく字の名前で入っている Finale
             G=[tuple(g[:5])+(g[5].encode('mac_roman').decode('latin1'),)+tuple(g[6:]) if g[2]=='Maestro' and g[5] and ord(g[5])>127 else g for g in G]
-        fd=sorted((g for g in G if (g[2].startswith('feta-alphabet') and g[4]>17 or g[2]=='Maestro' and g[4]>13) and (g[5] or '') in '12345689' and g[5]),key=lambda g:(round(g[1]),g[0])) # 古い LilyPond の拍子の数字
+        fd=sorted((g for g in G if (g[2].startswith('feta-alphabet') and g[4]>17 or g[2]=='Maestro' and g[4]>12) and (g[5] or '') in '12345689' and g[5]),key=lambda g:(round(g[1]),g[0])) # 古い LilyPond の拍子の数字
         while fd:
             g=fd.pop(0); k=g[5]; x=g[0]
             if fd and abs(fd[0][1]-g[1])<1 and 0<fd[0][0]-g[0]<8: h=fd.pop(0); k+=h[5]; x=(x+h[0])/2
@@ -82,8 +82,8 @@ def read_ms0(fn,pages=None):
                 if g[5] in PM: gl.append(Obj(k=PM[g[5]],x=g[0],y=g[1],s=g[4],c=c))
                 continue
             if g[2].startswith('Emmentaler') and (g[5] or '')in('f','p','m','s','z','r'): dy.append(Obj(k=g[5],x=g[0],y=g[1],s=g[4])); continue
-            if g[2]=='Maestro':
-                if g[5] in MA and (g[5]!='~'): gl.append(Obj(k=MA[g[5]],x=g[0],y=g[1],s=g[4],c=c))
+            if g[2] in('Maestro','MaestroPercussion'):
+                if g[5] in MA and (g[5]!='~'): gl.append(Obj(k=MA[g[5]],x=g[0],y=g[1],s=g[4],c=c)); g[5] in 'Iié' and gl.append(Obj(k={'I':'#','i':'b','é':'n'}[g[5]],x=g[0]+.3*g[4]/4,y=g[1]+1.6*g[4]/4,s=g[4],c=c))
                 elif g[5] in MD: dy.append(Obj(k=MD[g[5]],x=g[0],y=g[1],s=g[4]))
                 elif g[5]=='.': # 付点とスタッカートは同じ字なので、玉との位置で分ける
                     q=g[4]/4; st_=any(h[2]=='Maestro' and h[5] in('Ï','ú','w') and abs(h[0]+.45*q-g[0])<.42*q and .8*q<abs(h[1]-g[1])<3.2*q for h in G); gl.append(Obj(k='st' if st_ else 'dot',x=g[0],y=g[1],s=g[4],c=c))
