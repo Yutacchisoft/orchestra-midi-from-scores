@@ -4,7 +4,8 @@
 
 37 classical MIDI files made from full scores: every part, complete pieces or movements. All of them together are about 2 MB, so they fit where recordings don't.
 
-- **Listen**: play the files in [`midi/`](midi) with any General MIDI SoundFont (for example FluidR3 GM).
+- **Listen in your browser**: [https://yutacchisoft.github.io/orchestra-midi-from-scores/](https://yutacchisoft.github.io/orchestra-midi-from-scores/)
+- **Use the MIDI files**: play the files in [`midi/`](midi) with any General MIDI SoundFont (for example FluidR3 GM).
 - **Sources and licenses**: [CREDITS.md](CREDITS.md). **The license differs per piece.** The Radetzky March and Pachelbel's Canon are non-commercial only.
 - **How each piece was made**: [docs/HOW_IT_WAS_MADE.md](docs/HOW_IT_WAS_MADE.md) (in Japanese) lists the editions used, the corrections made, what we decided ourselves, and what was not checked.
 

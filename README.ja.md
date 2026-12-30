@@ -4,7 +4,8 @@
 
 楽譜の全パート・全曲から作った、クラシック音楽の MIDI 37ファイルです。録音よりずっと小さいので（全部で約2MB）、電波の届かない電車の中でも、手元の MIDI プレーヤーで聴けます。
 
-- **聴く**: [`midi/`](midi) のファイルを、General MIDI の音源（FluidR3 GM など）で鳴らしてください。
+- **その場で聴く**: [https://yutacchisoft.github.io/orchestra-midi-from-scores/](https://yutacchisoft.github.io/orchestra-midi-from-scores/)
+- **MIDIで聴く**: [`midi/`](midi) のファイルを、General MIDI の音源（FluidR3 GM など）で鳴らしてください。
 - **もとの楽譜と利用条件**: [CREDITS.md](CREDITS.md)。**曲ごとに条件が違います。** ラデツキー行進曲とカノンは、営利目的では使えません。
 - **作った経緯**: [docs/HOW_IT_WAS_MADE.md](docs/HOW_IT_WAS_MADE.md)。どの版を使い、どこを直し、何を自分たちで決め、何を確かめていないかを、曲ごとに書いています。
 
