@@ -13,8 +13,8 @@ def vlq(v):
     b = [v & 127]; v >>= 7
     while v: b.append(v & 127 | 128); v >>= 7
     return bytes(reversed(b))
-GM = {'So': 40, 'Pf': 0, 'S': 53, 'A': 53, 'T': 53, 'B': 53, 'CA': 69, 'Picc': 72, 'Fl': 73, 'Ob': 68, 'Cl': 71, 'Fg': 70, 'Cfg': 70, 'Hn': 60, 'Tp': 56, 'Tb': 57, 'Tu': 58, 'Tim': 47, 'Vn1': 48, 'Vn2': 48, 'Vn3': 48, 'Va': 48, 'Vc': 48, 'Va2': 48, 'Vc2': 48, 'Cb': 43}
-PAN = {'So': 60, 'Pf': 64, 'S': 48, 'A': 58, 'T': 70, 'B': 80, 'CA': 66, 'Picc': 58, 'Fl': 56, 'Ob': 70, 'Cl': 54, 'Fg': 74, 'Cfg': 74, 'Hn': 40, 'Tp': 78, 'Tb': 88, 'Tu': 92, 'Tim': 60, 'Vn1': 36, 'Vn2': 50, 'Vn3': 74, 'Va': 78, 'Vc': 88, 'Va2': 74, 'Vc2': 92, 'Cb': 98, 'Dr': 64}
+GM = {'Ha': 46, 'Org': 19, 'Gl': 9, 'So': 40, 'Pf': 0, 'S': 53, 'A': 53, 'T': 53, 'B': 53, 'CA': 69, 'Picc': 72, 'Fl': 73, 'Ob': 68, 'Cl': 71, 'Fg': 70, 'Cfg': 70, 'Hn': 60, 'Tp': 56, 'Tb': 57, 'Tu': 58, 'Tim': 47, 'Vn1': 48, 'Vn2': 48, 'Vn3': 48, 'Va': 48, 'Vc': 48, 'Va2': 48, 'Vc2': 48, 'Cb': 43}
+PAN = {'Ha': 34, 'Org': 64, 'Gl': 64, 'So': 60, 'Pf': 64, 'S': 48, 'A': 58, 'T': 70, 'B': 80, 'CA': 66, 'Picc': 58, 'Fl': 56, 'Ob': 70, 'Cl': 54, 'Fg': 74, 'Cfg': 74, 'Hn': 40, 'Tp': 78, 'Tb': 88, 'Tu': 92, 'Tim': 60, 'Vn1': 36, 'Vn2': 50, 'Vn3': 74, 'Va': 78, 'Vc': 88, 'Va2': 74, 'Vc2': 92, 'Cb': 98, 'Dr': 64}
 
 class Score:
     def __init__(s, title, bar, parts, pizz=()):
@@ -134,6 +134,7 @@ def fate2(): s = full('fate2', 'Fl Ob Cl Fg Hn Tp Tim Vn1 Vn2 Va Vc Cb', bar=F(3
 def fate3(): return full('fate3', 'Fl Ob Cl Fg Hn Tp Tim Vn1 Vn2 Va Vc Cb', bar=3)
 def fate4(): return full('fate4', 'Picc Fl Ob Cl Fg Cfg Hn Tp Tb Tim Vn1 Vn2 Va Vc Cb')
 def walkure(): s = full('walkure', 'Picc Fl Ob CA Cl Fg Hn Tp Tb Tim Dr Vn1 Vn2 Va Vc Cb', bar=F(9, 2)); s.offbeat = ('Picc', 'Fl', 'Ob', 'Cl', 'Tp', 'Vn1'); return s # 9/8拍子は1拍が8分音符3つなので、半拍ずれの検査は当てはまらない。拍は印刷譜の玉の並びと全小節つき合わせ済み。バスクラリネットはクラリネットと、テューバはトロンボーンとチャンネルを共用
+def elgar(): return full('elgar', 'Fl Ob Cl Fg Hn Tp Tb Tim Dr Ha Org Vn1 Vn2 Va Vc Cb', dict(Picc='Fl', Gl='Org')) # チャンネルは16までなので、ピッコロはフルートと、バスクラリネットはクラリネットと、コルネットはトランペットと、テューバはトロンボーンと、グロッケンはオルガンの休みの間にオルガンと共用
 def ekn1(): return full('ekn1', STR)
 def ekn2(): return full('ekn2', STR, bar=2)
 def ekn3(): return full('ekn3', STR, bar=3)
@@ -176,7 +177,8 @@ Beethoven_Symphony5_1 fate1
 Beethoven_Symphony5_2 fate2
 Beethoven_Symphony5_3 fate3
 Beethoven_Symphony5_4 fate4
-Wagner_Ride_of_the_Valkyries walkure"""
+Wagner_Ride_of_the_Valkyries walkure
+Elgar_Pomp_and_Circumstance_No1 elgar"""
 
 # 曲ごとの音量（コントロール 7。1曲の中では全パート同じ）。聴いた大きさを約 -18 LUFS にそろえる値。組の曲は1つの値
 # Per-piece volume (CC 7, the same for every part), chosen so pieces play at about -18 LUFS. Movements of one work share a value.
@@ -185,7 +187,7 @@ VOLUME = dict(
     ekn1=95, ekn2=95, ekn3=95, ekn4=95, nocturne=127, maiden=127, jtv=127, camp=111, fig=51,
     hallelujah=60, dies=53, sea11=86, sea12=86, sea13=86, sea21=86, sea22=86, sea23=86, sea31=86,
     sea32=86, sea33=86, sea41=86, sea42=86, sea43=86, fate1=53, fate2=53, fate3=53, fate4=53,
-    walkure=51)
+    walkure=51, elgar=42)
 
 if __name__ == '__main__':
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
