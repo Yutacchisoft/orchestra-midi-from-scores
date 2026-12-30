@@ -1,9 +1,9 @@
-# 曲で使う楽器の番号（打楽器は drum）と、使う打楽器の鍵
+# 曲で使う楽器の番号（打楽器は drum、標準でない組は drum48 のように番号を付ける）と、使う打楽器の鍵
 import struct
 def instruments(p):
     d=open(p,'rb').read(); i=14; S=set(); K=set()
     while i<len(d):
-        n=struct.unpack('>I',d[i+4:i+8])[0]; j=i+8; e=j+n; st=0
+        n=struct.unpack('>I',d[i+4:i+8])[0]; j=i+8; e=j+n; st=0; kit=0
         while j<e:
             while d[j]&128: j+=1
             j+=1
@@ -16,10 +16,11 @@ def instruments(p):
                 j+=l
             elif st>>4==12:
                 if st&15!=9: S.add('%03d'%d[j])
+                else: kit=d[j]
                 j+=1
             elif st>>4==13: j+=1
             else:
-                if st>>4==9 and st&15==9: S.add('drum'); K.add(d[j])
+                if st>>4==9 and st&15==9: S.add('drum%d'%kit if kit else 'drum'); K.add(d[j])
                 j+=2
         i=e
     return sorted(S),K
