@@ -146,6 +146,7 @@ def carmen_boheme(): s = full('cgyp', 'Picc Fl Ob Cl Fg Hn Tp Tim Ha Dr S Vn1 Vn
 def carmen_couplets(): return full('ctor', 'Picc Fl Ob Cl Fg Hn Tp Tb Tim Dr S Vn1 Vn2 Va Vc Cb')
 def verdi_dies(): return full('vdies', 'Picc Fl Ob Cl Fg Hn Tp Tb Tim Dr S Vn1 Vn2 Va Vc Cb', progs=[(0, 'Dr', 48)]) # S=合唱の4声部。オフィクレイドはトロンボーンと同じチャンネル。打楽器は大太鼓だけなので、オーケストラ用の打楽器の組（48番）を使う
 def stars(): return full('stars', 'Picc Fl Ob Cl Fg ASx TSx BSx Tp Hn Tb Eu Tu Ha Gl Dr', progs=[(0, 'Dr', 48)]) # 吹奏楽の原曲。クラリネット5段・コルネット4段は1つのチャンネルにまとめる。Eu=ユーフォニアム（音の素材に無いのでホルンの音）
+def tchaikovsky(): return full('tch', 'Pf Fl Ob Cl Fg Hn Tp Tb Tim Vn1 Vn2 Va Vc Cb', bar=3) # Pf=ピアノ独奏
 def ekn1(): return full('ekn1', STR)
 def ekn2(): return full('ekn2', STR, bar=2)
 def ekn3(): return full('ekn3', STR, bar=3)
@@ -200,7 +201,8 @@ Bizet_Carmen_Seguidilla carmen_seguidilla
 Bizet_Carmen_Chanson_Boheme carmen_boheme
 Bizet_Carmen_Toreador_Song carmen_couplets
 Verdi_Requiem_Dies_Irae verdi_dies
-Sousa_The_Stars_and_Stripes_Forever stars"""
+Sousa_The_Stars_and_Stripes_Forever stars
+Tchaikovsky_Piano_Concerto_No1_1st_Movement tchaikovsky"""
 
 # 曲ごとの音量（コントロール 7。1曲の中では全パート同じ）。聴いた大きさを約 -18 LUFS にそろえる値。組の曲は1つの値
 # Per-piece volume (CC 7, the same for every part), chosen so pieces play at about -18 LUFS. Movements of one work share a value.
@@ -209,7 +211,7 @@ VOLUME = dict(
     ekn1=95, ekn2=95, ekn3=95, ekn4=95, nocturne=127, maiden=127, jtv=127, camp=111, fig=51,
     hallelujah=60, dies=53, sea11=86, sea12=86, sea13=86, sea21=86, sea22=86, sea23=86, sea31=86,
     sea32=86, sea33=86, sea41=86, sea42=86, sea43=86, fate1=53, fate2=53, fate3=53, fate4=53,
-    walkure=51, elgar=42, carmen_toreador=48, carmen_intermezzo=99, carmen_alcala=115, carmen_fate=65, carmen_aragonaise=62, carmen_habanera=74, carmen_seguidilla=89, carmen_boheme=64, carmen_couplets=59, verdi_dies=38, stars=50)
+    walkure=51, elgar=42, carmen_toreador=48, carmen_intermezzo=99, carmen_alcala=115, carmen_fate=65, carmen_aragonaise=62, carmen_habanera=74, carmen_seguidilla=89, carmen_boheme=64, carmen_couplets=59, verdi_dies=38, stars=50, tchaikovsky=65)
 
 if __name__ == '__main__':
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

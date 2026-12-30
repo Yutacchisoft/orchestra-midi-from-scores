@@ -54,6 +54,7 @@ def words(G,fonts,gap=1.3):
         else: cur=Obj(x=g[0],y=g[1],t=c,x1=g[0],s=g[4],f=g[2]); o.append(cur)
     for w in o: w.t=w.t.replace('\t',' ').replace('\xa0',' ').strip()
     return [w for w in o if w.t]
+EXACT=0 # この段数までの系では、五線の端から端までぴったりの線だけを小節線とみる
 def read_ms(fn,pages=None):
     # 読み取り結果を道具の版ごとに保存しておき、二度目からは速く読む
     import pickle,hashlib,os
@@ -105,6 +106,7 @@ def read_ms0(fn,pages=None):
                 elif g[5]=='.': # 付点とスタッカートは同じ字なので、玉との位置で分ける
                     q=g[4]/4; st_=any(h[2]=='Maestro' and h[5] in('Ï','ú','w') and abs(h[0]+.45*q-g[0])<.42*q and .8*q<abs(h[1]-g[1])<3.2*q for h in G); gl.append(Obj(k='st' if st_ else 'dot',x=g[0],y=g[1],s=g[4],c=c))
                 continue
+            if g[2]=='BravuraText' and 0xe510<=c<=0xe51f: gl.append(Obj(k='8vb' if c in(0xe51b,0xe51c,0xe51d) else '8va',x=g[0],y=g[1],s=g[4],c=c)); continue # MuseScore のオクターブ記号
             if mus(g[2]) and c in SM:
                 k=SM[c]; ks={'acst':['acc','st'],'tenst':['ten','st'],'tenac':['ten','acc']}.get(k,[k])
                 for q in ks: gl.append(Obj(k=q,x=g[0],y=g[1],s=g[4],c=c))
@@ -155,6 +157,7 @@ def read_ms0(fn,pages=None):
             for v in v2:
                 c=sum(1 for s in F if v[1]<=s.b+.5 and v[2]>=s.t-.5 and v[0]>s.x0+3)
                 if dor and c==1 and not any(abs(v[1]-s.b)<.7 and abs(v[2]-s.t)<.7 for s in F): c=0 # 和音の長い棒が全段でそろうと小節線に見える
+                if EXACT and len(F)<=EXACT and not(any(min(abs(v[1]-s.b),abs(v[1]-s.t))<.9 for s in F) and any(min(abs(v[2]-s.b),abs(v[2]-s.t))<.9 for s in F)): c=0 # ピアノだけの段: 端が五線の端にそろう線だけが小節線
                 if c: k=next((q for q in xs if abs(q-v[0])<.6),v[0]); xs[k]=xs.get(k,0)+c
             bl=sorted(x for x,c in xs.items() if c>=.75*len(F)); bars=[]
             for x in bl:
