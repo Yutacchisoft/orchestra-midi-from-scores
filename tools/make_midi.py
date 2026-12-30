@@ -48,7 +48,7 @@ class Score:
         tk = lambda b: int(b * ppq + F(1, 2)); tr = {-1: [(0, 0, b'\xff\x03' + vlq(len(s.title.encode())) + s.title.encode()), *((tk(b), 0, bytes([0xff, 0x58, 4, n, d, 24, 8])) for b, n, d in getattr(s, 'meters', [(0, int(s.bar), 2)]))]}
         for b, u in s.tempos: tr[-1].append((tk(b), 0, b'\xff\x51\x03' + u.to_bytes(3, 'big')))
         for i, (p, c) in enumerate(s.ch.items()):
-            e = tr[i] = [(0, 1, bytes([0xB0 | c, n, v])) for n, v in ((7, 100), (10, PAN[p]), (91, 52))]
+            e = tr[i] = [(0, 1, bytes([0xB0 | c, n, v])) for n, v in ((7, getattr(s, 'vol', 100)), (10, PAN[p]), (91, 52))]
             if p != 'Dr': e.append((0, 1, bytes([0xC0 | c, s.prog[p]])))
             for b, ch, st, x, y in s.ctl:
                 if ch == c: e.append((tk(b), 1, bytes([st | c, x] + ([y] if y is not None else []))))
@@ -178,11 +178,20 @@ Beethoven_Symphony5_3 fate3
 Beethoven_Symphony5_4 fate4
 Wagner_Ride_of_the_Valkyries walkure"""
 
+# 曲ごとの音量（コントロール 7。1曲の中では全パート同じ）。聴いた大きさを約 -18 LUFS にそろえる値。組の曲は1つの値
+# Per-piece volume (CC 7, the same for every part), chosen so pieces play at about -18 LUFS. Movements of one work share a value.
+VOLUME = dict(
+    tellfull=46, radetzkyfull=53, bach=78, peer1=65, peer2=65, peer3=65, peer4=65, air=108, canon=100,
+    ekn1=95, ekn2=95, ekn3=95, ekn4=95, nocturne=127, maiden=127, jtv=127, camp=111, fig=51,
+    hallelujah=60, dies=53, sea11=86, sea12=86, sea13=86, sea21=86, sea22=86, sea23=86, sea31=86,
+    sea32=86, sea33=86, sea41=86, sea42=86, sea43=86, fate1=53, fate2=53, fate3=53, fate4=53,
+    walkure=51)
+
 if __name__ == '__main__':
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(root, 'midi')
     os.makedirs(out, exist_ok=True)
     for line in PIECES.split('\n'):
-        name, f = line.split(); s = globals()[f]().check()
+        name, f = line.split(); s = globals()[f]().check(); s.vol = VOLUME[f]
         with open(os.path.join(out, name + '.mid'), 'wb') as o: o.write(s.data())
         print('%-58s %6d notes %3d parts %7.1f s' % (name, len(s.notes), len(s.ch), max(s.seconds(t + d) for t, d, *_ in s.notes)))

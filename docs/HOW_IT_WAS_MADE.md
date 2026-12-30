@@ -134,3 +134,11 @@
   - 135〜137小節 チェロ: 印刷の音部記号はテノール記号だが、玉の位置は低音記号でないと和音に合わず、同じ動きのファゴットとも合わない。低音記号として読んだ
   - 2ページ 4小節 クラリネット2 の下の音: 印刷はGの線に見えるが、前の3小節と同じ A〜B の交互なので A
 - 作り方: `walk.py 出力先.score`。
+
+## 曲ごとの音量 / Loudness
+
+- 楽器の数が違うので、そのままでは曲によって聴こえる大きさが約20デシベル違った。Hikari Synth（FluidR3 GM）で最後まで鳴らして大きさを測り（ITU-R BS.1770）、約 -18 LUFS になるように、MIDI の「音量」（コントロール 7）を曲ごとに決めた。値は `tools/make_midi.py` の `VOLUME`。
+- 1曲の中では全パートが同じ値。音符の強さ（ベロシティ）は変えていないので、曲の中の強弱と楽器どうしのバランスは残る。
+- 「四季」「運命」「アイネ・クライネ・ナハトムジーク」「ペール・ギュント」は組で1つの値にして、楽章どうしの差を残した。
+- ピアノ独奏の3曲は最大の 127 にしても目標に届かず、2〜5デシベル小さい。別の音源で鳴らすと、そろい方は少し変わる。
+- Pieces differed by about 20 dB because of their scoring. Each was rendered in full and measured, and one MIDI volume value (CC 7) was chosen per piece, or per multi-movement work, to land near -18 LUFS. Note velocities are unchanged. Three solo piano pieces stay 2 to 5 dB quieter even at the maximum value of 127.

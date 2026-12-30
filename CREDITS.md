@@ -3,8 +3,8 @@
 ファイル名は `midi/` の中の名前です（`*` は楽章ごとの複数のファイル）。`source/` の演奏データも、対応する MIDI と同じ条件です。
 File names refer to `midi/` (`*` stands for one file per movement). The data in `source/` carries the same license as the matching MIDI file.
 
-どの曲も、下の楽譜から演奏データに変換し、他の楽譜と見比べて音を直し、速さ・強弱・音の切り方を加えています（**元の楽譜から変更があります**）。詳しくは [docs/HOW_IT_WAS_MADE.md](docs/HOW_IT_WAS_MADE.md)。
-Every piece was **changed** from its source: converted to performance data, corrected against other editions, and given tempo, dynamics and articulation.
+どの曲も、下の楽譜から演奏データに変換し、他の楽譜と見比べて音を直し、速さ・強弱・音の切り方を加えています（**元の楽譜から変更があります**）。2026-12-30 に、曲ごとの音量もそろえました（MIDI の「音量」の値だけ）。詳しくは [docs/HOW_IT_WAS_MADE.md](docs/HOW_IT_WAS_MADE.md)。
+Every piece was **changed** from its source: converted to performance data, corrected against other editions, and given tempo, dynamics and articulation. On 2026-12-30 the overall volume of each piece was also evened out (MIDI volume setting only).
 
 | ファイル / File | 曲 / Piece | もとの楽譜 / Source score (IMSLP) | もとの条件 / Source license | 見比べた楽譜 / Checked against | **この MIDI の条件 / License of this MIDI** |
 |---|---|---|---|---|---|
