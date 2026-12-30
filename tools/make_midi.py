@@ -140,6 +140,7 @@ def carmen_intermezzo(): return full('cint', 'Fl Ob CA Cl Fg Hn Tim Ha Vn1 Vn2 V
 def carmen_alcala(): s = full('cdrag', 'Fl Ob Cl Fg Dr Vn1 Vn2 Va Vc Cb', bar=2); s.offbeat = ('Fl',); return s # 印刷譜で確認: フルートは「休み・タ・タ｜タ・タ・休み」の合いの手ばかりで、裏拍の音の後に休みが来る
 def carmen_fate(): return full('cfate', 'Fl Ob Cl Fg Hn Tp Tb Tim Ha Dr Vn1 Vn2 Va Vc Cb', bar=3)
 def carmen_aragonaise(): s = full('carag', 'Picc Fl Ob Cl Fg Hn Tp Tb Tim Ha Dr Vn1 Vn2 Va Vc Cb', bar=F(3, 2)); s.offbeat = ('Tp',); return s # 印刷譜で確認: 51・53・59・61・99・101小節のコルネットは「休み＋8分2つ」
+def carmen_habanera(): return full('chab', 'Fl Ob Cl Fg Hn Tp Tim Dr S A T Vn1 Vn2 Va Vc Cb', dict(B='T'), bar=2) # S=カルメンの歌、A=合唱の女声、T=合唱の男声（テノールとバス）
 def ekn1(): return full('ekn1', STR)
 def ekn2(): return full('ekn2', STR, bar=2)
 def ekn3(): return full('ekn3', STR, bar=3)
@@ -188,7 +189,8 @@ Bizet_Carmen_Prelude_Toreador carmen_toreador
 Bizet_Carmen_Intermezzo carmen_intermezzo
 Bizet_Carmen_Dragoons_of_Alcala carmen_alcala
 Bizet_Carmen_Prelude_Fate_Motif carmen_fate
-Bizet_Carmen_Aragonaise carmen_aragonaise"""
+Bizet_Carmen_Aragonaise carmen_aragonaise
+Bizet_Carmen_Habanera carmen_habanera"""
 
 # 曲ごとの音量（コントロール 7。1曲の中では全パート同じ）。聴いた大きさを約 -18 LUFS にそろえる値。組の曲は1つの値
 # Per-piece volume (CC 7, the same for every part), chosen so pieces play at about -18 LUFS. Movements of one work share a value.
@@ -197,7 +199,7 @@ VOLUME = dict(
     ekn1=95, ekn2=95, ekn3=95, ekn4=95, nocturne=127, maiden=127, jtv=127, camp=111, fig=51,
     hallelujah=60, dies=53, sea11=86, sea12=86, sea13=86, sea21=86, sea22=86, sea23=86, sea31=86,
     sea32=86, sea33=86, sea41=86, sea42=86, sea43=86, fate1=53, fate2=53, fate3=53, fate4=53,
-    walkure=51, elgar=42, carmen_toreador=48, carmen_intermezzo=99, carmen_alcala=115, carmen_fate=65, carmen_aragonaise=62)
+    walkure=51, elgar=42, carmen_toreador=48, carmen_intermezzo=99, carmen_alcala=115, carmen_fate=65, carmen_aragonaise=62, carmen_habanera=74)
 
 if __name__ == '__main__':
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
