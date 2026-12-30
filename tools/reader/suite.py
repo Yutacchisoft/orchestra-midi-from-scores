@@ -4,7 +4,7 @@ import re,json,zlib
 from fractions import Fraction as Q
 from collections import defaultdict
 ST=dict(C=0,D=2,E=4,F=5,G=7,A=9,B=11); AC={'#':1,'b':-1,'n':0}
-KEYS={-3:'BEA',-2:'BE',-1:'B',0:'',1:'F',2:'FC',3:'FCG',4:'FCGD',5:'FCGDA'}
+KEYS={-4:'BEAD',-3:'BEA',-2:'BE',-1:'B',0:'',1:'F',2:'FC',3:'FCG',4:'FCGD',5:'FCGDA'}
 def pitch(w,fl):
     m=re.fullmatch(r'([A-G])([#bn]?)(\d)',w); assert m,w
     a=AC[m[2]] if m[2] else (m[1] in KEYS[fl])*(1 if fl>0 else -1); return 12*(int(m[3])+1)+ST[m[1]]+a
