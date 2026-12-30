@@ -6,6 +6,8 @@ N={
  'The typeset was compared in full with the 1884 edition. One place in the violins and one in the tenors now follow 1884, and the trumpet that doubles the choir was added. Tempo and dynamics are our choice.'),
 'Badarzewska_Maidens_Prayer':('昔の楽譜を見て書き起こし、アメリカ版と見比べました。楽譜から変えた音はありません。速さと細かい強弱はこちらで決めました。',
  'Transcribed from an old printed edition and compared with an American one. No notes were changed. Tempo and fine dynamics are our choice.'),
+'Bizet_Carmen_Seguidilla':('1877年のオペラの楽譜を見て、カルメンとドン・ホセの歌も含めた全パートを書き起こしました。歌は言葉が無いので、声の音で旋律だけを鳴らします。同じ旋律を受け持つ楽器どうしや、くり返しの所を268か所で突き合わせ、違いはありませんでした。別の版の楽譜とは、まだ見比べていません。',
+ 'Every part, including the voices of Carmen and Don José, was transcribed from the 1877 opera score. The voices sing without words. Parts that share the same line, and passages that return, were cross-checked at 268 places with no differences. It has not yet been compared with another edition.'),
 'Bizet_Carmen_Habanera':('1877年のオペラの楽譜を見て、カルメンの歌と合唱も含めた全パートを書き起こしました。歌は言葉が無いので、声の音で旋律だけを鳴らします。同じ旋律を受け持つ楽器どうしを245か所で突き合わせ、違いはありませんでした。別の版の楽譜とは、まだ見比べていません。',
  "Every part, including Carmen's solo and the chorus, was transcribed from the 1877 opera score. The voices sing without words. Parts that share the same line were cross-checked at 245 places with no differences. It has not yet been compared with another edition."),
 'Bizet_Carmen_Aragonaise':('1877年のオペラの楽譜を見て、全パートを書き起こしました。1885年の組曲の楽譜と全ページを目で見比べました（1音ずつ全部を照らし合わせたわけではありません）。終わり近くのフルートの1音は、オペラの楽譜では♯が抜けていたので、組曲の楽譜に合わせて直しました。',
