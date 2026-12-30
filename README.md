@@ -2,10 +2,10 @@
 
 [日本語](README.ja.md)
 
-36 classical MIDI files made from full scores: every part, complete pieces or movements. All of them together are about 1.8 MB, so they fit where recordings don't.
+37 classical MIDI files made from full scores: every part, complete pieces or movements. All of them together are about 2 MB, so they fit where recordings don't.
 
 - **Listen**: play the files in [`midi/`](midi) with any General MIDI SoundFont (for example FluidR3 GM).
-- **Sources and licenses**: [CREDITS.md](CREDITS.md). **The license differs per piece.** 02 (Radetzky March) and 09 (Pachelbel's Canon) are non-commercial only.
+- **Sources and licenses**: [CREDITS.md](CREDITS.md). **The license differs per piece.** The Radetzky March and Pachelbel's Canon are non-commercial only.
 - **How each piece was made**: [docs/HOW_IT_WAS_MADE.md](docs/HOW_IT_WAS_MADE.md) (in Japanese) lists the editions used, the corrections made, what we decided ourselves, and what was not checked.
 
 ## How they were made
@@ -21,7 +21,7 @@ Claude, Anthropic's AI, read or transcribed public scores from IMSLP. Problems a
 
 ## Found a mistake?
 
-Open an issue with the piece number and roughly when it happens (minutes and seconds). You don't need to read music. A bar number or a link to a correct score helps.
+Open an issue with the file name and roughly when it happens (minutes and seconds). You don't need to read music. A bar number or a link to a correct score helps.
 
 ## Editing
 

@@ -133,48 +133,50 @@ def fate1(): return full('fate1', 'Fl Ob Cl Fg Hn Tp Tim Vn1 Vn2 Va Vc Cb', bar=
 def fate2(): s = full('fate2', 'Fl Ob Cl Fg Hn Tp Tim Vn1 Vn2 Va Vc Cb', bar=F(3, 2)); s.offbeat = ('Tp',); return s # 3/8拍子は1小節が1拍半なので、半拍ずれの検査は当てはまらない。トランペットの旋律は旧全集の印刷譜と全小節つき合わせ済み
 def fate3(): return full('fate3', 'Fl Ob Cl Fg Hn Tp Tim Vn1 Vn2 Va Vc Cb', bar=3)
 def fate4(): return full('fate4', 'Picc Fl Ob Cl Fg Cfg Hn Tp Tb Tim Vn1 Vn2 Va Vc Cb')
+def walkure(): s = full('walkure', 'Picc Fl Ob CA Cl Fg Hn Tp Tb Tim Dr Vn1 Vn2 Va Vc Cb', bar=F(9, 2)); s.offbeat = ('Picc', 'Fl', 'Ob', 'Cl', 'Tp', 'Vn1'); return s # 9/8拍子は1拍が8分音符3つなので、半拍ずれの検査は当てはまらない。拍は印刷譜の玉の並びと全小節つき合わせ済み。バスクラリネットはクラリネットと、テューバはトロンボーンとチャンネルを共用
 def ekn1(): return full('ekn1', STR)
 def ekn2(): return full('ekn2', STR, bar=2)
 def ekn3(): return full('ekn3', STR, bar=3)
 def ekn4(): return full('ekn4', STR)
 def bach(): return full('bach', 'Ob Vn1 Vn2 Va Tp S A T B Vc Cb', bar=3)
 
-PIECES = """01_Rossini_William_Tell_Overture tellfull
-02_Strauss_I_Radetzky_March radetzkyfull
-03_Bach_Jesu_Joy_of_Mans_Desiring bach
-04_Grieg_Peer_Gynt_Suite1_1_Morning_Mood peer1
-05_Grieg_Peer_Gynt_Suite1_2_Death_of_Ase peer2
-06_Grieg_Peer_Gynt_Suite1_3_Anitras_Dance peer3
-07_Grieg_Peer_Gynt_Suite1_4_Hall_of_the_Mountain_King peer4
-08_Bach_Air_on_the_G_String air
-09_Pachelbel_Canon canon
-10_Mozart_Eine_kleine_Nachtmusik_1 ekn1
-11_Mozart_Eine_kleine_Nachtmusik_2 ekn2
-12_Mozart_Eine_kleine_Nachtmusik_3 ekn3
-13_Mozart_Eine_kleine_Nachtmusik_4 ekn4
-14_Chopin_Nocturne_Op9_No2 nocturne
-15_Badarzewska_Maidens_Prayer maiden
-16_Satie_Je_te_veux jtv
-17_Liszt_La_Campanella camp
-18_Mozart_Marriage_of_Figaro_Overture fig
-19_Handel_Hallelujah_Chorus hallelujah
-20_Mozart_Requiem_Dies_irae dies
-21_Vivaldi_Spring_1 sea11
-22_Vivaldi_Spring_2 sea12
-23_Vivaldi_Spring_3 sea13
-24_Vivaldi_Summer_1 sea21
-25_Vivaldi_Summer_2 sea22
-26_Vivaldi_Summer_3 sea23
-27_Vivaldi_Autumn_1 sea31
-28_Vivaldi_Autumn_2 sea32
-29_Vivaldi_Autumn_3 sea33
-30_Vivaldi_Winter_1 sea41
-31_Vivaldi_Winter_2 sea42
-32_Vivaldi_Winter_3 sea43
-33_Beethoven_Symphony5_1 fate1
-34_Beethoven_Symphony5_2 fate2
-35_Beethoven_Symphony5_3 fate3
-36_Beethoven_Symphony5_4 fate4"""
+PIECES = """Rossini_William_Tell_Overture tellfull
+Strauss_I_Radetzky_March radetzkyfull
+Bach_Jesu_Joy_of_Mans_Desiring bach
+Grieg_Peer_Gynt_Suite1_1_Morning_Mood peer1
+Grieg_Peer_Gynt_Suite1_2_Death_of_Ase peer2
+Grieg_Peer_Gynt_Suite1_3_Anitras_Dance peer3
+Grieg_Peer_Gynt_Suite1_4_Hall_of_the_Mountain_King peer4
+Bach_Air_on_the_G_String air
+Pachelbel_Canon canon
+Mozart_Eine_kleine_Nachtmusik_1 ekn1
+Mozart_Eine_kleine_Nachtmusik_2 ekn2
+Mozart_Eine_kleine_Nachtmusik_3 ekn3
+Mozart_Eine_kleine_Nachtmusik_4 ekn4
+Chopin_Nocturne_Op9_No2 nocturne
+Badarzewska_Maidens_Prayer maiden
+Satie_Je_te_veux jtv
+Liszt_La_Campanella camp
+Mozart_Marriage_of_Figaro_Overture fig
+Handel_Hallelujah_Chorus hallelujah
+Mozart_Requiem_Dies_irae dies
+Vivaldi_Four_Seasons_1_Spring_1 sea11
+Vivaldi_Four_Seasons_1_Spring_2 sea12
+Vivaldi_Four_Seasons_1_Spring_3 sea13
+Vivaldi_Four_Seasons_2_Summer_1 sea21
+Vivaldi_Four_Seasons_2_Summer_2 sea22
+Vivaldi_Four_Seasons_2_Summer_3 sea23
+Vivaldi_Four_Seasons_3_Autumn_1 sea31
+Vivaldi_Four_Seasons_3_Autumn_2 sea32
+Vivaldi_Four_Seasons_3_Autumn_3 sea33
+Vivaldi_Four_Seasons_4_Winter_1 sea41
+Vivaldi_Four_Seasons_4_Winter_2 sea42
+Vivaldi_Four_Seasons_4_Winter_3 sea43
+Beethoven_Symphony5_1 fate1
+Beethoven_Symphony5_2 fate2
+Beethoven_Symphony5_3 fate3
+Beethoven_Symphony5_4 fate4
+Wagner_Ride_of_the_Valkyries walkure"""
 
 if __name__ == '__main__':
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
