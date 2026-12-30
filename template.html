@@ -27,8 +27,8 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line)}
 </style></head><body>
 <header><button id="lang" type="button">English</button>
 <h1><span lang="ja"><span class="nb">楽譜から作った</span><span class="nb">クラシック</span></span><span lang="en">Classical music, built from the scores</span></h1>
-<p lang="ja">無料で公開されている楽譜の全パートから作った{{N}}曲です。曲名を押すと、その場で聴けます。MIDIファイルも無料で保存できます。</p>
-<p lang="en">{{N}} pieces made from every part of freely available scores. Tap a title to listen. The MIDI files are free to download.</p>
+<p lang="ja">無料で公開されている楽譜の全パートから作った{{N}}曲です。曲名を押すと、MIDIをその場で演奏します。初めての楽器は読み込みに少しかかります。MIDIファイルも無料で保存できます。</p>
+<p lang="en">{{N}} pieces made from every part of freely available scores. Tap a title and your browser plays the MIDI. New instruments take a moment to load. The MIDI files are free to download.</p>
 <p class="small" lang="ja">AI「Claude」が楽譜を読み取って作り、コンピューターの音源で鳴らしています。人の演奏の録音ではありません。まちがいが残っている曲もあるかもしれません。</p>
 <p class="small" lang="en">Claude, an AI, read the scores, and a software synthesizer plays them. These are not recordings of human performers, and mistakes may remain.</p></header>
 <main>
@@ -36,29 +36,61 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line)}
 <footer class="small">
 <p lang="ja">変な所を見つけたら、曲名と「何分何秒ごろ」を<a href="https://github.com/Yutacchisoft/orchestra-midi-from-scores/issues">GitHubで教えてください</a>。楽譜が読めなくても大丈夫です。</p>
 <p lang="en">Heard something wrong? <a href="https://github.com/Yutacchisoft/orchestra-midi-from-scores/issues">Tell us on GitHub</a> with the title and roughly when it happens. You don't need to read music.</p>
-<p lang="ja">利用条件は曲ごとに違い、音声にもMIDIと同じ条件が付きます。どの曲も、もとの楽譜に音の直しや速さ・強弱などの変更を加えています。<a href="https://github.com/Yutacchisoft/orchestra-midi-from-scores/blob/main/CREDITS.md">出所の一覧</a>・<a href="https://github.com/Yutacchisoft/orchestra-midi-from-scores/blob/main/docs/HOW_IT_WAS_MADE.md">作り方</a>・<a href="https://github.com/Yutacchisoft/orchestra-midi-from-scores">全部まとめて入手</a></p>
-<p lang="en">Licenses differ per piece, and the audio carries the same license as the MIDI. Every piece was changed from its source: notes corrected, tempo and dynamics added. <a href="https://github.com/Yutacchisoft/orchestra-midi-from-scores/blob/main/CREDITS.md">All sources</a> · <a href="https://github.com/Yutacchisoft/orchestra-midi-from-scores/blob/main/docs/HOW_IT_WAS_MADE.md">How it was made (Japanese)</a> · <a href="https://github.com/Yutacchisoft/orchestra-midi-from-scores">Get everything</a></p>
+<p lang="ja">利用条件は曲ごとに違います。どの曲も、もとの楽譜に音の直しや速さ・強弱などの変更を加えています。<a href="https://github.com/Yutacchisoft/orchestra-midi-from-scores/blob/main/CREDITS.md">出所の一覧</a>・<a href="https://github.com/Yutacchisoft/orchestra-midi-from-scores/blob/main/docs/HOW_IT_WAS_MADE.md">作り方</a>・<a href="https://github.com/Yutacchisoft/orchestra-midi-from-scores">全部まとめて入手</a></p>
+<p lang="en">Licenses differ per piece. Every piece was changed from its source: notes corrected, tempo and dynamics added. <a href="https://github.com/Yutacchisoft/orchestra-midi-from-scores/blob/main/CREDITS.md">All sources</a> · <a href="https://github.com/Yutacchisoft/orchestra-midi-from-scores/blob/main/docs/HOW_IT_WAS_MADE.md">How it was made (Japanese)</a> · <a href="https://github.com/Yutacchisoft/orchestra-midi-from-scores">Get everything</a></p>
 <p><span lang="ja">音源</span><span lang="en">Sounds</span>: <a href="FluidR3_LICENSE.txt">Fluid R3 GM (MIT)</a></p>
 </footer></main>
 <div id="bar" hidden><div class="in"><div class="now"><b id="ttl"></b><button id="pv" type="button" aria-label="前の曲 / Previous">⏮︎</button><button id="pp" type="button" aria-label="再生・一時停止 / Play or pause"><i></i></button><button id="nx" type="button" aria-label="次の曲 / Next">⏭︎</button></div>
 <div class="seek small"><span id="t0">0:00</span><input id="sk" type="range" min="0" max="1000" value="0" aria-label="再生位置 / Position"><span id="t1">0:00</span></div><div id="err" class="small" role="status"></div></div></div>
-<audio id="au" preload="none"></audio>
 <script>
-const $=i=>document.getElementById(i),H=document.documentElement,au=$('au'),L=[...document.querySelectorAll('li[data-n]')];let k=-1,drag=false;
-const en=()=>H.classList.contains('en'),mm=s=>isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00';
+const $=i=>document.getElementById(i),H=document.documentElement,L=[...document.querySelectorAll('li[data-n]')];
+let k=-1,drag=false,ctx,node,wk,gen=0,dur=0,pos=0,on=false,ended=false,failed=false,starved=0,turn=0,setup;
+const en=()=>H.classList.contains('en'),mm=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const name=l=>l.querySelector('.play span[lang='+(en()?'en':'ja')+']').textContent,comp=l=>l.dataset.c.split('|')[en()?1:0];
-function label(){if(k<0)return;$('ttl').textContent=comp(L[k])+' '+name(L[k]);if('mediaSession'in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:name(L[k]),artist:comp(L[k])})}
+const MS=navigator.mediaSession;
+function label(){if(k<0)return;$('ttl').textContent=comp(L[k])+' '+name(L[k]);if(MS&&window.MediaMetadata)MS.metadata=new MediaMetadata({title:name(L[k]),artist:comp(L[k])})}
 function lang(e,save){H.classList.toggle('en',e);H.lang=e?'en':'ja';$('lang').textContent=e?'日本語':'English';if(save)try{localStorage.lang=e?'en':'ja'}catch(_){}label()}
-let s=null;try{s=localStorage.lang}catch(_){}lang(s?s=='en':!(navigator.language||'ja').startsWith('ja'));$('lang').onclick=()=>lang(!en(),true);
-function go(){au.play().catch(e=>{if(e.name!='AbortError')bad()})}
-function bad(){$('err').textContent=en()?'Could not play. Check your connection and try again.':'再生できませんでした。通信の状態を確かめて、もう一度押してください。'}
-function start(i){k=(i+L.length)%L.length;L.forEach((l,j)=>l.classList.toggle('cur',j==k));$('bar').hidden=false;$('err').textContent='';$('sk').value=0;$('t0').textContent='0:00';$('t1').textContent=L[k].querySelector('time').textContent;au.src='audio/'+L[k].dataset.n+'.m4a';label();go()}
-const toggle=()=>au.paused?go():au.pause();
-L.forEach((l,i)=>l.querySelector('.play').onclick=()=>i==k&&!au.error?toggle():start(i));
-$('pp').onclick=()=>au.error?start(k):toggle();$('nx').onclick=()=>start(k+1);$('pv').onclick=()=>au.currentTime>3?au.currentTime=0:start(k-1);
-au.onplay=au.onpause=()=>{document.body.classList.toggle('playing',!au.paused);$('pp').classList.toggle('on',!au.paused)};
-au.onplaying=()=>$('err').textContent='';au.onerror=()=>{if(k>=0)bad()};au.onended=()=>{if(k<L.length-1)start(k+1)};
-au.ontimeupdate=()=>{if(drag||!au.duration)return;$('sk').value=au.currentTime/au.duration*1000;$('t0').textContent=mm(au.currentTime);$('t1').textContent=mm(au.duration)};
-$('sk').oninput=()=>{drag=true;$('t0').textContent=mm($('sk').value/1000*(au.duration||0))};$('sk').onchange=()=>{if(au.duration)au.currentTime=$('sk').value/1000*au.duration;drag=false};
-if('mediaSession'in navigator){const m=navigator.mediaSession;m.setActionHandler('play',go);m.setActionHandler('pause',()=>au.pause());m.setActionHandler('nexttrack',()=>start(k+1));m.setActionHandler('previoustrack',()=>start(k-1))}
+let sv=null;try{sv=localStorage.lang}catch(_){}lang(sv?sv=='en':!(navigator.language||'ja').startsWith('ja'));$('lang').onclick=()=>lang(!en(),true);
+const say=(ja,e)=>$('err').textContent=en()?e:ja;
+function show(){document.body.classList.toggle('playing',on);$('pp').classList.toggle('on',on);if(MS)MS.playbackState=on?'playing':'paused'}
+function time(t){pos=t;if(drag||!dur)return;$('sk').value=t/dur*1000;$('t0').textContent=mm(t);$('t1').textContent=mm(dur);if(MS&&MS.setPositionState)try{MS.setPositionState({duration:dur,position:Math.min(t,dur),playbackRate:1})}catch(_){}}
+function bad(x){console.error(x);failed=true;on=false;if(node)node.port.postMessage({on});show();say('再生できませんでした。通信の状態を確かめて、もう一度押してください。','Could not play. Check your connection and try again.')}
+// 音の出口と、音を作る係を用意する（最初に押したときだけ）
+function init(){return setup??=(async()=>{
+  if(!window.AudioWorkletNode||!window.WebAssembly)throw Error('old browser');
+  await ctx.audioWorklet.addModule('player/worklet.js');
+  node=new AudioWorkletNode(ctx,'out',{numberOfInputs:0,outputChannelCount:[2]});node.connect(ctx.destination);
+  const c=new MessageChannel();wk=new Worker('player/worker.js');
+  node.port.postMessage({port:c.port1},[c.port1]);wk.postMessage({port:c.port2,rate:ctx.sampleRate},[c.port2]);
+  wk.onerror=bad;wk.onmessage=e=>{const m=e.data;if(m.gen!=gen)return;if(m.error)return bad(m.error);dur=m.dur;$('err').textContent='';time(0)};
+  node.port.onmessage=e=>{const m=e.data;if(m.gen!=gen)return;if(m.end){if(k<L.length-1)start(k+1);else{on=false;ended=true;show()}}else{starved=m.starved;time(Math.min(m.t,dur))}};
+})().catch(e=>{setup=null;throw e})}
+// 楽器の録音は1回だけ読み、あとの曲でも使い回す
+const fonts={};
+// float から元の16ビットの値に戻す。ブラウザによって 32767 倍と 32768 倍のものがあるので、整数に近くなる方を正負それぞれで選ぶ
+function toInt(f){
+  const e=[[0,0],[0,0]];for(let i=0;i<f.length;i+=7){const x=f[i],s=x<0?1:0;for(let k=0;k<2;++k){const y=x*(32767+k);e[s][k]+=Math.abs(y-Math.round(y))}}
+  const u=e.map(q=>q[0]<q[1]?32767:32768),p=new Int16Array(f.length);
+  for(let i=0;i<p.length;++i)p[i]=Math.max(-32768,Math.min(32767,Math.round(f[i]*u[f[i]<0?1:0])));return p;
+}
+function font(n){return fonts[n]??=(async()=>{const r=await fetch('sounds/'+n+'.bin');if(!r.ok)throw Error(n);const b=await r.arrayBuffer(),h=new DataView(b).getUint32(0,true),a=await new OfflineAudioContext(1,1,44100).decodeAudioData(b.slice(4+h)),f=a.getChannelData(0),p=toInt(f);return{head:new Uint8Array(b,4,h).slice(),pcm:p,piano:n=='000'}})().catch(e=>{delete fonts[n];throw e})}
+async function start(i){
+  k=(i+L.length)%L.length;const my=++turn,l=L[k];gen++;dur=0;pos=0;on=true;ended=failed=false;
+  L.forEach((x,j)=>x.classList.toggle('cur',j==k));$('bar').hidden=false;$('sk').value=0;$('t0').textContent='0:00';$('t1').textContent=l.querySelector('time').textContent;label();show();
+  say('楽器の音を読み込んでいます…','Loading the instruments…');
+  try{
+    if(!ctx){if(navigator.audioSession)navigator.audioSession.type='playback';ctx=new(window.AudioContext||window.webkitAudioContext)({latencyHint:'playback'})}ctx.resume();
+    if(node)node.port.postMessage({flush:gen,on});
+    const ins=l.dataset.i.split(' ');let c=0;const step=x=>{++c;if(my==turn)say(`楽器の音を読み込んでいます… ${c}/${ins.length}`,`Loading the instruments… ${c}/${ins.length}`);return x};
+    const [,m,...f]=await Promise.all([init(),fetch('midi/'+l.dataset.n+'.mid').then(r=>{if(!r.ok)throw Error('midi');return r.arrayBuffer()}),...ins.map(n=>font(n).then(step))]);
+    if(my!=turn)return;node.port.postMessage({flush:gen,on});wk.postMessage({gen,midi:new Uint8Array(m),fonts:f});
+  }catch(e){if(my==turn)bad(e)}
+}
+function set(p){on=p;if(p){ctx.resume();if(ended){ended=false;seek(0)}}if(node)node.port.postMessage({on});show()}
+function seek(t){if(!dur)return;t=Math.max(0,Math.min(t,dur-.2));gen++;ended=false;node.port.postMessage({flush:gen,on});wk.postMessage({gen,seek:t});time(t)}
+const toggle=()=>failed?start(k):set(!on);
+L.forEach((l,i)=>l.querySelector('.play').onclick=()=>i==k?toggle():start(i));
+$('pp').onclick=toggle;$('nx').onclick=()=>start(k+1);$('pv').onclick=()=>pos>3?seek(0):start(k-1);
+$('sk').oninput=()=>{drag=true;$('t0').textContent=mm($('sk').value/1000*dur)};$('sk').onchange=()=>{drag=false;seek($('sk').value/1000*dur)};
+if(MS)for(const [a,f] of [['play',()=>set(true)],['pause',()=>set(false)],['nexttrack',()=>start(k+1)],['previoustrack',()=>start(k-1)],['seekto',e=>seek(e.seekTime)]])try{MS.setActionHandler(a,f)}catch(_){}
 </script></body></html>
