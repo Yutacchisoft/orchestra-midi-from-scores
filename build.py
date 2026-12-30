@@ -5,6 +5,7 @@ from instruments import instruments,duration
 cred=open(os.path.join(here,'../orchestra-midi-from-scores/CREDITS.md')).read()
 J={'Bach_Air_on_the_G_String':('G線上のアリア','Air on the G String'),'Bach_Jesu_Joy_of_Mans_Desiring':('主よ、人の望みの喜びよ',"Jesu, Joy of Man's Desiring"),
 'Badarzewska_Maidens_Prayer':('乙女の祈り',"The Maiden's Prayer"),'Chopin_Nocturne_Op9_No2':('ノクターン 第2番','Nocturne Op. 9 No. 2'),
+'Bizet_Carmen_Prelude_Toreador':('カルメン 前奏曲「闘牛士」','Carmen: Prelude (Les Toréadors)'),
 'Elgar_Pomp_and_Circumstance_No1':('威風堂々 第1番','Pomp and Circumstance March No. 1'),
 'Grieg_Peer_Gynt_Suite1_1_Morning_Mood':('ペール・ギュント 朝','Peer Gynt: Morning Mood'),'Grieg_Peer_Gynt_Suite1_2_Death_of_Ase':('ペール・ギュント オーセの死','Peer Gynt: Death of Åse'),'Grieg_Peer_Gynt_Suite1_3_Anitras_Dance':('ペール・ギュント アニトラの踊り',"Peer Gynt: Anitra's Dance"),'Grieg_Peer_Gynt_Suite1_4_Hall_of_the_Mountain_King':('ペール・ギュント 山の魔王の宮殿にて','Peer Gynt: In the Hall of the Mountain King'),
 'Handel_Hallelujah_Chorus':('ハレルヤ・コーラス','Hallelujah Chorus'),'Liszt_La_Campanella':('ラ・カンパネラ','La Campanella'),
@@ -14,7 +15,7 @@ for i,(a,b) in enumerate([('アレグロ','Allegro'),('ロマンツェ','Romanze
 for i in range(1,5): J[f'Beethoven_Symphony5_{i}']=(f'交響曲第5番「運命」第{i}楽章',f'Symphony No. 5: Movement {i}')
 for i,(a,b) in enumerate([('春','Spring'),('夏','Summer'),('秋','Autumn'),('冬','Winter')],1):
     for k in (1,2,3): J[f'Vivaldi_Four_Seasons_{i}_{b}_{k}']=(f'四季「{a}」第{k}楽章',f'The Four Seasons, {b}: Movement {k}')
-C={'Bach':('バッハ','J. S. Bach'),'Badarzewska':('バダジェフスカ','Bądarzewska'),'Beethoven':('ベートーベン','Beethoven'),'Chopin':('ショパン','Chopin'),'Elgar':('エルガー','Elgar'),'Grieg':('グリーグ','Grieg'),'Handel':('ヘンデル','Handel'),'Liszt':('リスト','Liszt'),'Mozart':('モーツァルト','Mozart'),'Pachelbel':('パッヘルベル','Pachelbel'),'Rossini':('ロッシーニ','Rossini'),'Satie':('サティ','Satie'),'Strauss':('シュトラウス1世','J. Strauss I'),'Vivaldi':('ヴィヴァルディ','Vivaldi'),'Wagner':('ワーグナー','Wagner')}
+C={'Bach':('バッハ','J. S. Bach'),'Badarzewska':('バダジェフスカ','Bądarzewska'),'Beethoven':('ベートーベン','Beethoven'),'Bizet':('ビゼー','Bizet'),'Chopin':('ショパン','Chopin'),'Elgar':('エルガー','Elgar'),'Grieg':('グリーグ','Grieg'),'Handel':('ヘンデル','Handel'),'Liszt':('リスト','Liszt'),'Mozart':('モーツァルト','Mozart'),'Pachelbel':('パッヘルベル','Pachelbel'),'Rossini':('ロッシーニ','Rossini'),'Satie':('サティ','Satie'),'Strauss':('シュトラウス1世','J. Strauss I'),'Vivaldi':('ヴィヴァルディ','Vivaldi'),'Wagner':('ワーグナー','Wagner')}
 rows=[[c.strip() for c in l.strip().strip('|').split('|')] for l in cred.split('\n') if l.startswith('| `')]
 def md(s): return re.sub(r'\[([^\]]+)\]\((https://[^)]+)\)',r'<a href="\2">\1</a>',html.escape(s,quote=False).replace('**',''))
 def credit(n):
