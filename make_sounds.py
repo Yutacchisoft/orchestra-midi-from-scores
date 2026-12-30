@@ -56,11 +56,11 @@ def build(bank,prog,keys=None):
     hs=b''.join(bytes(r) for r,_ in nS)+b'EOS'.ljust(46,b'\0'); ck=lambda i,b:i+struct.pack('<I',len(b))+b+(b'\0' if len(b)&1 else b'')
     pd=b'pdta'+ck(b'phdr',hp)+ck(b'pbag',B)+ck(b'pmod',M)+ck(b'pgen',G)+ck(b'inst',hi)+ck(b'ibag',B2)+ck(b'imod',M2)+ck(b'igen',G2)+ck(b'shdr',hs)
     body=b'sfbk'+INFO+ck(b'LIST',b'sdta'+ck(b'smpl',bytes(SD)))+ck(b'LIST',pd); return ck(b'RIFF',body)
-use=set(); keys=set(); os.makedirs(here+'/sounds',exist_ok=True)
-for p in glob.glob(here+'/midi/*.mid'): i,k=instruments(p); use|=set(i); keys|=k
+use=set(); keys={}; os.makedirs(here+'/sounds',exist_ok=True)
+for p in glob.glob(here+'/midi/*.mid'): i,k=instruments(p); use|=set(i); [keys.setdefault(x,set()).update(k) for x in i if x[:4]=='drum'] # 使う鍵は打楽器の組ごとに集める
 T=0
 for n in sorted(use):
-    b=build(128,int(n[4:] or 0),keys) if n[:4]=='drum' else build(0,int(n)); i=b.index(b'LIST',12+len(INFO))+12; n0=struct.unpack('<I',b[i+4:i+8])[0]; assert b[i:i+4]==b'smpl'
+    b=build(128,int(n[4:] or 0),keys[n]) if n[:4]=='drum' else build(0,int(n)); i=b.index(b'LIST',12+len(INFO))+12; n0=struct.unpack('<I',b[i+4:i+8])[0]; assert b[i:i+4]==b'smpl'
     if out: os.makedirs(out,exist_ok=True); open(f'{out}/{n}.sf2','wb').write(b)
     head=b[:i-12]+b[i+8+n0:]
     with tempfile.TemporaryDirectory() as t: # ファイルに書かせる（長さが先頭に入る。無いと Safari が読めない）
