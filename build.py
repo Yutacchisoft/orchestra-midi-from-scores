@@ -6,6 +6,7 @@ from notes import N as NOTE,NOCMP,BOTH
 cred=open(os.path.join(here,'../orchestra-midi-from-scores/CREDITS.md')).read()
 J={'Bach_Air_on_the_G_String':('G線上のアリア','Air on the G String'),'Bach_Jesu_Joy_of_Mans_Desiring':('主よ、人の望みの喜びよ',"Jesu, Joy of Man's Desiring"),
 'Badarzewska_Maidens_Prayer':('乙女の祈り',"The Maiden's Prayer"),'Chopin_Nocturne_Op9_No2':('ノクターン 第2番','Nocturne Op. 9 No. 2'),
+'Bizet_Carmen_Intermezzo':('カルメン 間奏曲','Carmen: Intermezzo'),
 'Bizet_Carmen_Prelude_Toreador':('カルメン 前奏曲「闘牛士」','Carmen: Prelude (Les Toréadors)'),
 'Elgar_Pomp_and_Circumstance_No1':('威風堂々 第1番','Pomp and Circumstance March No. 1'),
 'Grieg_Peer_Gynt_Suite1_1_Morning_Mood':('ペール・ギュント 朝','Peer Gynt: Morning Mood'),'Grieg_Peer_Gynt_Suite1_2_Death_of_Ase':('ペール・ギュント オーセの死','Peer Gynt: Death of Åse'),'Grieg_Peer_Gynt_Suite1_3_Anitras_Dance':('ペール・ギュント アニトラの踊り',"Peer Gynt: Anitra's Dance"),'Grieg_Peer_Gynt_Suite1_4_Hall_of_the_Mountain_King':('ペール・ギュント 山の魔王の宮殿にて','Peer Gynt: In the Hall of the Mountain King'),
