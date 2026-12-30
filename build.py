@@ -2,6 +2,7 @@
 import os,re,html,sys
 here=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,here)
 from instruments import instruments,duration
+from notes import N as NOTE,NOCMP,BOTH
 cred=open(os.path.join(here,'../orchestra-midi-from-scores/CREDITS.md')).read()
 J={'Bach_Air_on_the_G_String':('G線上のアリア','Air on the G String'),'Bach_Jesu_Joy_of_Mans_Desiring':('主よ、人の望みの喜びよ',"Jesu, Joy of Man's Desiring"),
 'Badarzewska_Maidens_Prayer':('乙女の祈り',"The Maiden's Prayer"),'Chopin_Nocturne_Op9_No2':('ノクターン 第2番','Nocturne Op. 9 No. 2'),
@@ -19,14 +20,15 @@ C={'Bach':('バッハ','J. S. Bach'),'Badarzewska':('バダジェフスカ','Bą
 rows=[[c.strip() for c in l.strip().strip('|').split('|')] for l in cred.split('\n') if l.startswith('| `')]
 def md(s): return re.sub(r'\[([^\]]+)\]\((https://[^)]+)\)',r'<a href="\2">\1</a>',html.escape(s,quote=False).replace('**',''))
 def credit(n):
-    r=[r for r in rows if (r[0].strip('`')==n+'.mid' or r[0].endswith('*.mid`') and n.startswith(r[0].strip('`')[:-5]))]; assert len(r)==1,(n,r); return md(r[0][2]),md(r[0][3]),md(r[0][5])
+    r=[r for r in rows if (r[0].strip('`')==n+'.mid' or r[0].endswith('*.mid`') and n.startswith(r[0].strip('`')[:-5]))]; assert len(r)==1,(n,r); return md(r[0][2]),md(r[0][3]),md(r[0][4]),md(r[0][5])
 def two(t,ja,en): return f'<{t} lang="ja">{html.escape(ja)}</{t}><{t} lang="en">{html.escape(en)}</{t}>'
-mids=sorted(f[:-4] for f in os.listdir(os.path.join(here,'midi')) if f.endswith('.mid')); assert set(mids)==set(J),set(mids)^set(J)
+mids=sorted(f[:-4] for f in os.listdir(os.path.join(here,'midi')) if f.endswith('.mid')); assert set(mids)==set(J)==set(NOTE),(set(mids)^set(J),set(mids)^set(NOTE))
 O=[]; last=None
 for n in sorted(mids,key=lambda n:(list(C).index(n.split('_')[0]),n)):
-    c=n.split('_')[0]; src,sl,li=credit(n)
+    c=n.split('_')[0]; src,sl,ck,li=credit(n)
+    ck=two("span","上の2つの楽譜どうし","The two scores above, with each other") if n in BOTH else two("span","なし","None") if n in NOCMP or ck=="—" else ck
     if c!=last: O.append(('</ol></section>' if last else '')+f'<section><h2>{two("span",*C[c])}</h2><ol>'); last=c
     p=f'{here}/midi/{n}.mid'; d=duration(p); ins=instruments(p)[0]; assert all(os.path.exists(f'{here}/sounds/{x}.bin') for x in ins),(n,'先に make_sounds.py'); mm=f'{int(d)//60}:{int(d)%60:02d}'
-    O.append(f'<li data-n="{n}" data-i="{" ".join(ins)}" data-c="{html.escape("|".join(C[c]))}"><button class="play" type="button"><i aria-hidden="true"></i>{two("span",*J[n])}<time>{mm}</time></button><details><summary>{two("span","MIDIの保存・楽譜・利用条件","MIDI, score & license")}</summary><p>{two("b","もとの楽譜: ","Source score: ")}{src}（{sl}）</p><p>{two("b","この曲の条件: ","License of this file: ")}{li}</p><p><a href="midi/{n}.mid" download>{two("span","MIDIファイルを保存","Download MIDI")}</a></p></details></li>')
+    O.append(f'<li data-n="{n}" data-i="{" ".join(ins)}" data-c="{html.escape("|".join(C[c]))}"><button class="play" type="button"><i aria-hidden="true"></i>{two("span",*J[n])}<time>{mm}</time></button><details><summary>{two("span","MIDIの保存・楽譜・直した所・利用条件","MIDI, score, corrections & license")}</summary><p>{two("b","もとの楽譜: ","Source score: ")}{src}（{sl}）</p><p>{two("b","見比べた楽譜: ","Compared with: ")}{ck}</p><p>{two("b","直した所: ","Corrections: ")}{two("span",*NOTE[n])}</p><p>{two("b","この曲の条件: ","License of this file: ")}{li}</p><p><a href="midi/{n}.mid" download>{two("span","MIDIファイルを保存","Download MIDI")}</a></p></details></li>')
 O.append('</ol></section>'); t=open(os.path.join(here,'template.html')).read(); assert t.count('<!--SONGS-->')==1
 open(os.path.join(here,'index.html'),'w').write(t.replace('<!--SONGS-->','\n'.join(O)).replace('{{N}}',str(len(mids)))); print(len(mids),'曲')
