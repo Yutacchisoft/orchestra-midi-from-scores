@@ -33,6 +33,7 @@ Every piece was **changed** from its source: converted to performance data, corr
 | `Bizet_Carmen_Aragonaise.mid` | ビゼー 「カルメン」アラゴネーズ（第4幕への間奏曲）<br>Bizet: Carmen, Aragonaise (Entr'acte to Act IV) | [#517383](https://imslp.org/wiki/Special:ReverseLookup/517383) Choudens, 1877 | Public Domain | [#416883](https://imslp.org/wiki/Special:ReverseLookup/416883) Choudens, 1885 (Public Domain) | **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)** |
 | `Bizet_Carmen_Habanera.mid` | ビゼー 「カルメン」ハバネラ（恋は野の鳥）<br>Bizet: Carmen, Habanera | [#517383](https://imslp.org/wiki/Special:ReverseLookup/517383) Choudens, 1877 | Public Domain | — | **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)** |
 | `Bizet_Carmen_Seguidilla.mid` | ビゼー 「カルメン」セギディーリャ<br>Bizet: Carmen, Seguidilla and Duet | [#517383](https://imslp.org/wiki/Special:ReverseLookup/517383) Choudens, 1877 | Public Domain | — | **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)** |
+| `Bizet_Carmen_Chanson_Boheme.mid` | ビゼー 「カルメン」ジプシーの歌<br>Bizet: Carmen, Chanson bohème (Gypsy Song) | [#517383](https://imslp.org/wiki/Special:ReverseLookup/517383) Choudens, 1877 | Public Domain | — | **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)** |
 
 - ハレルヤ・コーラス / Hallelujah Chorus: IMSLP の表示は CC BY 3.0 ですが、作業の記録には CC BY-SA とあったので、厳しいほうに合わせました。 / IMSLP lists CC BY 3.0; our working notes said BY-SA, so the stricter one is used.
 - 楽譜そのもの（PDF・画像）は入れていません。上の #番号 から IMSLP のページへ行けます。 / Score PDFs are not included; follow the IMSLP links.
