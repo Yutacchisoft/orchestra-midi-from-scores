@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-楽譜の全パート・全曲から作った、クラシック音楽の MIDI 39ファイルです。録音よりずっと小さいので（全部で約2MB）、電波の届かない電車の中でも、手元の MIDI プレーヤーで聴けます。
+楽譜の全パート・全曲から作った、クラシック音楽の MIDI 40ファイルです。録音よりずっと小さいので（全部で約2MB）、電波の届かない電車の中でも、手元の MIDI プレーヤーで聴けます。
 
 - **その場で聴く**: [https://yutacchisoft.github.io/orchestra-midi-from-scores/](https://yutacchisoft.github.io/orchestra-midi-from-scores/)
 - **MIDIで聴く**: [`midi/`](midi) のファイルを、General MIDI の音源（FluidR3 GM など）で鳴らしてください。
