@@ -1,0 +1,34 @@
+# Orchestra MIDI from scores
+
+[日本語](README.ja.md)
+
+36 classical MIDI files made from full scores: every part, complete pieces or movements. All of them together are about 1.8 MB, so they fit where recordings don't.
+
+- **Listen**: play the files in [`midi/`](midi) with any General MIDI SoundFont (for example FluidR3 GM).
+- **Sources and licenses**: [CREDITS.md](CREDITS.md). **The license differs per piece.** 02 (Radetzky March) and 09 (Pachelbel's Canon) are non-commercial only.
+- **How each piece was made**: [docs/HOW_IT_WAS_MADE.md](docs/HOW_IT_WAS_MADE.md) (in Japanese) lists the editions used, the corrections made, what we decided ourselves, and what was not checked.
+
+## How they were made
+
+Claude, Anthropic's AI, read or transcribed public scores from IMSLP. Problems a human listener noticed were fixed too. These are not transcribed by ear, and not reworked from other people's MIDI files.
+
+1. Read the notes out of a typeset score, or transcribe a printed one by eye
+2. Check by program that every bar has the right number of beats
+3. For most pieces, compare with another edition and settle differences by looking at the print (how much was compared varies by piece)
+4. Add tempo, dynamics and articulation. Where the score says nothing, these are our choices
+
+**Mistakes may remain.** Some pieces were only spot-checked, and the notes for each piece say so.
+
+## Found a mistake?
+
+Open an issue with the piece number and roughly when it happens (minutes and seconds). You don't need to read music. A bar number or a link to a correct score helps.
+
+## Editing
+
+`source/*.score` files are zlib-compressed JSON. Notes are `[start, length, part, pitch, velocity]`, with 1920 ticks per quarter note. Rebuild the MIDI files with plain Python 3:
+
+```
+python3 tools/make_midi.py
+```
+
+`tools/reader/` holds the scripts used to turn scores into `source/`. They are here as a record, and won't run as is because the score PDFs are not included.
