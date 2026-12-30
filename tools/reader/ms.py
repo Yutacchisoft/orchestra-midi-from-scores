@@ -16,6 +16,10 @@ MD={'p':'p','f':'f','π':'pp','Ä':'ff','ê':'fp','F':'mf','P':'mp','S':'sf','Z'
 EM={'clefs.G':'G','clefs.F':'F','clefs.C':'C','clefs.G_change':'G','clefs.F_change':'F','clefs.C_change':'C','accidentals.sharp':'#','accidentals.natural':'n','accidentals.flat':'b','accidentals.doublesharp':'x','accidentals.flatflat':'bb','noteheads.s0':'H1','noteheads.s1':'H2','noteheads.s2':'H4','dots.dot':'dot','rests.0':'R1','rests.1':'R2','rests.1o':'R2','rests.0o':'R1','rests.2':'R4','rests.3':'R8','rests.4':'R16','rests.5':'R32','scripts.trill':'tr','scripts.staccato':'st','scripts.ufermata':'fer','scripts.dfermata':'fer','scripts.sforzato':'acc','timesig.C44':'c','timesig.C22':'cut','flags.u3':'fl1','flags.d3':'fl1','flags.u4':'fl2','flags.d4':'fl2','flags.u5':'fl3','flags.d5':'fl3','scripts.ustaccatissimo':'wed','scripts.dstaccatissimo':'wed'}
 # capella の PriMus
 PM={'!':'G','"':'F','#':'C','˝':'#','E':'c','0':'H4','/':'H2','.':'H1','2':'R1','3':'R2','4':'R4','5':'R8','Z':'dot','{':'fl1','\n':'fl1','\x0f':'fl2','\x10':'fl2','½':'tr','\x14':'n','É':'wed','Ê':'wed'}
+# Sibelius の Opus（字体, 文字）
+OP={'&':'G','?':'F','B':'C','C':'cut','c':'c','#':'#','b':'b','n':'n','∑':'R1','Ó':'R2','Œ':'R4','‰':'R8','≈':'R16','w':'H1','˙':'H2','œ':'H4','¿':'H4','O':'H2','J':'fl1','j':'fl1','^':'marc','v':'marc','>':'acc','-':'ten','.':'.','Ÿ':'tr','~':'wav','U':'fer','/':'perc'}
+OS={'™':'rdot','æ':'trem3','—':'H1','~':'H1x','e':'H4','E':'H2','%':'H1','?':'gsl'}
+OT={'f':'f','p':'p','m':'m','s':'s','z':'z'}
 def rects(FL,LN): # 細い長方形で描かれた線を、線に直す
     o=[]
     for f in FL:
@@ -77,6 +81,19 @@ def read_ms0(fn,pages=None):
             c=ord(g[5][0]) if g[5] else 0
             if g[5] and g[5][0]=='@':
                 if g[5][1:] in EM: gl.append(Obj(k=EM[g[5][1:]],x=g[0],y=g[1],s=g[4],c=c))
+                continue
+            if g[2]=='OpusStd' and g[5] in OP:
+                k=OP[g[5]]
+                if k=='.': q=g[4]/4; k='st' if any(h[2] in('OpusStd','OpusSpecialStd') and h[5] in tuple('œ˙w¿OeE%') and h[4]>g[4]*.8 and abs(h[0]+.45*q-g[0]-.2*q)<.5*q and .8*q<abs(h[1]-g[1]) for h in G) and not any(h[2]=='OpusStd' and h[5] in tuple('œ˙w') and .9*q<g[0]-h[0]<2.6*q and abs(h[1]-g[1])<.65*q for h in G) else 'dot'
+                gl.append(Obj(k=k,x=g[0],y=g[1],s=g[4],c=0)); continue
+            if g[2]=='OpusSpecialStd':
+                if g[5]=='™': # 付点と反復記号の点は同じ字
+                    q=g[4]/4; near_=any((h[2]=='OpusStd' and h[5] in tuple('œ˙w¿OŒ‰Ó') or h[2]=='OpusSpecialStd' and h[5] in tuple('eE%')) and .5*q<g[0]-h[0]<3.4*q and abs(h[1]-g[1])<.75*q for h in G)
+                    gl.append(Obj(k='dot' if near_ else 'rdot',x=g[0],y=g[1],s=g[4],c=0)); continue
+                if g[5] in OS: gl.append(Obj(k=OS[g[5]],x=g[0],y=g[1],s=g[4],c=0,cue=g[5] in 'eE%'))
+                continue
+            if g[2]=='OpusTextStd':
+                if g[5] in OT: dy.append(Obj(k=OT[g[5]],x=g[0],y=g[1],s=g[4]))
                 continue
             if g[2].startswith('PriMus'):
                 if g[5] in PM: gl.append(Obj(k=PM[g[5]],x=g[0],y=g[1],s=g[4],c=c))

@@ -13,8 +13,8 @@ def vlq(v):
     b = [v & 127]; v >>= 7
     while v: b.append(v & 127 | 128); v >>= 7
     return bytes(reversed(b))
-GM = {'Ha': 46, 'Org': 19, 'Gl': 9, 'So': 40, 'Pf': 0, 'S': 53, 'A': 53, 'T': 53, 'B': 53, 'CA': 69, 'Picc': 72, 'Fl': 73, 'Ob': 68, 'Cl': 71, 'Fg': 70, 'Cfg': 70, 'Hn': 60, 'Tp': 56, 'Tb': 57, 'Tu': 58, 'Tim': 47, 'Vn1': 48, 'Vn2': 48, 'Vn3': 48, 'Va': 48, 'Vc': 48, 'Va2': 48, 'Vc2': 48, 'Cb': 43}
-PAN = {'Ha': 34, 'Org': 64, 'Gl': 64, 'So': 60, 'Pf': 64, 'S': 48, 'A': 58, 'T': 70, 'B': 80, 'CA': 66, 'Picc': 58, 'Fl': 56, 'Ob': 70, 'Cl': 54, 'Fg': 74, 'Cfg': 74, 'Hn': 40, 'Tp': 78, 'Tb': 88, 'Tu': 92, 'Tim': 60, 'Vn1': 36, 'Vn2': 50, 'Vn3': 74, 'Va': 78, 'Vc': 88, 'Va2': 74, 'Vc2': 92, 'Cb': 98, 'Dr': 64}
+GM = {'ASx': 65, 'TSx': 66, 'BSx': 67, 'Eu': 60, 'Ha': 46, 'Org': 19, 'Gl': 9, 'So': 40, 'Pf': 0, 'S': 53, 'A': 53, 'T': 53, 'B': 53, 'CA': 69, 'Picc': 72, 'Fl': 73, 'Ob': 68, 'Cl': 71, 'Fg': 70, 'Cfg': 70, 'Hn': 60, 'Tp': 56, 'Tb': 57, 'Tu': 58, 'Tim': 47, 'Vn1': 48, 'Vn2': 48, 'Vn3': 48, 'Va': 48, 'Vc': 48, 'Va2': 48, 'Vc2': 48, 'Cb': 43}
+PAN = {'ASx': 60, 'TSx': 66, 'BSx': 72, 'Eu': 84, 'Ha': 34, 'Org': 64, 'Gl': 64, 'So': 60, 'Pf': 64, 'S': 48, 'A': 58, 'T': 70, 'B': 80, 'CA': 66, 'Picc': 58, 'Fl': 56, 'Ob': 70, 'Cl': 54, 'Fg': 74, 'Cfg': 74, 'Hn': 40, 'Tp': 78, 'Tb': 88, 'Tu': 92, 'Tim': 60, 'Vn1': 36, 'Vn2': 50, 'Vn3': 74, 'Va': 78, 'Vc': 88, 'Va2': 74, 'Vc2': 92, 'Cb': 98, 'Dr': 64}
 
 class Score:
     def __init__(s, title, bar, parts, pizz=()):
@@ -145,6 +145,7 @@ def carmen_seguidilla(): s = full('cseg', 'Fl Ob Cl Fg Hn Tp Tb Tim Ha S Vn1 Vn2
 def carmen_boheme(): s = full('cgyp', 'Picc Fl Ob Cl Fg Hn Tp Tim Ha Dr S Vn1 Vn2 Va Vc Cb', dict(Tb='S'), bar=3); s.offbeat = ('Vn1',); return s # 印刷譜で確認: 第1バイオリンは49〜92・108〜127小節などで「休み＋8分」の後打ちの伴奏。S=カルメン、フラスキータ、メルセデスの歌。歌が終わる170小節から、同じチャンネルでトロンボーンが鳴る
 def carmen_couplets(): return full('ctor', 'Picc Fl Ob Cl Fg Hn Tp Tb Tim Dr S Vn1 Vn2 Va Vc Cb')
 def verdi_dies(): return full('vdies', 'Picc Fl Ob Cl Fg Hn Tp Tb Tim Dr S Vn1 Vn2 Va Vc Cb', progs=[(0, 'Dr', 48)]) # S=合唱の4声部。オフィクレイドはトロンボーンと同じチャンネル。打楽器は大太鼓だけなので、オーケストラ用の打楽器の組（48番）を使う
+def stars(): return full('stars', 'Picc Fl Ob Cl Fg ASx TSx BSx Tp Hn Tb Eu Tu Ha Gl Dr', progs=[(0, 'Dr', 48)]) # 吹奏楽の原曲。クラリネット5段・コルネット4段は1つのチャンネルにまとめる。Eu=ユーフォニアム（音の素材に無いのでホルンの音）
 def ekn1(): return full('ekn1', STR)
 def ekn2(): return full('ekn2', STR, bar=2)
 def ekn3(): return full('ekn3', STR, bar=3)
@@ -198,7 +199,8 @@ Bizet_Carmen_Habanera carmen_habanera
 Bizet_Carmen_Seguidilla carmen_seguidilla
 Bizet_Carmen_Chanson_Boheme carmen_boheme
 Bizet_Carmen_Toreador_Song carmen_couplets
-Verdi_Requiem_Dies_Irae verdi_dies"""
+Verdi_Requiem_Dies_Irae verdi_dies
+Sousa_The_Stars_and_Stripes_Forever stars"""
 
 # 曲ごとの音量（コントロール 7。1曲の中では全パート同じ）。聴いた大きさを約 -18 LUFS にそろえる値。組の曲は1つの値
 # Per-piece volume (CC 7, the same for every part), chosen so pieces play at about -18 LUFS. Movements of one work share a value.
@@ -207,7 +209,7 @@ VOLUME = dict(
     ekn1=95, ekn2=95, ekn3=95, ekn4=95, nocturne=127, maiden=127, jtv=127, camp=111, fig=51,
     hallelujah=60, dies=53, sea11=86, sea12=86, sea13=86, sea21=86, sea22=86, sea23=86, sea31=86,
     sea32=86, sea33=86, sea41=86, sea42=86, sea43=86, fate1=53, fate2=53, fate3=53, fate4=53,
-    walkure=51, elgar=42, carmen_toreador=48, carmen_intermezzo=99, carmen_alcala=115, carmen_fate=65, carmen_aragonaise=62, carmen_habanera=74, carmen_seguidilla=89, carmen_boheme=64, carmen_couplets=59, verdi_dies=38)
+    walkure=51, elgar=42, carmen_toreador=48, carmen_intermezzo=99, carmen_alcala=115, carmen_fate=65, carmen_aragonaise=62, carmen_habanera=74, carmen_seguidilla=89, carmen_boheme=64, carmen_couplets=59, verdi_dies=38, stars=50)
 
 if __name__ == '__main__':
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
