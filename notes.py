@@ -6,6 +6,8 @@ N={
  'The typeset was compared in full with the 1884 edition. One place in the violins and one in the tenors now follow 1884, and the trumpet that doubles the choir was added. Tempo and dynamics are our choice.'),
 'Badarzewska_Maidens_Prayer':('昔の楽譜を見て書き起こし、アメリカ版と見比べました。楽譜から変えた音はありません。速さと細かい強弱はこちらで決めました。',
  'Transcribed from an old printed edition and compared with an American one. No notes were changed. Tempo and fine dynamics are our choice.'),
+'Bizet_Carmen_Dragoons_of_Alcala':('1885年の楽譜を見て、全パートを書き起こしました。くり返しや受け渡しの57か所を突き合わせました。フルートの1つの音に、印刷で抜けていたと思われる♯を補いました。別の版とは見比べていません。',
+ 'Every part was transcribed from the 1885 score, and 57 repeated or echoed passages were checked against each other. One sharp that appears to be missing in print was added in the flute. Not compared with another edition.'),
 'Bizet_Carmen_Intermezzo':('1885年の楽譜を見て、全パートを書き起こしました。同じ旋律を弾く楽器どうしを突き合わせて確かめました。楽譜から変えた音はありません。別の版とは見比べていません。',
  'Every part was transcribed from the 1885 score, and instruments sharing a melody were checked against each other. No notes were changed. Not compared with another edition.'),
 'Bizet_Carmen_Prelude_Toreador':('打ち直し版には、変えられた和音や抜けた音がありました。全曲を1885年の楽譜と見比べ、ホルン4本を書き直し、コルネットの抜けていた駆け上がりと和音、第2バイオリンのハモリ、ほかの楽器の数音を直しました。',
