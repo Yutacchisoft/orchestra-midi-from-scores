@@ -1,0 +1,28 @@
+# index.html を作り直す: python3 build.py （CREDITS.md は main ブランチの手元 ../orchestra-midi-from-scores から読む）
+import os,re,html,json,subprocess
+here=os.path.dirname(os.path.abspath(__file__)); cred=open(os.path.join(here,'../orchestra-midi-from-scores/CREDITS.md')).read()
+J={'Bach_Air_on_the_G_String':('G線上のアリア','Air on the G String'),'Bach_Jesu_Joy_of_Mans_Desiring':('主よ、人の望みの喜びよ',"Jesu, Joy of Man's Desiring"),
+'Badarzewska_Maidens_Prayer':('乙女の祈り',"The Maiden's Prayer"),'Chopin_Nocturne_Op9_No2':('ノクターン 第2番','Nocturne Op. 9 No. 2'),
+'Grieg_Peer_Gynt_Suite1_1_Morning_Mood':('ペール・ギュント 朝','Peer Gynt: Morning Mood'),'Grieg_Peer_Gynt_Suite1_2_Death_of_Ase':('ペール・ギュント オーセの死','Peer Gynt: Death of Åse'),'Grieg_Peer_Gynt_Suite1_3_Anitras_Dance':('ペール・ギュント アニトラの踊り',"Peer Gynt: Anitra's Dance"),'Grieg_Peer_Gynt_Suite1_4_Hall_of_the_Mountain_King':('ペール・ギュント 山の魔王の宮殿にて','Peer Gynt: In the Hall of the Mountain King'),
+'Handel_Hallelujah_Chorus':('ハレルヤ・コーラス','Hallelujah Chorus'),'Liszt_La_Campanella':('ラ・カンパネラ','La Campanella'),
+'Mozart_Marriage_of_Figaro_Overture':('フィガロの結婚 序曲','The Marriage of Figaro: Overture'),'Mozart_Requiem_Dies_irae':('レクイエム 怒りの日','Requiem: Dies irae'),'Pachelbel_Canon':('カノン','Canon in D'),
+'Rossini_William_Tell_Overture':('ウィリアム・テル 序曲','William Tell Overture'),'Satie_Je_te_veux':('あなたが欲しい（ジュ・トゥ・ヴー）','Je te veux'),'Strauss_I_Radetzky_March':('ラデツキー行進曲','Radetzky March'),'Wagner_Ride_of_the_Valkyries':('ワルキューレの騎行','Ride of the Valkyries')}
+for i,(a,b) in enumerate([('アレグロ','Allegro'),('ロマンツェ','Romanze'),('メヌエット','Menuetto'),('ロンド','Rondo')],1): J[f'Mozart_Eine_kleine_Nachtmusik_{i}']=(f'アイネ・クライネ・ナハトムジーク 第{i}楽章 {a}',f'Eine kleine Nachtmusik: {i}. {b}')
+for i in range(1,5): J[f'Beethoven_Symphony5_{i}']=(f'交響曲第5番「運命」第{i}楽章',f'Symphony No. 5: Movement {i}')
+for i,(a,b) in enumerate([('春','Spring'),('夏','Summer'),('秋','Autumn'),('冬','Winter')],1):
+    for k in (1,2,3): J[f'Vivaldi_Four_Seasons_{i}_{b}_{k}']=(f'四季「{a}」第{k}楽章',f'The Four Seasons, {b}: Movement {k}')
+C={'Bach':('バッハ','J. S. Bach'),'Badarzewska':('バダジェフスカ','Bądarzewska'),'Beethoven':('ベートーベン','Beethoven'),'Chopin':('ショパン','Chopin'),'Grieg':('グリーグ','Grieg'),'Handel':('ヘンデル','Handel'),'Liszt':('リスト','Liszt'),'Mozart':('モーツァルト','Mozart'),'Pachelbel':('パッヘルベル','Pachelbel'),'Rossini':('ロッシーニ','Rossini'),'Satie':('サティ','Satie'),'Strauss':('シュトラウス1世','J. Strauss I'),'Vivaldi':('ヴィヴァルディ','Vivaldi'),'Wagner':('ワーグナー','Wagner')}
+rows=[[c.strip() for c in l.strip().strip('|').split('|')] for l in cred.split('\n') if l.startswith('| `')]
+def md(s): return re.sub(r'\[([^\]]+)\]\((https://[^)]+)\)',r'<a href="\2">\1</a>',html.escape(s,quote=False).replace('**',''))
+def credit(n):
+    r=[r for r in rows if (r[0].strip('`')==n+'.mid' or r[0].endswith('*.mid`') and n.startswith(r[0].strip('`')[:-5]))]; assert len(r)==1,(n,r); return md(r[0][2]),md(r[0][3]),md(r[0][5])
+def two(t,ja,en): return f'<{t} lang="ja">{html.escape(ja)}</{t}><{t} lang="en">{html.escape(en)}</{t}>'
+mids=sorted(f[:-4] for f in os.listdir(os.path.join(here,'midi')) if f.endswith('.mid')); assert set(mids)==set(J),set(mids)^set(J)
+O=[]; last=None
+for n in sorted(mids,key=lambda n:(list(C).index(n.split('_')[0]),n)):
+    c=n.split('_')[0]; src,sl,li=credit(n)
+    if c!=last: O.append(('</ol></section>' if last else '')+f'<section><h2>{two("span",*C[c])}</h2><ol>'); last=c
+    d=float(re.search(r'estimated duration: ([\d.]+)',subprocess.run(['afinfo',f'{here}/audio/{n}.m4a'],capture_output=True,text=True).stdout)[1]); mm=f'{int(d)//60}:{int(d)%60:02d}'
+    O.append(f'<li data-n="{n}" data-c="{html.escape("|".join(C[c]))}"><button class="play" type="button"><i aria-hidden="true"></i>{two("span",*J[n])}<time>{mm}</time></button><details><summary>{two("span","MIDIの保存・楽譜・利用条件","MIDI, score & license")}</summary><p>{two("b","もとの楽譜: ","Source score: ")}{src}（{sl}）</p><p>{two("b","この曲の条件: ","License of this file: ")}{li}</p><p><a href="midi/{n}.mid" download>{two("span","MIDIファイルを保存","Download MIDI")}</a></p></details></li>')
+O.append('</ol></section>'); t=open(os.path.join(here,'template.html')).read(); assert t.count('<!--SONGS-->')==1
+open(os.path.join(here,'index.html'),'w').write(t.replace('<!--SONGS-->','\n'.join(O)).replace('{{N}}',str(len(mids)))); print(len(mids),'曲')

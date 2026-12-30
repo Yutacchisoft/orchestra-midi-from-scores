@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!-- build.py が template.html から作ったページ -->
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>楽譜から作ったクラシック / Classical music from scores</title>
+<meta name="description" content="無料の楽譜から全パートを作ったクラシック{{N}}曲を、その場で聴けます。MIDIファイルも無料。 / {{N}} classical pieces built from full scores. Listen here or download the MIDI files, free.">
+<style>
+:root{color-scheme:light dark;--bg:#f7f5f0;--fg:#22252b;--sub:#626771;--line:#dcd8cd;--on:#8c2f1b;--bar:#fffdf8}
+@media(prefers-color-scheme:dark){:root{--bg:#17191d;--fg:#eceae4;--sub:#a3a7af;--line:#33373e;--on:#f0a186;--bar:#202329}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.7 -apple-system,"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;padding-bottom:150px}
+html:not(.en) [lang=en],html.en body [lang=ja]{display:none}
+main,header,.in{max-width:720px;margin:auto;padding:0 20px}header{padding-top:28px}
+h1{font:600 clamp(26px,6vw,38px)/1.35 "Hiragino Mincho ProN","Noto Serif JP",Georgia,serif;margin:18px 0 10px;text-wrap:balance}
+header p{margin:0 0 10px;max-width:38em}.small{color:var(--sub);font-size:14px}a{color:inherit;text-underline-offset:3px}
+#lang{float:right;background:none;border:1px solid var(--line);border-radius:6px;color:inherit;font:inherit;font-size:14px;padding:6px 12px;min-height:36px;cursor:pointer}
+.nb{display:inline-block}h2{font:600 19px/1.4 "Hiragino Mincho ProN","Noto Serif JP",Georgia,serif;margin:34px 0 4px}ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+li{border-bottom:1px solid var(--line)}.play{display:flex;gap:12px;align-items:center;width:100%;min-height:50px;background:none;border:0;color:inherit;font:inherit;text-align:left;padding:9px 0;cursor:pointer}
+.play span{flex:1;overflow-wrap:anywhere}time{color:var(--sub);font-size:14px;font-variant-numeric:tabular-nums}
+i{flex:none;width:0;height:0;border-style:solid;border-width:7px 0 7px 12px;border-color:transparent transparent transparent var(--sub)}
+.cur .play{color:var(--on);font-weight:600}.cur i{border-left-color:var(--on)}.playing .cur i,#pp.on i{border:solid var(--on);border-width:0 4px;width:12px;height:14px}
+details{font-size:14px;color:var(--sub);margin:-6px 0 8px 24px}summary{cursor:pointer;padding:4px 0}details p{margin:4px 0;overflow-wrap:anywhere}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--on);outline-offset:2px}
+#bar{position:fixed;left:0;right:0;bottom:0;background:var(--bar);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+#bar[hidden]{display:none}.now{display:flex;align-items:center;gap:6px}.now b{flex:1;min-width:0;font-size:15px;line-height:1.4}
+.now button{width:46px;height:46px;flex:none;display:grid;place-items:center;background:none;border:0;color:inherit;font:inherit;font-size:20px;cursor:pointer}#pp i{border-left-color:var(--on);border-width:9px 0 9px 15px}#pp.on i{height:18px;border-width:0 5px;width:15px}
+.seek{display:flex;align-items:center;gap:10px}input{flex:1;min-width:0;accent-color:var(--on);height:28px}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line)}
+</style></head><body>
+<header><button id="lang" type="button">English</button>
+<h1><span lang="ja"><span class="nb">楽譜から作った</span><span class="nb">クラシック</span></span><span lang="en">Classical music, built from the scores</span></h1>
+<p lang="ja">無料で公開されている楽譜の全パートから作った{{N}}曲です。曲名を押すと、その場で聴けます。MIDIファイルも無料で保存できます。</p>
+<p lang="en">{{N}} pieces made from every part of freely available scores. Tap a title to listen. The MIDI files are free to download.</p>
+<p class="small" lang="ja">AI「Claude」が楽譜を読み取って作り、コンピューターの音源で鳴らしています。人の演奏の録音ではありません。まちがいが残っている曲もあるかもしれません。</p>
+<p class="small" lang="en">Claude, an AI, read the scores, and a software synthesizer plays them. These are not recordings of human performers, and mistakes may remain.</p></header>
+<main>
+<!--SONGS-->
+<footer class="small">
+<p lang="ja">変な所を見つけたら、曲名と「何分何秒ごろ」を<a href="https://github.com/Yutacchisoft/orchestra-midi-from-scores/issues">GitHubで教えてください</a>。楽譜が読めなくても大丈夫です。</p>
+<p lang="en">Heard something wrong? <a href="https://github.com/Yutacchisoft/orchestra-midi-from-scores/issues">Tell us on GitHub</a> with the title and roughly when it happens. You don't need to read music.</p>
+<p lang="ja">利用条件は曲ごとに違い、音声にもMIDIと同じ条件が付きます。どの曲も、もとの楽譜に音の直しや速さ・強弱などの変更を加えています。<a href="https://github.com/Yutacchisoft/orchestra-midi-from-scores/blob/main/CREDITS.md">出所の一覧</a>・<a href="https://github.com/Yutacchisoft/orchestra-midi-from-scores/blob/main/docs/HOW_IT_WAS_MADE.md">作り方</a>・<a href="https://github.com/Yutacchisoft/orchestra-midi-from-scores">全部まとめて入手</a></p>
+<p lang="en">Licenses differ per piece, and the audio carries the same license as the MIDI. Every piece was changed from its source: notes corrected, tempo and dynamics added. <a href="https://github.com/Yutacchisoft/orchestra-midi-from-scores/blob/main/CREDITS.md">All sources</a> · <a href="https://github.com/Yutacchisoft/orchestra-midi-from-scores/blob/main/docs/HOW_IT_WAS_MADE.md">How it was made (Japanese)</a> · <a href="https://github.com/Yutacchisoft/orchestra-midi-from-scores">Get everything</a></p>
+<p><span lang="ja">音源</span><span lang="en">Sounds</span>: <a href="FluidR3_LICENSE.txt">Fluid R3 GM (MIT)</a></p>
+</footer></main>
+<div id="bar" hidden><div class="in"><div class="now"><b id="ttl"></b><button id="pv" type="button" aria-label="前の曲 / Previous">⏮︎</button><button id="pp" type="button" aria-label="再生・一時停止 / Play or pause"><i></i></button><button id="nx" type="button" aria-label="次の曲 / Next">⏭︎</button></div>
+<div class="seek small"><span id="t0">0:00</span><input id="sk" type="range" min="0" max="1000" value="0" aria-label="再生位置 / Position"><span id="t1">0:00</span></div><div id="err" class="small" role="status"></div></div></div>
+<audio id="au" preload="none"></audio>
+<script>
+const $=i=>document.getElementById(i),H=document.documentElement,au=$('au'),L=[...document.querySelectorAll('li[data-n]')];let k=-1,drag=false;
+const en=()=>H.classList.contains('en'),mm=s=>isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00';
+const name=l=>l.querySelector('.play span[lang='+(en()?'en':'ja')+']').textContent,comp=l=>l.dataset.c.split('|')[en()?1:0];
+function label(){if(k<0)return;$('ttl').textContent=comp(L[k])+' '+name(L[k]);if('mediaSession'in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:name(L[k]),artist:comp(L[k])})}
+function lang(e,save){H.classList.toggle('en',e);H.lang=e?'en':'ja';$('lang').textContent=e?'日本語':'English';if(save)try{localStorage.lang=e?'en':'ja'}catch(_){}label()}
+let s=null;try{s=localStorage.lang}catch(_){}lang(s?s=='en':!(navigator.language||'ja').startsWith('ja'));$('lang').onclick=()=>lang(!en(),true);
+function go(){au.play().catch(e=>{if(e.name!='AbortError')bad()})}
+function bad(){$('err').textContent=en()?'Could not play. Check your connection and try again.':'再生できませんでした。通信の状態を確かめて、もう一度押してください。'}
+function start(i){k=(i+L.length)%L.length;L.forEach((l,j)=>l.classList.toggle('cur',j==k));$('bar').hidden=false;$('err').textContent='';$('sk').value=0;$('t0').textContent='0:00';$('t1').textContent=L[k].querySelector('time').textContent;au.src='audio/'+L[k].dataset.n+'.m4a';label();go()}
+const toggle=()=>au.paused?go():au.pause();
+L.forEach((l,i)=>l.querySelector('.play').onclick=()=>i==k&&!au.error?toggle():start(i));
+$('pp').onclick=()=>au.error?start(k):toggle();$('nx').onclick=()=>start(k+1);$('pv').onclick=()=>au.currentTime>3?au.currentTime=0:start(k-1);
+au.onplay=au.onpause=()=>{document.body.classList.toggle('playing',!au.paused);$('pp').classList.toggle('on',!au.paused)};
+au.onplaying=()=>$('err').textContent='';au.onerror=()=>{if(k>=0)bad()};au.onended=()=>{if(k<L.length-1)start(k+1)};
+au.ontimeupdate=()=>{if(drag||!au.duration)return;$('sk').value=au.currentTime/au.duration*1000;$('t0').textContent=mm(au.currentTime);$('t1').textContent=mm(au.duration)};
+$('sk').oninput=()=>{drag=true;$('t0').textContent=mm($('sk').value/1000*(au.duration||0))};$('sk').onchange=()=>{if(au.duration)au.currentTime=$('sk').value/1000*au.duration;drag=false};
+if('mediaSession'in navigator){const m=navigator.mediaSession;m.setActionHandler('play',go);m.setActionHandler('pause',()=>au.pause());m.setActionHandler('nexttrack',()=>start(k+1));m.setActionHandler('previoustrack',()=>start(k-1))}
+</script></body></html>
