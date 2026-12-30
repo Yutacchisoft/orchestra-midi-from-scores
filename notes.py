@@ -6,6 +6,8 @@ N={
  'The typeset was compared in full with the 1884 edition. One place in the violins and one in the tenors now follow 1884, and the trumpet that doubles the choir was added. Tempo and dynamics are our choice.'),
 'Badarzewska_Maidens_Prayer':('昔の楽譜を見て書き起こし、アメリカ版と見比べました。楽譜から変えた音はありません。速さと細かい強弱はこちらで決めました。',
  'Transcribed from an old printed edition and compared with an American one. No notes were changed. Tempo and fine dynamics are our choice.'),
+'Bizet_Carmen_Aragonaise':('1877年のオペラの楽譜を見て、全パートを書き起こしました。1885年の組曲の楽譜と全ページを目で見比べました（1音ずつ全部を照らし合わせたわけではありません）。終わり近くのフルートの1音は、オペラの楽譜では♯が抜けていたので、組曲の楽譜に合わせて直しました。',
+ 'Every part was transcribed from the 1877 opera score and compared by eye, page by page, with the 1885 suite score (not every single note was checked). One flute note near the end was missing its sharp in the opera score and was corrected to match the suite.'),
 'Bizet_Carmen_Prelude_Fate_Motif':('1885年の楽譜を見て、全パートを書き起こしました。この楽譜の複写は端が切れて1小節なくなっていたので、1877年のオペラの楽譜から補いました。両方の楽譜を全小節で見比べ、手書きで♭が足されていたバイオリンの音は、印刷どおりに戻しました。',
  'Every part was transcribed from the 1885 score. One bar was cut off at the page edge in that copy, so it was restored from the 1877 opera score. All bars were compared between the two, and a violin note with a flat added by hand was kept as printed.'),
 'Bizet_Carmen_Dragoons_of_Alcala':('1885年の楽譜を見て、全パートを書き起こしました。くり返しや受け渡しの57か所を突き合わせました。フルートの1つの音に、印刷で抜けていたと思われる♯を補いました。1877年のオペラの楽譜とも見比べ、抜けた小節がないことを確かめました。',

@@ -6,6 +6,7 @@ from notes import N as NOTE,NOCMP,BOTH
 cred=open(os.path.join(here,'../orchestra-midi-from-scores/CREDITS.md')).read()
 J={'Bach_Air_on_the_G_String':('G線上のアリア','Air on the G String'),'Bach_Jesu_Joy_of_Mans_Desiring':('主よ、人の望みの喜びよ',"Jesu, Joy of Man's Desiring"),
 'Badarzewska_Maidens_Prayer':('乙女の祈り',"The Maiden's Prayer"),'Chopin_Nocturne_Op9_No2':('ノクターン 第2番','Nocturne Op. 9 No. 2'),
+'Bizet_Carmen_Aragonaise':('カルメン アラゴネーズ','Carmen: Aragonaise'),
 'Bizet_Carmen_Prelude_Fate_Motif':('カルメン 前奏曲 運命の主題','Carmen: Prelude (Fate Motif)'),
 'Bizet_Carmen_Dragoons_of_Alcala':('カルメン アルカラの竜騎兵','Carmen: The Dragoons of Alcala'),
 'Bizet_Carmen_Intermezzo':('カルメン 間奏曲','Carmen: Intermezzo'),
