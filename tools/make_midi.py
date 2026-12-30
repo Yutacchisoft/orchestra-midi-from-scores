@@ -143,6 +143,7 @@ def carmen_aragonaise(): s = full('carag', 'Picc Fl Ob Cl Fg Hn Tp Tb Tim Ha Dr 
 def carmen_habanera(): return full('chab', 'Fl Ob Cl Fg Hn Tp Tim Dr S A T Vn1 Vn2 Va Vc Cb', dict(B='T'), bar=2) # S=カルメンの歌、A=合唱の女声、T=合唱の男声（テノールとバス）
 def carmen_seguidilla(): s = full('cseg', 'Fl Ob Cl Fg Hn Tp Tb Tim Ha S Vn1 Vn2 Va Vc Cb', dict(T='S'), bar=F(3, 2)); s.offbeat = ('Fl',); return s # S=カルメンとドン・ホセの歌。印刷譜で確認: フルートは30〜36・123〜132小節で8分の2つめと3つめに鳴る伴奏
 def carmen_boheme(): s = full('cgyp', 'Picc Fl Ob Cl Fg Hn Tp Tim Ha Dr S Vn1 Vn2 Va Vc Cb', dict(Tb='S'), bar=3); s.offbeat = ('Vn1',); return s # 印刷譜で確認: 第1バイオリンは49〜92・108〜127小節などで「休み＋8分」の後打ちの伴奏。S=カルメン、フラスキータ、メルセデスの歌。歌が終わる170小節から、同じチャンネルでトロンボーンが鳴る
+def carmen_couplets(): return full('ctor', 'Picc Fl Ob Cl Fg Hn Tp Tb Tim Dr S Vn1 Vn2 Va Vc Cb')
 def ekn1(): return full('ekn1', STR)
 def ekn2(): return full('ekn2', STR, bar=2)
 def ekn3(): return full('ekn3', STR, bar=3)
@@ -194,7 +195,8 @@ Bizet_Carmen_Prelude_Fate_Motif carmen_fate
 Bizet_Carmen_Aragonaise carmen_aragonaise
 Bizet_Carmen_Habanera carmen_habanera
 Bizet_Carmen_Seguidilla carmen_seguidilla
-Bizet_Carmen_Chanson_Boheme carmen_boheme"""
+Bizet_Carmen_Chanson_Boheme carmen_boheme
+Bizet_Carmen_Toreador_Song carmen_couplets"""
 
 # 曲ごとの音量（コントロール 7。1曲の中では全パート同じ）。聴いた大きさを約 -18 LUFS にそろえる値。組の曲は1つの値
 # Per-piece volume (CC 7, the same for every part), chosen so pieces play at about -18 LUFS. Movements of one work share a value.
@@ -203,7 +205,7 @@ VOLUME = dict(
     ekn1=95, ekn2=95, ekn3=95, ekn4=95, nocturne=127, maiden=127, jtv=127, camp=111, fig=51,
     hallelujah=60, dies=53, sea11=86, sea12=86, sea13=86, sea21=86, sea22=86, sea23=86, sea31=86,
     sea32=86, sea33=86, sea41=86, sea42=86, sea43=86, fate1=53, fate2=53, fate3=53, fate4=53,
-    walkure=51, elgar=42, carmen_toreador=48, carmen_intermezzo=99, carmen_alcala=115, carmen_fate=65, carmen_aragonaise=62, carmen_habanera=74, carmen_seguidilla=89, carmen_boheme=64)
+    walkure=51, elgar=42, carmen_toreador=48, carmen_intermezzo=99, carmen_alcala=115, carmen_fate=65, carmen_aragonaise=62, carmen_habanera=74, carmen_seguidilla=89, carmen_boheme=64, carmen_couplets=59)
 
 if __name__ == '__main__':
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
