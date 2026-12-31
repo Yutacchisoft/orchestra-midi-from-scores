@@ -31,6 +31,7 @@ J={'Bach_Air_on_the_G_String':('G線上のアリア','Air on the G String'),'Bac
 'Bach_Cello_Suite_1_3_Courante':('無伴奏チェロ組曲第1番 クーラント','Cello Suite No. 1, Courante'),
 'Bach_Cello_Suite_1_2_Allemande':('無伴奏チェロ組曲第1番 アルマンド','Cello Suite No. 1, Allemande'),
 'Bach_Cello_Suite_1_1_Prelude':('無伴奏チェロ組曲第1番 プレリュード','Cello Suite No. 1, Prélude'),
+'Chopin_Prelude_Op28_No15':('雨だれ','Prelude Op. 28 No. 15 "Raindrop"'),
 'Chopin_Polonaise_Op53':('英雄ポロネーズ','Polonaise Op. 53 "Heroic"'),
 'Chopin_Fantaisie_Impromptu_Op66':('幻想即興曲','Fantaisie-Impromptu Op. 66'),
 'Chopin_Waltz_Op64_No1':('子犬のワルツ','Waltz Op. 64 No. 1 "Minute Waltz"'),
