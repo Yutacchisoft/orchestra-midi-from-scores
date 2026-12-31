@@ -31,6 +31,7 @@ J={'Bach_Air_on_the_G_String':('G線上のアリア','Air on the G String'),'Bac
 'Bach_Cello_Suite_1_3_Courante':('無伴奏チェロ組曲第1番 クーラント','Cello Suite No. 1, Courante'),
 'Bach_Cello_Suite_1_2_Allemande':('無伴奏チェロ組曲第1番 アルマンド','Cello Suite No. 1, Allemande'),
 'Bach_Cello_Suite_1_1_Prelude':('無伴奏チェロ組曲第1番 プレリュード','Cello Suite No. 1, Prélude'),
+'Debussy_La_fille_aux_cheveux_de_lin':('亜麻色の髪の乙女','La fille aux cheveux de lin (The Girl with the Flaxen Hair)'),
 'Mozart_Variations_K265':('きらきら星変奏曲','Variations on "Ah vous dirai-je, Maman" (Twinkle, Twinkle)'),
 'Chopin_Prelude_Op28_No15':('雨だれ','Prelude Op. 28 No. 15 "Raindrop"'),
 'Chopin_Polonaise_Op53':('英雄ポロネーズ','Polonaise Op. 53 "Heroic"'),
