@@ -31,6 +31,7 @@ J={'Bach_Air_on_the_G_String':('G線上のアリア','Air on the G String'),'Bac
 'Bach_Cello_Suite_1_3_Courante':('無伴奏チェロ組曲第1番 クーラント','Cello Suite No. 1, Courante'),
 'Bach_Cello_Suite_1_2_Allemande':('無伴奏チェロ組曲第1番 アルマンド','Cello Suite No. 1, Allemande'),
 'Bach_Cello_Suite_1_1_Prelude':('無伴奏チェロ組曲第1番 プレリュード','Cello Suite No. 1, Prélude'),
+'Schumann_Traumerei':('トロイメライ','Träumerei'),
 'Satie_Gymnopedie_No1':('ジムノペディ 第1番','Gymnopédie No. 1'),
 'Liszt_Liebestraum_No3':('愛の夢 第3番','Liebestraum No. 3'),
 'Debussy_La_fille_aux_cheveux_de_lin':('亜麻色の髪の乙女','La fille aux cheveux de lin (The Girl with the Flaxen Hair)'),
@@ -83,7 +84,7 @@ for i,(a,b) in enumerate([('アレグロ','Allegro'),('ロマンツェ','Romanze
 for i in range(1,5): J[f'Beethoven_Symphony5_{i}']=(f'交響曲第5番「運命」第{i}楽章',f'Symphony No. 5: Movement {i}')
 for i,(a,b) in enumerate([('春','Spring'),('夏','Summer'),('秋','Autumn'),('冬','Winter')],1):
     for k in (1,2,3): J[f'Vivaldi_Four_Seasons_{i}_{b}_{k}']=(f'四季「{a}」第{k}楽章',f'The Four Seasons, {b}: Movement {k}')
-C={'Debussy':('ドビュッシー','Debussy'),'Offenbach':('オッフェンバック','Offenbach'),'Joplin':('ジョプリン','Joplin'),'Mussorgsky':('ムソルグスキー','Mussorgsky'),'Dvorak':('ドヴォルザーク','Dvořák'),'Bach':('バッハ','J. S. Bach'),'Badarzewska':('バダジェフスカ','Bądarzewska'),'Beethoven':('ベートーベン','Beethoven'),'Bizet':('ビゼー','Bizet'),'Brahms':('ブラームス','Brahms'),'Chopin':('ショパン','Chopin'),'Elgar':('エルガー','Elgar'),'Grieg':('グリーグ','Grieg'),'Handel':('ヘンデル','Handel'),'Liszt':('リスト','Liszt'),'Mozart':('モーツァルト','Mozart'),'Pachelbel':('パッヘルベル','Pachelbel'),'Rossini':('ロッシーニ','Rossini'),'Satie':('サティ','Satie'),'Sousa':('スーザ','Sousa'),'Strauss':('シュトラウス1世','J. Strauss I'),'StraussII':('シュトラウス2世','J. Strauss II'),'Tchaikovsky':('チャイコフスキー','Tchaikovsky'),'Verdi':('ヴェルディ','Verdi'),'Vivaldi':('ヴィヴァルディ','Vivaldi'),'Wagner':('ワーグナー','Wagner')}
+C={'Debussy':('ドビュッシー','Debussy'),'Offenbach':('オッフェンバック','Offenbach'),'Joplin':('ジョプリン','Joplin'),'Mussorgsky':('ムソルグスキー','Mussorgsky'),'Dvorak':('ドヴォルザーク','Dvořák'),'Bach':('バッハ','J. S. Bach'),'Badarzewska':('バダジェフスカ','Bądarzewska'),'Beethoven':('ベートーベン','Beethoven'),'Bizet':('ビゼー','Bizet'),'Brahms':('ブラームス','Brahms'),'Chopin':('ショパン','Chopin'),'Elgar':('エルガー','Elgar'),'Grieg':('グリーグ','Grieg'),'Handel':('ヘンデル','Handel'),'Liszt':('リスト','Liszt'),'Mozart':('モーツァルト','Mozart'),'Pachelbel':('パッヘルベル','Pachelbel'),'Rossini':('ロッシーニ','Rossini'),'Satie':('サティ','Satie'),'Schumann':('シューマン','Schumann'),'Sousa':('スーザ','Sousa'),'Strauss':('シュトラウス1世','J. Strauss I'),'StraussII':('シュトラウス2世','J. Strauss II'),'Tchaikovsky':('チャイコフスキー','Tchaikovsky'),'Verdi':('ヴェルディ','Verdi'),'Vivaldi':('ヴィヴァルディ','Vivaldi'),'Wagner':('ワーグナー','Wagner')}
 rows=[[c.strip() for c in l.strip().strip('|').split('|')] for l in cred.split('\n') if l.startswith('| `')]
 def md(s): return re.sub(r'\[([^\]]+)\]\((https://[^)]+)\)',r'<a href="\2">\1</a>',html.escape(s,quote=False).replace('**',''))
 def credit(n):
