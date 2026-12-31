@@ -25,7 +25,7 @@ def ninpart(l):
     if g(r'(hn\.|horn|^cor)'):
         return 'Hn',(-9 if g('E♭|in E') else -14 if g(r"B♭|in B") else -10)
     if g(r'(tpt|trumpet|tromba|^tr\. \d)'): return 'Tp',(-2 if g(r"^B♭|in B") else 2)
-    if g(r'(tbn|trombone)') : return ('BTb' if g(r'^b|bass|3') else 'Tb'),0
+    if g(r'(tbn|trombone|trb)') : return ('BTb' if g(r'^b|bass|3|trb\. b') else 'Tb'),0
     if g(r'^timp'): return 'Tim',0
     if g(r'(con\. bd|bass drum|tamb)'): return 'BD',0
     if g(r'^(tri|trgl)'): return 'Tri',0

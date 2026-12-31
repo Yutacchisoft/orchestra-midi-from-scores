@@ -1,6 +1,6 @@
-from ninfix1 import *
+import sys; from nin1 import *; K=int(sys.argv[1]) if len(sys.argv)>1 else 1
 for v in(1,2):
-    R=rd(v); u={x:k for k,x in R.uid.items()}; no=lambda t:next((f'{b.no}+{float(t-b.t):.2f}' for b in R.B if b.t<=t<b.t+b.len),'終')
+    R=rd(v,K); u={x:k for k,x in R.uid.items()}; no=lambda t:next((f'{b.no}+{float(t-b.t):.2f}' for b in R.B if b.t<=t<b.t+b.len),'終')
     W=defaultdict(set)
     for t,w,y in R.words:
         if re.search(r'[a-z]{3}',w.lower()) and not re.search(r'cresc|dim|vln|vla|timp|hn\.|cl\.|bsn|beeth|openscore|imslp|vc|cb|ob\.|fl\.',w.lower()): W[w].add(no(t))

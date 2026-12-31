@@ -1,7 +1,7 @@
 # 2つの版の強弱の記号を声部ごとに比べる。nindyn.py
-import ninfix1; from ninfix1 import *
+import sys; from nin1 import *
 from tomidi import snapdyn
-A,B=rd(1),rd(2)
+K=int(sys.argv[1]) if len(sys.argv)>1 else 1; A,B=rd(1,K),rd(2,K)
 def tab(R):
     snapdyn(R); u={x:v for v,x in R.uid.items()}; o=defaultdict(list)
     for x,L in R.dyn.items():

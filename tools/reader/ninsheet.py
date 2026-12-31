@@ -1,7 +1,7 @@
 # 決まらなかった所の切り抜きを並べる: ninsheet.py 楽章 段,…  -> ninimg/sh{k}_*.png と番号の一覧
 import sys,json,os; SH='au' if os.environ.get('AUTO') else 'sh'; from PIL import Image,ImageDraw
 k=int(sys.argv[1]); names=sys.argv[2].split(','); A=json.load(open(f'ninimg/arb{k}.json')); G=json.load(open(f'sc/nin_{k}_geo.json'))
-staff=lambda v:{'Hn1':'Hn1','Hn2':'Hn1','Hn3':'Hn2','Hn4':'Hn2','Tp1':'Tp','Tp2':'Tp'}.get(v,v)
+staff=lambda v:{'Hn1':'Hn1','Hn2':'Hn1','Hn3':'Hn2','Hn4':'Hn2','Tp1':'Tp','Tp2':'Tp','Tb1':'Tb','Tb2':'Tb'}.get(v,v)
 def verdict(u,v):
     a,b=u.split(),v.split(); f=lambda L:bool(L) and all(x[-1]=='○' for x in L)
     pc=lambda L:sorted((x.split(':')[0],x.split(':')[1][0],x[-2]) for x in L)

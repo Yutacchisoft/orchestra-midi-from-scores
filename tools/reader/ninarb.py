@@ -7,7 +7,7 @@ def notes(R):
     return D
 if __name__=='__main__':
     k,a,z,names=int(sys.argv[1]),int(sys.argv[2]),int(sys.argv[3]),sys.argv[4].split(',')
-    A,B=named(1,k),named(2,k); a_,b_=notes(A),notes(B); G=json.load(open(f'sc/nin_{k}_geo.json')); SY={(s.page,round(g.t)):(s,g) for s in cmpp.load('nin',a,z,len(names)) for g in s.G}
+    A,B=rd(1,k),rd(2,k); a_,b_=notes(A),notes(B); G=json.load(open(f'sc/nin_{k}_geo.json')); SY={(s.page,round(g.t)):(s,g) for s in cmpp.load('nin',a,z,len(names)) for g in s.G}
     NM='C Db D Eb E F Gb G Ab A Bb B'.split(); nm=lambda m:NM[m%12]+str(m//12-1); out=[]
     for q in sorted(set(a_)|set(b_)):
         x,y=a_.get(q,{}),b_.get(q,{}); px={t for t in x}-set(y); py=set(y)-set(x)

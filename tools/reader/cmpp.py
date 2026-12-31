@@ -2,10 +2,10 @@
 from pms import *
 BOT={'G':30,'F':18,'C3':24,'C4':22,'C1':28}
 import os; SC=os.environ.get('SC','sc')
-DEF={'Va':'C3','Vc':'F','Cb':'F','Fg':'F','Cfg':'F','Tb':'F','A':'C3','T':'C4','B':'F','Tba':'C3','Tbt':'C4','Tbb':'F','Tu':'F'}
+DEF={'Va':'C3','Vc':'F','Cb':'F','Fg':'F','Cfg':'F','Tb':'F','BTb':'F','A':'C3','T':'C4','B':'F','Tba':'C3','Tbt':'C4','Tbb':'F','Tu':'F'}
 CL=lambda nm:CL_(re.sub(r'(?<=Fl|Ob|Cl|Fg|Hn|Tp)\d$','',nm))
 import re
-CL_=lambda nm:{'Va':['C3','G'],'Vc':['F','C4','G'],'Fg':['F','C4'],'Cb':['F'],'Cfg':['F'],'Hn':['G','F'],'Tb':['F','C4'],'A':['C3','G'],'T':['C4','G'],'Bc':['F'],'S':['G','C1']}.get(nm,[DEF.get(nm,'G')])
+CL_=lambda nm:{'Va':['C3','G'],'Vc':['F','C4','G'],'Fg':['F','C4'],'Cb':['F'],'Cfg':['F'],'Hn':['G','F'],'Tb':['C3','C4','F'],'BTb':['F'],'A':['C3','G'],'T':['C4','G'],'Bc':['F'],'S':['G','C1']}.get(nm,[DEF.get(nm,'G')])
 def load(d,a,z,ns):
     out=[]
     for p in range(a,z+1):
