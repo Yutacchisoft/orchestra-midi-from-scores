@@ -6,6 +6,7 @@ from notes import N as NOTE,NOCMP,BOTH
 cred=open(os.path.join(here,'../orchestra-midi-from-scores/CREDITS.md')).read()
 J={'Bach_Air_on_the_G_String':('G線上のアリア','Air on the G String'),'Bach_Jesu_Joy_of_Mans_Desiring':('主よ、人の望みの喜びよ',"Jesu, Joy of Man's Desiring"),
 'Badarzewska_Maidens_Prayer':('乙女の祈り',"The Maiden's Prayer"),'Chopin_Nocturne_Op9_No2':('ノクターン 第2番','Nocturne Op. 9 No. 2'),
+'Beethoven_Symphony9_3':('交響曲第9番「合唱つき」 第3楽章','Symphony No. 9 "Choral", 3rd movement'),
 'Beethoven_Symphony9_2':('交響曲第9番「合唱つき」 第2楽章','Symphony No. 9 "Choral", 2nd movement'),
 'Beethoven_Symphony9_1':('交響曲第9番「合唱つき」 第1楽章','Symphony No. 9 "Choral", 1st movement'),
 'Mussorgsky_Ravel_Pictures_Promenade':('展覧会の絵 プロムナード（ラヴェル編）','Pictures at an Exhibition: Promenade (orch. Ravel)'),
