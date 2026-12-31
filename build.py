@@ -6,6 +6,12 @@ from notes import N as NOTE,NOCMP,BOTH
 cred=open(os.path.join(here,'../orchestra-midi-from-scores/CREDITS.md')).read()
 J={'Bach_Air_on_the_G_String':('G線上のアリア','Air on the G String'),'Bach_Jesu_Joy_of_Mans_Desiring':('主よ、人の望みの喜びよ',"Jesu, Joy of Man's Desiring"),
 'Badarzewska_Maidens_Prayer':('乙女の祈り',"The Maiden's Prayer"),'Chopin_Nocturne_Op9_No2':('ノクターン 第2番','Nocturne Op. 9 No. 2'),
+'Bach_Violin_Partita_3_6_Gigue':('無伴奏バイオリンのパルティータ第3番 ジーグ','Violin Partita No. 3, Gigue'),
+'Bach_Violin_Partita_3_5_Bourree':('無伴奏バイオリンのパルティータ第3番 ブーレ','Violin Partita No. 3, Bourrée'),
+'Bach_Violin_Partita_3_4_Menuets':('無伴奏バイオリンのパルティータ第3番 メヌエット','Violin Partita No. 3, Menuets I & II'),
+'Bach_Violin_Partita_3_3_Gavotte':('無伴奏バイオリンのパルティータ第3番 ガヴォット・アン・ロンドー','Violin Partita No. 3, Gavotte en Rondeau'),
+'Bach_Violin_Partita_3_2_Loure':('無伴奏バイオリンのパルティータ第3番 ルール','Violin Partita No. 3, Loure'),
+'Bach_Violin_Partita_3_1_Prelude':('無伴奏バイオリンのパルティータ第3番 プレリュード','Violin Partita No. 3, Preludio'),
 'Bach_Cello_Suite_1_6_Gigue':('無伴奏チェロ組曲第1番 ジーグ','Cello Suite No. 1, Gigue'),
 'Bach_Cello_Suite_1_5_Menuets':('無伴奏チェロ組曲第1番 メヌエット','Cello Suite No. 1, Menuets'),
 'Bach_Cello_Suite_1_4_Sarabande':('無伴奏チェロ組曲第1番 サラバンド','Cello Suite No. 1, Sarabande'),
