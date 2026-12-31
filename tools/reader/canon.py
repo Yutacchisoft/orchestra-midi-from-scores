@@ -19,7 +19,7 @@ for m in range(1,58):
         t=(m-1)*16+4*j; v=66 if m<3 else 58 if m<11 else 64 if m<41 else 72 if m<51 else 78 if m<55 else 86; k=midi(n)
         l=11*U if m==57 else 4*U*Q(93,100); v=78 if m==57 else v; N.append([t*U,l,'Vc',k,v]); N.append([t*U,l,'Cb',k-12 if k-12>=28 else k,v-6])
 N=[[round(a),round(b),k,n,v] for a,b,k,n,v in N]; N.sort(key=lambda q:(q[0],q[2],q[3])); T=57*16*U; e=55*16*U
-S=37. # ユーザーの希望（印刷譜の指定は56。42だと速く、32だと遅すぎた）
+S=35. # 聴いた人の希望（1929年の版の指定は56。37だと速く、32だと遅すぎた）
 tp=[[0,S]]+[[e+2*U*i,round(S-.8*i,2)] for i in range(1,8)]+[[e+16*U,25.]]
 j=dict(title='パッヘルベル カノン ニ長調',ppq=1920,notes=N,tempo=tp,meter=[[0,8]],ctl=[],prog=[],length=T)
 open(sys.argv[1],'wb').write(zlib.compress(json.dumps(j,ensure_ascii=False,separators=(',',':')).encode(),9)); print(len(N),'音',min(n[4] for n in N),max(n[4] for n in N))
