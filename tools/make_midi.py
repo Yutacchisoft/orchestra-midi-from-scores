@@ -158,6 +158,7 @@ def ninth1(): return full('beethoven9_1', 'Fl Ob Cl Fg Hn Tp Tim Vn1 Vn2 Va Vc C
 def ninth2(): return full('beethoven9_2', 'Fl Ob Cl Fg Hn Tp Tb Tim Vn1 Vn2 Va Vc Cb', dict(BTb='Tb'), bar=3)
 def ninth3(): return full('beethoven9_3', 'Fl Ob Cl Fg Hn Tp Tim Vn1 Vn2 Va Vc Cb')
 def ninth4(): s = full('beethoven9_4', 'Picc Fl Ob Cl Fg Hn Tp Tb Tim Dr S Vn1 Vn2 Va Vc Cb', DRUM, [(0, 'Dr', 48)]); s.offbeat = ('Picc',); s.mix = {'S': (80, 64)}; return s # 歌はほかの楽器と同じ音量では埋もれるので約6.5dB大きくし、中央に置く。8分の6拍子（332〜594小節）は1小節が1拍半2つなので、半拍ずれの検査は当てはまらない。ピッコロの音は印刷譜と重ねて確認
+def orpheus(): s = full('orpheus', 'Fl Ob Cl Fg Hn Tp Tb Tim Dr Ha So Vn1 Vn2 Va Vc Cb', (), [(0, 'Dr', 48), (0, 'So', 42), (340, 'So', 40)]); s.mix = {'So': (66, 60)}; return s # So は独奏のチャンネル。前半はチェロ、中ほどからバイオリン
 def ekn1(): return full('ekn1', STR)
 def ekn2(): return full('ekn2', STR, bar=2)
 def ekn3(): return full('ekn3', STR, bar=3)
@@ -224,7 +225,8 @@ Mussorgsky_Ravel_Pictures_Promenade promenade
 Beethoven_Symphony9_1 ninth1
 Beethoven_Symphony9_2 ninth2
 Beethoven_Symphony9_3 ninth3
-Beethoven_Symphony9_4 ninth4"""
+Beethoven_Symphony9_4 ninth4
+Offenbach_Orpheus_Overture orpheus"""
 
 # 曲ごとの音量（コントロール 7。1曲の中では全パート同じ）。聴いた大きさを約 -18 LUFS にそろえる値。組の曲は1つの値
 # Per-piece volume (CC 7, the same for every part), chosen so pieces play at about -18 LUFS. Movements of one work share a value.
@@ -233,7 +235,7 @@ VOLUME = dict(
     ekn1=95, ekn2=95, ekn3=95, ekn4=95, nocturne=127, maiden=127, jtv=127, camp=111, fig=51,
     hallelujah=60, dies=53, sea11=86, sea12=86, sea13=86, sea21=86, sea22=86, sea23=86, sea31=86,
     sea32=86, sea33=86, sea41=86, sea42=86, sea43=86, fate1=53, fate2=53, fate3=53, fate4=53,
-    walkure=51, elgar=42, carmen_toreador=48, carmen_intermezzo=99, carmen_alcala=115, carmen_fate=65, carmen_aragonaise=62, carmen_habanera=74, carmen_seguidilla=89, carmen_boheme=64, carmen_couplets=59, verdi_dies=38, stars=50, tchaikovsky=65, newworld1=54, newworld2=54, newworld3=54, newworld4=54, hungarian5full=50, entertainer=127, promenade=50, ninth1=55, ninth2=55, ninth3=55, ninth4=55)
+    walkure=51, elgar=42, carmen_toreador=48, carmen_intermezzo=99, carmen_alcala=115, carmen_fate=65, carmen_aragonaise=62, carmen_habanera=74, carmen_seguidilla=89, carmen_boheme=64, carmen_couplets=59, verdi_dies=38, stars=50, tchaikovsky=65, newworld1=54, newworld2=54, newworld3=54, newworld4=54, hungarian5full=50, entertainer=127, promenade=50, ninth1=55, ninth2=55, ninth3=55, ninth4=55, orpheus=53)
 
 if __name__ == '__main__':
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
