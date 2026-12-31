@@ -6,7 +6,7 @@ from ninfix1 import mm
 HERE=os.path.dirname(os.path.abspath(__file__))
 class Arb:
     def __init__(s,k,auto,eye,custom,known=()):
-        s.k=k; s.R,s.S=rd(1,k),rd(2,k); s.F=Fix(s.R); W={}
+        s.k=k; s.R,s.S=rd(1,k),rd(2,k); s.F=Fix(s.R); s.puts=defaultdict(set); W={}
         for q,z in json.load(open(os.path.join(HERE,auto))).items(): b,v=q.split(' '); W[int(b),v]=z
         E={}
         for z,L in eye.items():
@@ -22,7 +22,7 @@ class Arb:
             old={n.t-n.bar.t:n for n in s.g(s.R,b,v)}; s.put(b,v,L,old.items())
     def g(s,R,b,v): return sorted((n for n in R.ev if n.bar.no==b and n.v==v),key=lambda n:(n.t,n.m))
     def put(s,b,v,E,like=()):
-        F=s.F; u=s.R.uid[v]; F.drop(b,u); N=F.add(b,u,E); lk=dict(like)
+        F=s.F; u=s.R.uid[v]; s.puts[v].add(b); F.drop(b,u); N=F.add(b,u,E); lk=dict(like)
         for n in N:
             n.v=v; m=lk.get(n.t-n.bar.t)
             if m: n.tr,n.alt,n.leg,n.gr,n.after,n.trl=m.tr,m.alt,m.leg,list(m.gr),list(m.after),m.trl
@@ -42,6 +42,17 @@ class Arb:
         s.F.bars.add(b); s.F.n+=1
     def dy(s,b,V,t,k,old=None):
         for v in V.split(): s.F.dyn(b,s.R.uid[v],Q(t),k,old)
+    def retie(s): # 書きかえた小節で切れたつなぎ(タイ)を、別の版のとおりにつなぎ直す。高さが変わって合わなくなったものは外す
+        R,S=s.R,s.S; I={}; c=[0,0]; O={}
+        for n in R.ev: I.setdefault((n.v,n.t,n.m),n)
+        for n in R.ev:
+            if n.tie is not None and (n.tie.m!=n.m or n.tie.t!=n.t+n.d or I.get((n.v,n.tie.t,n.m)) is None): n.tie=None; c[1]+=1; O[n.bar.no,n.v]='外す'
+            elif n.tie is not None and not any(n.tie is q for q in (I[n.v,n.tie.t,n.m],)): n.tie=I[n.v,n.tie.t,n.m]
+        for m in S.ev:
+            if m.tie is None: continue
+            n=I.get((m.v,R.B[m.bar.no-1].t+m.t-m.bar.t,m.m)); z=I.get((m.v,R.B[m.tie.bar.no-1].t+m.tie.t-m.tie.bar.t,m.m))
+            if n and z and n is not z and n.tie is None and n.t+n.d==z.t and {m.bar.no,m.tie.bar.no}&s.puts.get(m.v,set()): n.tie=z; c[0]+=1; O[n.bar.no,n.v]='つなぐ'
+        s.tied=c,O
     def check(s): # 小節をはみ出す音・同じ声部で重なる音
         R=s.R; O={}; ix=defaultdict(list)
         for n in R.ev: ix[n.bar.no,n.v].append(n)

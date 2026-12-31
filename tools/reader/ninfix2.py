@@ -1,6 +1,7 @@
 # 第九 第2楽章: もとの版(#929852)に、別の版(#929853)と違う所を印刷譜(#516486)で決めた結果を当てる
 import sys
 from ninarbk import *
+from nintie import ties
 EYE={1:'''58Va 59Va 60Va 61Va 62Va 63Va 88Fl2 312Cl2 312Fg2 335Fl2 346Tim 352Tim 403Tim 507Cl1 507Cl2 613Va 619Va 638Fl2 653Ob1 654Ob1 673Cl1
  849Hn4 857Va 858Cl2 858Fg2 858Va 859Va 889Fl2 892Tim 896Cb 898Tim 936Tim 937Tim''',
  2:'''48Fg2 64Fl1 69Cl1 71Cl1 144Hn1 144Hn2 146Hn2 147Hn1 147Hn2 147Hn4 212Va 310Va 316Fg1 317Va 324Hn1 324Hn2 489Fg1 516BTb 526Va 526Vc 638Ob2 663Vn2 664Vn2 701Ob1 716Cb 716Vc 777Ob2 778Ob2
@@ -9,7 +10,8 @@ def custom():
     return {(496,'BTb'):[(Q(0),Q(1),[mm('F#3')],()),(Q(2),Q(1),[mm('D3')],()),(Q(3),Q(1),[mm('C3')],())],(350,'Cb'):[(Q(0),Q(1),[mm('C1')],())],
      (71,'Va'):[(Q(0),Q(1),[mm('G3'),mm('F4'),mm('D5')],())]}
 def apply():
-    X=Arb(2,'ninver2.json',EYE,custom()); more(X); dyns(X); R=X.R; R.X=X; return R
+    X=Arb(2,'ninver2.json',EYE,custom()); more(X); dyns(X); R=X.R; R.X=X
+    ties(R,'307Cl2@0 307Ob2@0 310Hn1@0 316Fg2@0 427Cl2@0 427Ob2@0 488Fg1@2 489Fg1@3 515BTb@0 663Vn2@0 663Vn2@2 664Vn2@0:55 857Fg1@0 869Ob1@0 924Va@2','637Ob2@0 856Fg1@0'); return R
 def more(X):
     R=X.R
     for v in('Hn3','Hn4'): # 108小節の2つ目の音: 2つの版ともソ。印刷譜はくり返し(654小節)と同じレ

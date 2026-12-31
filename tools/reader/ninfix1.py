@@ -112,6 +112,11 @@ def apply(log=None):
     for n in R.ev:
         if n.tr and n.d==1 and n.e.dots and n.bar.no!=188 or n.bar.no==50 and n.tr: n.tru=Q(1,6)
         if n.bar.no==326 and n.tr==2: n.tru=q8
+    from nintie import ties
+    ties(R,'''8Hn2@0 9Hn2@0 37Cl2@0 37Hn2@0 46Cl2@0 46Hn2@0 47Fl2@0 83Hn4@3/2 99Hn2@7/4 113Vn1@0 120Hn4@1/2 131Fl1@3/4 133Cb@3/2 133Cl1@3/2 133Hn3@3/2 133Hn4@3/2 133Vc@3/2 138Cl2@7/4 144Fg1@3/4 162Hn2@0 166Hn2@0 177Hn4@0
+ 185Fg1@3/2 187Ob2@0 188Tp1@1 188Tp2@1 189Tp1@1 189Tp2@1 194Cl1@1 194Cl2@1 194Fg1@1 194Fg2@1 203Hn4@3/2 203Ob2@0 206Fg1@1/2 206Fg2@1/2 312Hn1@3/4 312Hn2@3/4 321Hn3@0 321Hn4@0
+ 504Hn1@1/4 504Hn1@3/4 504Hn1@5/4 504Hn2@1/4 504Hn2@3/4 533Tp1@0 533Tp2@0''',
+     '136Cl2@3/2 194Ob1@1 244Ob2@3/2 400Hn2@7/4 406Ob1@3/2 407Ob1@1/4 418Hn1@1 418Hn2@1 455Ob2@7/4 462Tim@1/4 462Tim@3/4 462Tim@5/4 462Tim@7/4 505Ob2@1')
     R.F=F; R.g=g; R.S2=S; return R
 def written(k=1): # 印刷譜との重ね合わせ用（cmpp.py の MOD=ninfix1）
     R=apply()

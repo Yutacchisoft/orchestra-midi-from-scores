@@ -3,7 +3,7 @@ from omr import *
 RV['R64']=Q(1,16)
 from collections import defaultdict,Counter
 HW=1.18
-CL={'G':(2,4),'F':(6,3),'C':(None,0)}   # 基準の段と音名(ト=4 ヘ=3 ハ=0)
+CL={'G':(2,4),'F':(6,3),'C':(None,0),'G8a':(2,4),'G8b':(2,4),'F8a':(6,3),'F8b':(6,3)}   # 基準の段と音名(ト=4 ヘ=3 ハ=0)
 DROP=Counter()
 def build(systems,kind):
     full={'rad':13,'tell':9.5}.get(kind)
@@ -179,6 +179,9 @@ def build(systems,kind):
             else:
                 o=[h for h in T if h is not g and abs(h.x-g.x)<1 and 0<g.y-h.y<2.6*sp]
                 if o: mt[j]=Q(int(g.k)*4,int(o[0].k))
+                if g.k=='2' and any(h.k=='1' and 0<g.x-h.x<4 and abs(h.y-g.y)<.5*sp for h in gl): # 12/8 の 12 は、2つの数字がくっついている
+                    o=[h for h in T if h.k=='8' and abs(h.x-g.x)<4 and 0<g.y-h.y<2.6*sp]
+                    if o: mt[j]=Q(6)
         L=S.x0
         for j,x in enumerate(S.bars):
             meter=mt.get(j,meter); barno+=1
@@ -196,7 +199,7 @@ def build(systems,kind):
             allbars.append(B); L=x
     return allbars,rep
 def letter(cl,pos):
-    x,k,p=cl; ref={'G':4+7*4,'F':3+7*3,'C':0+7*4}[k]; d=ref+pos-p; return d%7,d//7
+    x,k,p=cl; ref={'G':4+7*4,'F':3+7*3,'C':0+7*4}[k[0]]+{'a':7,'b':-7}.get(k[2:],0); d=ref+pos-p; return d%7,d//7
 # ---- 時間の割り付け ----
 TUP=((3,2,'t3'),(6,4,'t6'),(7,4,'t7'),(7,8,'t7'),(5,4,'t5'),(2,3,'t2'),(4,3,'t4'),(9,8,'t9'),(10,8,'t10'),(11,8,'t11'),(12,8,'t12'))
 def dp(ev,T,anch,sp,nums,maxt=6):
