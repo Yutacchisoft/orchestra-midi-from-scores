@@ -1,11 +1,12 @@
 # LilyPond で打ち直された楽譜(PDF)を機械で読み、小節ごとの (横の位置, 高さ) を返す。書き起こしと突き合わせる
 from draw import *; from piano import bar; from collections import Counter,defaultdict
 NM='C C# D Eb E F F# G G# A Bb B'.split(); nm=lambda m:NM[m%12]+str(m//12-1); BASE=[0,2,4,5,7,9,11]
+NF={'œ':'noteheads','˙':'noteheads','w':'noteheads','&':'clefs.G','?':'clefs.F','#':'sharp accid','n':'accid','b':'flat accid','‹':'doublesharp accid'} # 別の楽譜ソフト（Norfolk の字形）
 def read(fn,pages=None):
     p=PDF(fn); OUT=[]
     for n,k in enumerate(p.pages(),1):
         if pages and n not in pages: continue
-        G,LN,FL,CV=draw(p,k); G=[g for g in G if 'Emmentaler' in g[2] and 'Brace' not in g[2]]; big=max((float(g[4]) for g in G),default=0)
+        G,LN,FL,CV=draw(p,k); G=[g for g in G if 'Emmentaler' in g[2] and 'Brace' not in g[2]] or [tuple(g[:5])+('@'+NF[g[5]],)+tuple(g[6:]) for g in G if g[2]=='NorfolkStd' and g[5] in NF]; big=max((float(g[4]) for g in G),default=0)
         H=[l for l in LN if abs(l[1]-l[3])<.1 and l[2]-l[0]>150]+[(min(a[0] for a in f),(min(a[1] for a in f)+max(a[1] for a in f))/2,max(a[0] for a in f),0) for f in FL if max(a[0] for a in f)-min(a[0] for a in f)>150 and max(a[1] for a in f)-min(a[1] for a in f)<1]
         hl=[]
         for y in sorted({round(l[1],1) for l in H},reverse=True):
