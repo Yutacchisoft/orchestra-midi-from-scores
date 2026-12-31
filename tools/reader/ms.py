@@ -6,7 +6,10 @@ SM={0xe050:'G',0xe062:'F',0xe05c:'C',0xe069:'perc',0xe08a:'c',0xe08b:'cut',0xe0a
  0xe260:'b',0xe261:'n',0xe262:'#',0xe263:'x',0xe264:'bb',0xe267:'n',0xe268:'n',0xe4a0:'acc',0xe4a1:'acc',0xe4a2:'st',0xe4a3:'st',0xe4a4:'ten',0xe4a5:'ten',0xe4a6:'wed',0xe4a7:'wed',0xe4a8:'wed',0xe4a9:'wed',0xe4ac:'marc',0xe4ad:'marc',0xe4b0:'acst',0xe4b1:'acst',0xe4b2:'tenst',0xe4b3:'tenst',0xe4b4:'tenac',0xe4b5:'tenac',
  0xe4c0:'fer',0xe4c1:'fer',0xe4e3:'R1',0xe4e4:'R2',0xe4e5:'R4',0xe4e6:'R8',0xe4e7:'R16',0xe4e8:'R32',0xe4f4:'R1',0xe4f5:'R2',0xe566:'tr',0xe56c:'mor',0xe56d:'mor',0xe5e5:'arp',0xeaa4:'wav',0xe044:'rep',0xe500:'%',0xe501:'%%',0xe510:'8va',0xe511:'8va',0xe512:'8va',0xe51c:'8vb'}
 for i in range(10): SM[0xe080+i]=str(i)
+SM.update({0xe07a:'G',0xe07b:'C',0xe07c:'F',0xf472:'G',0xf473:'C',0xf474:'F',0xe220:'trem1',0xe221:'trem2',0xe222:'trem3',0xe883:'t3',0xe886:'t6'}) # 字で書かれたトレモロと連符
 SM.update({0xf4be:'H4',0xf4bd:'H2',0xf4bc:'H1',0xe567:'turn'}) # Dorico の Bravura
+# MuseScore 2 の MScore（番号が共通の決まりになる前のもの）
+M2={0x32:'2',0xe09a:'c',0xe100:'R1',0xe101:'R2',0xe102:'R1',0xe103:'R2',0xe107:'R4',0xe109:'R8',0xe10a:'R16',0xe10e:'#',0xe113:'n',0xe114:'b',0xe11a:'bb',0xe127:'dot',0xe12b:'H1',0xe12c:'H2',0xe12d:'H4',0xe171:'tr',0xe17f:'wav',0xe190:'fl1',0xe194:'fl1',0xe191:'fl2',0xe197:'fl2',0xe19a:'C',0xe19c:'F',0xe19e:'G',0xe4a0:'acc',0xe4a1:'acc',0xe4a2:'st',0xe4a3:'st',0xe4a4:'ten',0xe4a5:'ten'}
 DY={0x520:'p',0x521:'m',0x522:'f',0x524:'s',0x525:'z',0x529:'pppp',0x52a:'ppp',0x52b:'pp',0x52c:'mp',0x52d:'mf',0x52f:'ff',0x530:'fff',0x531:'ffff',0x534:'fp',0x535:'fz',0x536:'sf',0x537:'sfp',0x539:'sfz',0x53b:'sffz'}
 MUS=('Leland','Bravura','Emmentaler','MScore','Edwin')
 # Finale の Maestro（文字は Mac の並びを Latin-1 で読んだもの）
@@ -20,6 +23,18 @@ PM={'!':'G','"':'F','#':'C','˝':'#','E':'c','0':'H4','/':'H2','.':'H1','2':'R1'
 OP={'&':'G','?':'F','B':'C','C':'cut','c':'c','#':'#','b':'b','n':'n','∑':'R1','Ó':'R2','Œ':'R4','‰':'R8','≈':'R16','w':'H1','˙':'H2','œ':'H4','¿':'H4','O':'H2','J':'fl1','j':'fl1','^':'marc','v':'marc','>':'acc','-':'ten','.':'.','Ÿ':'tr','~':'wav','U':'fer','/':'perc'}
 OS={'™':'rdot','æ':'trem3','—':'H1','~':'H1x','e':'H4','E':'H2','%':'H1','?':'gsl'}
 OT={'f':'f','p':'p','m':'m','s':'s','z':'z'}
+# 字の番号が振り直された Opus（0x80 から）を、もとの字にもどす
+O8=dict(zip(range(128,153),'24&b∑?S>/BœJ#˙‰jŒÓ≈^nRrUv')); O8S={130:'™',131:'T',132:'g',133:'g'}; O8T={102:'f',109:'m',112:'p',115:'s'}
+def opus8(G):
+    o=[]
+    for g in G:
+        c=ord(g[5][0]) if g[5] else g[3]; c=g[3] if isinstance(g[3],int) else c
+        t={'Opus':('OpusStd',O8),'OpusSpecial':('OpusSpecialStd',O8S),'OpusText':('OpusTextStd',O8T)}.get(g[2])
+        if t and c in t[1]: g=(g[0],g[1],t[0],g[3],g[4],t[1][c])+tuple(g[6:])
+        elif g[2]=='OpusText' and 48<=c<58: g=(g[0],g[1],'OpusSpecialStd',g[3],g[4],'t'+chr(c))
+        o.append(g)
+    return o
+OP.update({'S':'st','2':'2','4':'4','R':'fl2','r':'fl2'}); OS.update({'T':'trem1','g':'grace','t5':'t5'})
 def rects(FL,LN): # 細い長方形で描かれた線を、線に直す
     o=[]
     for f in FL:
@@ -67,7 +82,7 @@ def read_ms0(fn,pages=None):
     p=PDF(fn); out=[]
     for pn,pg in enumerate(p.pages(),1):
         if pages and pn not in pages: continue
-        G,LN,FL,CV=draw(p,pg); pm=any(g[2].startswith('PriMus') for g in G); FL=rects(FL,LN) if pm else barrects(FL,LN) if any((g[5] or ' ')[0]=='@' for g in G) else FL; mus=lambda f:f.startswith(('PriMus','Maestro','Leland','Bravura','MScore','Emmentaler')) and 'Text' not in f
+        G,LN,FL,CV=draw(p,pg); o8=any(g[2]=='Opus' for g in G); G=opus8(G) if o8 else G; CV=CV+[[min(f),max(f)] for f in FL if len(f)>20] if o8 else CV; FL=[f for f in FL if len(f)<=20] if o8 else FL; pm=any(g[2].startswith('PriMus') for g in G); FL=rects(FL,LN) if pm else barrects(FL,LN) if any((g[5] or ' ')[0]=='@' for g in G) else FL; mus=lambda f:f.startswith(('PriMus','Maestro','FinaleMaestro','Leland','Bravura','MScore','Emmentaler')) and 'Text' not in f
         gl=[];dy=[]
         S0_=[]
         if sum(1 for l in LN if l[4]<.05)>.8*len(LN)>500: LN,FL=bundle(LN,FL); S0_=[0]*10
@@ -107,6 +122,9 @@ def read_ms0(fn,pages=None):
                     q=g[4]/4; st_=any(h[2]=='Maestro' and h[5] in('Ï','ú','w') and abs(h[0]+.45*q-g[0])<.42*q and .8*q<abs(h[1]-g[1])<3.2*q for h in G); gl.append(Obj(k='st' if st_ else 'dot',x=g[0],y=g[1],s=g[4],c=c))
                 continue
             if g[2]=='BravuraText' and 0xe510<=c<=0xe51f: gl.append(Obj(k='8vb' if c in(0xe51b,0xe51c,0xe51d) else '8va',x=g[0],y=g[1],s=g[4],c=c)); continue # MuseScore のオクターブ記号
+            if g[2]=='MScoreRegular':
+                if c in M2: gl.append(Obj(k=M2[c],x=g[0],y=g[1],s=g[4],c=c))
+                continue
             if mus(g[2]) and c in SM:
                 k=SM[c]; ks={'acst':['acc','st'],'tenst':['ten','st'],'tenac':['ten','acc']}.get(k,[k])
                 for q in ks: gl.append(Obj(k=q,x=g[0],y=g[1],s=g[4],c=c))
@@ -139,7 +157,7 @@ def read_ms0(fn,pages=None):
                 edge=any(min(abs(v[0]-min(X)),abs(v[0]-max(X)))<.2*sp and v[1]-.5*sp<=cy<=v[2]+.5*sp for v in V)
                 if (on or wh) and not edge: gl.append(Obj(k='trem1',x=cx,y=cy,s=4*sp,c=0)); continue
             FL2.append(q)
-        dor=any(g.c==0xf4be for g in gl) or any((g[5] or ' ')[0]=='@' for g in G) or any(g[2]=='Maestro' and g[5]=='Ï' for g in G) and len(LN)<3000 and len(S0_)>9 # Dorico と古い LilyPond と細線の束の Finale
+        fmf=any(g[2]=='FinaleMaestro' for g in G); dor=fmf or any(g.c==0xf4be for g in gl) or any((g[5] or ' ')[0]=='@' for g in G) or any(g[2]=='Maestro' and g[5]=='Ï' for g in G) and len(LN)<3000 and len(S0_)>9 # Dorico と古い LilyPond と細線の束の Finale
         # 段のまとまり
         L=[v for v in V if any(abs(v[0]-s.x0)<1 for s in st) and v[2]-v[1]>6*sp]; L.sort(key=lambda v:-v[2]); sysl=[]
         for v in L:
@@ -171,7 +189,7 @@ def read_ms0(fn,pages=None):
                 lab.append(' '.join(w.t for w in sorted(c,key=lambda w:(-round(w.y),w.x))))
             k_=[i for i,s in enumerate(S) if not(s.n==1 and lab[i]=='')]; S=[S[i] for i in k_]; lab=[lab[i] for i in k_] # 名前のない1本線は、1番かっこなどの線
             num=[w.t for w in sorted(W,key=lambda w:w.y) if re.fullmatch(r'\d+',w.t) and w.y>S[0].t and x0-12*sp<w.x<x0+4*sp and w.y<S[0].t+9*sp]
-            tn=[Obj(k='t'+w.t,x=(w.x+w.x1)/2+.5*sp,y=w.y,s=w.s,c=0) for w in W if 'Ital' in w.f and re.fullmatch(r'[2-9]|1[0-9]',w.t) and w.x>x0+4*sp and not any(abs(w.x-q.x)<1.2 and abs(w.y-q.y)<1 and q.t!=w.t for q in W)]
+            tn=[Obj(k='t'+w.t,x=(w.x+w.x1)/2+.5*sp,y=w.y,s=w.s,c=0) for w in W if not fmf and 'Ital' in w.f and re.fullmatch(r'[2-9]|1[0-9]',w.t) and w.x>x0+4*sp and not any(abs(w.x-q.x)<1.2 and abs(w.y-q.y)<1 and q.t!=w.t for q in W)]
             out.append(Obj(page=pn,S=S,bars=bars,sp=sp,gl=list(ded.values())+tn,V=v2,FL=f1(FL2,lambda q:q[0][1]),CV=f1(CV,lambda q:q[0][1]),tx=[w for w in W if w.x>=x0-1],dy=f1(dy,lambda g:g.y),LN=f1(LN,lambda l:(l[1]+l[3])/2),x0=x0,x1=F[0].x1,bl=bl,lab=lab,num=num[0] if num else '',ui=ui))
     return out
 if __name__=='__main__':
