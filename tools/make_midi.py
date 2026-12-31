@@ -191,6 +191,7 @@ def nut5(): s = full('tchaikovsky_nut_5', 'Fl Ob CA Cl BCl Fg Dr Vn1 Vn2 Va Vc C
 def nut6(): s = full('tchaikovsky_nut_6', 'Picc Fl Cl BCl Fg Hn Gl Vn1 Vn2 Va Vc Cb', bar=4); s.boost = NUTB; return s
 def nut7(): s = full('tchaikovsky_nut_7', 'Fl Ob CA Cl BCl Fg Hn Tp Tb Tim Dr Vn1 Vn2 Va Vc Cb', progs=[(0, 'Dr', 48)], bar=2); s.boost = NUTB; return s
 def nut8(): s = full('tchaikovsky_nut_8', 'Picc Fl Ob Cl Fg Hn Tp Tb Tim Dr Ha Vn1 Vn2 Va Vc Cb', progs=[(0, 'Dr', 48)], bar=3); s.boost = NUTB; return s
+def donau(): s = full('strauss_donau', 'Fl Picc Ob Cl Fg Hn Tp Tb Tim Dr Ha Vn1 Vn2 Va Vc Cb', dict(Tu='Tb'), progs=[(0, 'Dr', 48)], bar=3); s.boost = NUTB; s.meters[0] = (F(0), 6, 3); return s # 序奏は6/8拍子
 def ekn1(): return full('ekn1', STR)
 def ekn2(): return full('ekn2', STR, bar=2)
 def ekn3(): return full('ekn3', STR, bar=3)
@@ -289,7 +290,8 @@ Tchaikovsky_Nutcracker_4_Trepak nut4
 Tchaikovsky_Nutcracker_5_Arabian_Dance nut5
 Tchaikovsky_Nutcracker_6_Chinese_Dance nut6
 Tchaikovsky_Nutcracker_7_Reed_Flutes nut7
-Tchaikovsky_Nutcracker_8_Waltz_of_the_Flowers nut8"""
+Tchaikovsky_Nutcracker_8_Waltz_of_the_Flowers nut8
+Strauss_II_Blue_Danube donau"""
 
 # 曲ごとの音量（コントロール 7。1曲の中では全パート同じ）。聴いた大きさを約 -18 LUFS にそろえる値。組の曲は1つの値
 # Per-piece volume (CC 7, the same for every part), chosen so pieces play at about -18 LUFS. Movements of one work share a value.
@@ -298,7 +300,7 @@ VOLUME = dict(
     ekn1=95, ekn2=95, ekn3=95, ekn4=95, nocturne=127, maiden=127, jtv=127, camp=111, fig=51,
     hallelujah=60, dies=53, sea11=86, sea12=86, sea13=86, sea21=86, sea22=86, sea23=86, sea31=86,
     sea32=86, sea33=86, sea41=86, sea42=86, sea43=86, fate1=53, fate2=53, fate3=53, fate4=53,
-    walkure=51, elgar=42, carmen_toreador=48, carmen_intermezzo=99, carmen_alcala=115, carmen_fate=65, carmen_aragonaise=62, carmen_habanera=74, carmen_seguidilla=89, carmen_boheme=64, carmen_couplets=59, verdi_dies=38, stars=50, tchaikovsky=65, newworld1=54, newworld2=54, newworld3=54, newworld4=54, hungarian5full=50, entertainer=127, promenade=50, ninth1=55, ninth2=55, ninth3=55, ninth4=55, orpheus=53, elise=127, moon1=127, moon2=127, moon3=127, turca=109, clair=127, et3=103, cello1_1=120, cello1_2=120, cello1_3=120, cello1_4=120, cello1_5=120, cello1_6=120, vnp3_1=116, vnp3_2=116, vnp3_3=116, vnp3_4=116, vnp3_5=116, vnp3_6=116, moz40_1=58, moz40_2=58, moz40_3=58, moz40_4=58, nut1=54, nut2=54, nut3=54, nut4=54, nut5=54, nut6=54, nut7=54, nut8=54)
+    walkure=51, elgar=42, carmen_toreador=48, carmen_intermezzo=99, carmen_alcala=115, carmen_fate=65, carmen_aragonaise=62, carmen_habanera=74, carmen_seguidilla=89, carmen_boheme=64, carmen_couplets=59, verdi_dies=38, stars=50, tchaikovsky=65, newworld1=54, newworld2=54, newworld3=54, newworld4=54, hungarian5full=50, entertainer=127, promenade=50, ninth1=55, ninth2=55, ninth3=55, ninth4=55, orpheus=53, elise=127, moon1=127, moon2=127, moon3=127, turca=109, clair=127, et3=103, cello1_1=120, cello1_2=120, cello1_3=120, cello1_4=120, cello1_5=120, cello1_6=120, vnp3_1=116, vnp3_2=116, vnp3_3=116, vnp3_4=116, vnp3_5=116, vnp3_6=116, moz40_1=58, moz40_2=58, moz40_3=58, moz40_4=58, nut1=54, nut2=54, nut3=54, nut4=54, nut5=54, nut6=54, nut7=54, nut8=54, donau=55)
 
 if __name__ == '__main__':
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
