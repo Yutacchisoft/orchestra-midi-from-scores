@@ -6,6 +6,7 @@ from notes import N as NOTE,NOCMP,BOTH
 cred=open(os.path.join(here,'../orchestra-midi-from-scores/CREDITS.md')).read()
 J={'Bach_Air_on_the_G_String':('G線上のアリア','Air on the G String'),'Bach_Jesu_Joy_of_Mans_Desiring':('主よ、人の望みの喜びよ',"Jesu, Joy of Man's Desiring"),
 'Badarzewska_Maidens_Prayer':('乙女の祈り',"The Maiden's Prayer"),'Chopin_Nocturne_Op9_No2':('ノクターン 第2番','Nocturne Op. 9 No. 2'),
+'Chopin_Etude_Op10_No3':('別れの曲','Étude Op. 10 No. 3 "Tristesse"'),
 'Debussy_Clair_de_lune':('月の光','Clair de lune'),
 'Mozart_Turkish_March':('トルコ行進曲','Rondo alla turca (Turkish March)'),
 'Beethoven_Moonlight_3':('月光 第3楽章','Moonlight Sonata, 3rd movement'),
