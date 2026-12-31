@@ -6,6 +6,7 @@ from notes import N as NOTE,NOCMP,BOTH
 cred=open(os.path.join(here,'../orchestra-midi-from-scores/CREDITS.md')).read()
 J={'Bach_Air_on_the_G_String':('G線上のアリア','Air on the G String'),'Bach_Jesu_Joy_of_Mans_Desiring':('主よ、人の望みの喜びよ',"Jesu, Joy of Man's Desiring"),
 'Badarzewska_Maidens_Prayer':('乙女の祈り',"The Maiden's Prayer"),'Chopin_Nocturne_Op9_No2':('ノクターン 第2番','Nocturne Op. 9 No. 2'),
+'Strauss_II_Blue_Danube':('美しく青きドナウ','On the Beautiful Blue Danube'),
 'Tchaikovsky_Nutcracker_8_Waltz_of_the_Flowers':('くるみ割り人形 8 花のワルツ','The Nutcracker Suite, 8. Waltz of the Flowers'),
 'Tchaikovsky_Nutcracker_7_Reed_Flutes':('くるみ割り人形 7 葦笛の踊り','The Nutcracker Suite, 7. Dance of the Reed Flutes'),
 'Tchaikovsky_Nutcracker_6_Chinese_Dance':('くるみ割り人形 6 中国の踊り','The Nutcracker Suite, 6. Chinese Dance'),
@@ -70,16 +71,17 @@ for i,(a,b) in enumerate([('アレグロ','Allegro'),('ロマンツェ','Romanze
 for i in range(1,5): J[f'Beethoven_Symphony5_{i}']=(f'交響曲第5番「運命」第{i}楽章',f'Symphony No. 5: Movement {i}')
 for i,(a,b) in enumerate([('春','Spring'),('夏','Summer'),('秋','Autumn'),('冬','Winter')],1):
     for k in (1,2,3): J[f'Vivaldi_Four_Seasons_{i}_{b}_{k}']=(f'四季「{a}」第{k}楽章',f'The Four Seasons, {b}: Movement {k}')
-C={'Debussy':('ドビュッシー','Debussy'),'Offenbach':('オッフェンバック','Offenbach'),'Joplin':('ジョプリン','Joplin'),'Mussorgsky':('ムソルグスキー','Mussorgsky'),'Dvorak':('ドヴォルザーク','Dvořák'),'Bach':('バッハ','J. S. Bach'),'Badarzewska':('バダジェフスカ','Bądarzewska'),'Beethoven':('ベートーベン','Beethoven'),'Bizet':('ビゼー','Bizet'),'Brahms':('ブラームス','Brahms'),'Chopin':('ショパン','Chopin'),'Elgar':('エルガー','Elgar'),'Grieg':('グリーグ','Grieg'),'Handel':('ヘンデル','Handel'),'Liszt':('リスト','Liszt'),'Mozart':('モーツァルト','Mozart'),'Pachelbel':('パッヘルベル','Pachelbel'),'Rossini':('ロッシーニ','Rossini'),'Satie':('サティ','Satie'),'Sousa':('スーザ','Sousa'),'Strauss':('シュトラウス1世','J. Strauss I'),'Tchaikovsky':('チャイコフスキー','Tchaikovsky'),'Verdi':('ヴェルディ','Verdi'),'Vivaldi':('ヴィヴァルディ','Vivaldi'),'Wagner':('ワーグナー','Wagner')}
+C={'Debussy':('ドビュッシー','Debussy'),'Offenbach':('オッフェンバック','Offenbach'),'Joplin':('ジョプリン','Joplin'),'Mussorgsky':('ムソルグスキー','Mussorgsky'),'Dvorak':('ドヴォルザーク','Dvořák'),'Bach':('バッハ','J. S. Bach'),'Badarzewska':('バダジェフスカ','Bądarzewska'),'Beethoven':('ベートーベン','Beethoven'),'Bizet':('ビゼー','Bizet'),'Brahms':('ブラームス','Brahms'),'Chopin':('ショパン','Chopin'),'Elgar':('エルガー','Elgar'),'Grieg':('グリーグ','Grieg'),'Handel':('ヘンデル','Handel'),'Liszt':('リスト','Liszt'),'Mozart':('モーツァルト','Mozart'),'Pachelbel':('パッヘルベル','Pachelbel'),'Rossini':('ロッシーニ','Rossini'),'Satie':('サティ','Satie'),'Sousa':('スーザ','Sousa'),'Strauss':('シュトラウス1世','J. Strauss I'),'StraussII':('シュトラウス2世','J. Strauss II'),'Tchaikovsky':('チャイコフスキー','Tchaikovsky'),'Verdi':('ヴェルディ','Verdi'),'Vivaldi':('ヴィヴァルディ','Vivaldi'),'Wagner':('ワーグナー','Wagner')}
 rows=[[c.strip() for c in l.strip().strip('|').split('|')] for l in cred.split('\n') if l.startswith('| `')]
 def md(s): return re.sub(r'\[([^\]]+)\]\((https://[^)]+)\)',r'<a href="\2">\1</a>',html.escape(s,quote=False).replace('**',''))
 def credit(n):
     r=[r for r in rows if (r[0].strip('`')==n+'.mid' or r[0].endswith('*.mid`') and n.startswith(r[0].strip('`')[:-5]))]; assert len(r)==1,(n,r); return md(r[0][2]),md(r[0][3]),md(r[0][4]),md(r[0][5])
 def two(t,ja,en): return f'<{t} lang="ja">{html.escape(ja)}</{t}><{t} lang="en">{html.escape(en)}</{t}>'
 mids=sorted(f[:-4] for f in os.listdir(os.path.join(here,'midi')) if f.endswith('.mid')); assert set(mids)==set(J)==set(NOTE),(set(mids)^set(J),set(mids)^set(NOTE))
+def who(n): return 'StraussII' if n.startswith('Strauss_II_') else n.split('_')[0]
 O=[]; last=None
-for n in sorted(mids,key=lambda n:(list(C).index(n.split('_')[0]),n)):
-    c=n.split('_')[0]; src,sl,ck,li=credit(n)
+for n in sorted(mids,key=lambda n:(list(C).index(who(n)),n)):
+    c=who(n); src,sl,ck,li=credit(n)
     ck=two("span","上の2つの楽譜どうし","The two scores above, with each other") if n in BOTH else two("span","なし","None") if n in NOCMP or ck=="—" else ck
     if c!=last: O.append(('</ol></section>' if last else '')+f'<section><h2>{two("span",*C[c])}</h2><ol>'); last=c
     p=f'{here}/midi/{n}.mid'; d=duration(p); ins=instruments(p)[0]; assert all(os.path.exists(f'{here}/sounds/{x}.bin') for x in ins),(n,'先に make_sounds.py'); mm=f'{int(d)//60}:{int(d)%60:02d}'
