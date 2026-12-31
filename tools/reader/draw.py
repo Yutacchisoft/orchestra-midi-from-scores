@@ -53,7 +53,7 @@ class Fonts:
         m=re.search(rb'/Font\s+(\d+)\s+0\s+R',r)
         r=p.head(int(m[1])) if m else (re.search(rb'/Font\s*<<(.*?)>>',r,re.S) or [0,b''])[1]
         s.f={}
-        for a,b in re.findall(rb'/(\w+)\s+(\d+)\s+0\s+R',r):
+        for a,b in re.findall(rb'/([\w.]+)\s+(\d+)\s+0\s+R',r):
             b=int(b); f=p.head(b); two=b'/Type0' in f; w={}; dw=1000
             m=re.search(rb'/BaseFont\s*/([^\s/<>]+)',f); nm=m[1].decode('latin1').split('+')[-1] if m else 'T3'+str(b) # 名前のない字体（古いLilyPond）
             if two:

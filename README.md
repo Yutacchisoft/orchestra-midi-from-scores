@@ -2,7 +2,7 @@
 
 [日本語](README.ja.md)
 
-67 classical MIDI files made from full scores: every part, complete pieces or movements. All of them together are about 2 MB, so they fit where recordings don't.
+68 classical MIDI files made from full scores: every part, complete pieces or movements. All of them together are about 2 MB, so they fit where recordings don't.
 
 - **Listen in your browser**: [https://yutacchisoft.github.io/orchestra-midi-from-scores/](https://yutacchisoft.github.io/orchestra-midi-from-scores/)
 - **Use the MIDI files**: play the files in [`midi/`](midi) with any General MIDI SoundFont (for example FluidR3 GM).

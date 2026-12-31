@@ -164,6 +164,7 @@ def moon1(): return full('moon1', 'Pf', bar=4)
 def moon2(): return full('moon2', 'Pf', bar=3)
 def moon3(): return full('moon3', 'Pf', bar=4)
 def turca(): return full('turca', 'Pf', bar=2)
+def clair(): return full('clair', 'Pf', bar=4.5)
 def ekn1(): return full('ekn1', STR)
 def ekn2(): return full('ekn2', STR, bar=2)
 def ekn3(): return full('ekn3', STR, bar=3)
@@ -236,7 +237,8 @@ Beethoven_Fur_Elise elise
 Beethoven_Moonlight_1 moon1
 Beethoven_Moonlight_2 moon2
 Beethoven_Moonlight_3 moon3
-Mozart_Turkish_March turca"""
+Mozart_Turkish_March turca
+Debussy_Clair_de_lune clair"""
 
 # 曲ごとの音量（コントロール 7。1曲の中では全パート同じ）。聴いた大きさを約 -18 LUFS にそろえる値。組の曲は1つの値
 # Per-piece volume (CC 7, the same for every part), chosen so pieces play at about -18 LUFS. Movements of one work share a value.
@@ -245,7 +247,7 @@ VOLUME = dict(
     ekn1=95, ekn2=95, ekn3=95, ekn4=95, nocturne=127, maiden=127, jtv=127, camp=111, fig=51,
     hallelujah=60, dies=53, sea11=86, sea12=86, sea13=86, sea21=86, sea22=86, sea23=86, sea31=86,
     sea32=86, sea33=86, sea41=86, sea42=86, sea43=86, fate1=53, fate2=53, fate3=53, fate4=53,
-    walkure=51, elgar=42, carmen_toreador=48, carmen_intermezzo=99, carmen_alcala=115, carmen_fate=65, carmen_aragonaise=62, carmen_habanera=74, carmen_seguidilla=89, carmen_boheme=64, carmen_couplets=59, verdi_dies=38, stars=50, tchaikovsky=65, newworld1=54, newworld2=54, newworld3=54, newworld4=54, hungarian5full=50, entertainer=127, promenade=50, ninth1=55, ninth2=55, ninth3=55, ninth4=55, orpheus=53, elise=127, moon1=127, moon2=127, moon3=127, turca=109)
+    walkure=51, elgar=42, carmen_toreador=48, carmen_intermezzo=99, carmen_alcala=115, carmen_fate=65, carmen_aragonaise=62, carmen_habanera=74, carmen_seguidilla=89, carmen_boheme=64, carmen_couplets=59, verdi_dies=38, stars=50, tchaikovsky=65, newworld1=54, newworld2=54, newworld3=54, newworld4=54, hungarian5full=50, entertainer=127, promenade=50, ninth1=55, ninth2=55, ninth3=55, ninth4=55, orpheus=53, elise=127, moon1=127, moon2=127, moon3=127, turca=109, clair=127)
 
 if __name__ == '__main__':
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
