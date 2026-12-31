@@ -13,8 +13,8 @@ def vlq(v):
     b = [v & 127]; v >>= 7
     while v: b.append(v & 127 | 128); v >>= 7
     return bytes(reversed(b))
-GM = {'ASx': 65, 'TSx': 66, 'BSx': 67, 'Eu': 60, 'Ha': 46, 'Org': 19, 'Gl': 9, 'So': 40, 'Pf': 0, 'VcS': 42, 'VnS': 40, 'S': 53, 'A': 53, 'T': 53, 'B': 53, 'CA': 69, 'Picc': 72, 'Fl': 73, 'Ob': 68, 'Cl': 71, 'Fg': 70, 'Cfg': 70, 'Hn': 60, 'Tp': 56, 'Tb': 57, 'Tu': 58, 'Tim': 47, 'Vn1': 48, 'Vn2': 48, 'Vn3': 48, 'Va': 48, 'Vc': 48, 'Va2': 48, 'Vc2': 48, 'Cb': 43}
-PAN = {'ASx': 60, 'TSx': 66, 'BSx': 72, 'Eu': 84, 'Ha': 34, 'Org': 64, 'Gl': 64, 'So': 60, 'Pf': 64, 'VcS': 64, 'VnS': 64, 'S': 48, 'A': 58, 'T': 70, 'B': 80, 'CA': 66, 'Picc': 58, 'Fl': 56, 'Ob': 70, 'Cl': 54, 'Fg': 74, 'Cfg': 74, 'Hn': 40, 'Tp': 78, 'Tb': 88, 'Tu': 92, 'Tim': 60, 'Vn1': 36, 'Vn2': 50, 'Vn3': 74, 'Va': 78, 'Vc': 88, 'Va2': 74, 'Vc2': 92, 'Cb': 98, 'Dr': 64}
+GM = {'ASx': 65, 'TSx': 66, 'BSx': 67, 'Eu': 60, 'Ha': 46, 'Org': 19, 'Gl': 9, 'So': 40, 'Pf': 0, 'VcS': 42, 'VnS': 40, 'S': 53, 'A': 53, 'T': 53, 'B': 53, 'CA': 69, 'Picc': 72, 'Fl': 73, 'Ob': 68, 'Cl': 71, 'Fg': 70, 'Cfg': 70, 'Hn': 60, 'Tp': 56, 'Tb': 57, 'Tu': 58, 'Tim': 47, 'Vn1': 48, 'Vn2': 48, 'Vn3': 48, 'Vn4': 48, 'Cel': 8, 'BCl': 71, 'Va': 48, 'Vc': 48, 'Va2': 48, 'Vc2': 48, 'Cb': 43}
+PAN = {'ASx': 60, 'TSx': 66, 'BSx': 72, 'Eu': 84, 'Ha': 34, 'Org': 64, 'Gl': 64, 'So': 60, 'Pf': 64, 'VcS': 64, 'VnS': 64, 'S': 48, 'A': 58, 'T': 70, 'B': 80, 'CA': 66, 'Picc': 58, 'Fl': 56, 'Ob': 70, 'Cl': 54, 'Fg': 74, 'Cfg': 74, 'Hn': 40, 'Tp': 78, 'Tb': 88, 'Tu': 92, 'Tim': 60, 'Vn1': 36, 'Vn2': 50, 'Vn3': 74, 'Vn4': 56, 'Cel': 46, 'BCl': 58, 'Va': 78, 'Vc': 88, 'Va2': 74, 'Vc2': 92, 'Cb': 98, 'Dr': 64}
 
 class Score:
     def __init__(s, title, bar, parts, pizz=()):
@@ -48,7 +48,7 @@ class Score:
         tk = lambda b: int(b * ppq + F(1, 2)); tr = {-1: [(0, 0, b'\xff\x03' + vlq(len(s.title.encode())) + s.title.encode()), *((tk(b), 0, bytes([0xff, 0x58, 4, n, d, 24, 8])) for b, n, d in getattr(s, 'meters', [(0, int(s.bar), 2)]))]}
         for b, u in s.tempos: tr[-1].append((tk(b), 0, b'\xff\x51\x03' + u.to_bytes(3, 'big')))
         for i, (p, c) in enumerate(s.ch.items()):
-            e = tr[i] = [(0, 1, bytes([0xB0 | c, n, v])) for n, v in ((7, getattr(s, 'mix', {}).get(p, (getattr(s, 'vol', 100),))[0]), (10, getattr(s, 'mix', {}).get(p, (0, PAN[p]))[1]), (91, 52))]
+            e = tr[i] = [(0, 1, bytes([0xB0 | c, n, v])) for n, v in ((7, getattr(s, 'mix', {}).get(p, (round(getattr(s, 'vol', 100) * getattr(s, 'boost', {}).get(p, 1)),))[0]), (10, getattr(s, 'mix', {}).get(p, (0, PAN[p]))[1]), (91, 52))]
             if p != 'Dr': e.append((0, 1, bytes([0xC0 | c, s.prog[p]])))
             for b, ch, st, x, y in s.ctl:
                 if ch == c: e.append((tk(b), 1, bytes([st | c, x] + ([y] if y is not None else []))))
@@ -182,6 +182,15 @@ def moz40_1(): return full('mozart40_1', 'Fl Ob Cl Fg Hn Vn1 Vn2 Va Vc Cb', bar=
 def moz40_2(): return full('mozart40_2', 'Fl Ob Cl Fg Hn Vn1 Vn2 Va Vc Cb', bar=3)
 def moz40_3(): return full('mozart40_3', 'Fl Ob Cl Fg Hn Vn1 Vn2 Va Vc Cb', bar=3)
 def moz40_4(): return full('mozart40_4', 'Fl Ob Cl Fg Hn Vn1 Vn2 Va Vc Cb', bar=2)
+NUTB = dict({p: 1.3 for p in ('Vn1', 'Vn2', 'Vn3', 'Vn4', 'Va', 'Va2', 'Vc', 'Cb')}, Ha=.85) # 弦は人数が多いので、管1本ずつより大きくする。そうしないと弦の旋律が埋もれる（測って決めた）
+def nut1(): s = full('tchaikovsky_nut_1', 'Picc Fl Ob Cl Fg Hn Dr Vn1 Vn3 Vn2 Vn4 Va Va2', progs=[(0, 'Dr', 48)], bar=2); s.boost = NUTB; return s
+def nut2(): s = full('tchaikovsky_nut_2', 'Fl Ob Cl Fg Hn Tp Tb Dr Vn1 Vn2 Va Vc Cb', progs=[(0, 'Dr', 48)], bar=4); s.boost = NUTB; return s
+def nut3(): s = full('tchaikovsky_nut_3', 'Fl Ob CA Cl BCl Fg Hn Cel Vn1 Vn2 Va Vc Cb', bar=2); s.boost = NUTB; s.offbeat = ('Fl', 'Vn1'); return s # 初版の印刷譜で確認: 低い弦が拍の頭、上の弦と木管が拍の裏を打つ形が続く
+def nut4(): s = full('tchaikovsky_nut_4', 'Fl Ob CA Cl BCl Fg Hn Tp Tb Tim Dr Vn1 Vn2 Va Vc Cb', progs=[(0, 'Dr', 48)], bar=2); s.boost = NUTB; return s
+def nut5(): s = full('tchaikovsky_nut_5', 'Fl Ob CA Cl BCl Fg Dr Vn1 Vn2 Va Vc Cb', progs=[(0, 'Dr', 48)], bar=F(3, 2)); s.boost = NUTB; s.offbeat = ('Vn1',); return s # 初版の印刷譜で確認: 3/8拍子は1小節が1拍半なので、半拍ずれの検査は当てはまらない
+def nut6(): s = full('tchaikovsky_nut_6', 'Picc Fl Cl BCl Fg Hn Gl Vn1 Vn2 Va Vc Cb', bar=4); s.boost = NUTB; return s
+def nut7(): s = full('tchaikovsky_nut_7', 'Fl Ob CA Cl BCl Fg Hn Tp Tb Tim Dr Vn1 Vn2 Va Vc Cb', progs=[(0, 'Dr', 48)], bar=2); s.boost = NUTB; return s
+def nut8(): s = full('tchaikovsky_nut_8', 'Picc Fl Ob Cl Fg Hn Tp Tb Tim Dr Ha Vn1 Vn2 Va Vc Cb', progs=[(0, 'Dr', 48)], bar=3); s.boost = NUTB; return s
 def ekn1(): return full('ekn1', STR)
 def ekn2(): return full('ekn2', STR, bar=2)
 def ekn3(): return full('ekn3', STR, bar=3)
@@ -272,7 +281,15 @@ Bach_Violin_Partita_3_6_Gigue vnp3_6
 Mozart_Symphony_40_1_Molto_Allegro moz40_1
 Mozart_Symphony_40_2_Andante moz40_2
 Mozart_Symphony_40_3_Menuetto moz40_3
-Mozart_Symphony_40_4_Allegro_assai moz40_4"""
+Mozart_Symphony_40_4_Allegro_assai moz40_4
+Tchaikovsky_Nutcracker_1_Miniature_Overture nut1
+Tchaikovsky_Nutcracker_2_March nut2
+Tchaikovsky_Nutcracker_3_Sugar_Plum_Fairy nut3
+Tchaikovsky_Nutcracker_4_Trepak nut4
+Tchaikovsky_Nutcracker_5_Arabian_Dance nut5
+Tchaikovsky_Nutcracker_6_Chinese_Dance nut6
+Tchaikovsky_Nutcracker_7_Reed_Flutes nut7
+Tchaikovsky_Nutcracker_8_Waltz_of_the_Flowers nut8"""
 
 # 曲ごとの音量（コントロール 7。1曲の中では全パート同じ）。聴いた大きさを約 -18 LUFS にそろえる値。組の曲は1つの値
 # Per-piece volume (CC 7, the same for every part), chosen so pieces play at about -18 LUFS. Movements of one work share a value.
@@ -281,7 +298,7 @@ VOLUME = dict(
     ekn1=95, ekn2=95, ekn3=95, ekn4=95, nocturne=127, maiden=127, jtv=127, camp=111, fig=51,
     hallelujah=60, dies=53, sea11=86, sea12=86, sea13=86, sea21=86, sea22=86, sea23=86, sea31=86,
     sea32=86, sea33=86, sea41=86, sea42=86, sea43=86, fate1=53, fate2=53, fate3=53, fate4=53,
-    walkure=51, elgar=42, carmen_toreador=48, carmen_intermezzo=99, carmen_alcala=115, carmen_fate=65, carmen_aragonaise=62, carmen_habanera=74, carmen_seguidilla=89, carmen_boheme=64, carmen_couplets=59, verdi_dies=38, stars=50, tchaikovsky=65, newworld1=54, newworld2=54, newworld3=54, newworld4=54, hungarian5full=50, entertainer=127, promenade=50, ninth1=55, ninth2=55, ninth3=55, ninth4=55, orpheus=53, elise=127, moon1=127, moon2=127, moon3=127, turca=109, clair=127, et3=103, cello1_1=120, cello1_2=120, cello1_3=120, cello1_4=120, cello1_5=120, cello1_6=120, vnp3_1=116, vnp3_2=116, vnp3_3=116, vnp3_4=116, vnp3_5=116, vnp3_6=116, moz40_1=58, moz40_2=58, moz40_3=58, moz40_4=58)
+    walkure=51, elgar=42, carmen_toreador=48, carmen_intermezzo=99, carmen_alcala=115, carmen_fate=65, carmen_aragonaise=62, carmen_habanera=74, carmen_seguidilla=89, carmen_boheme=64, carmen_couplets=59, verdi_dies=38, stars=50, tchaikovsky=65, newworld1=54, newworld2=54, newworld3=54, newworld4=54, hungarian5full=50, entertainer=127, promenade=50, ninth1=55, ninth2=55, ninth3=55, ninth4=55, orpheus=53, elise=127, moon1=127, moon2=127, moon3=127, turca=109, clair=127, et3=103, cello1_1=120, cello1_2=120, cello1_3=120, cello1_4=120, cello1_5=120, cello1_6=120, vnp3_1=116, vnp3_2=116, vnp3_3=116, vnp3_4=116, vnp3_5=116, vnp3_6=116, moz40_1=58, moz40_2=58, moz40_3=58, moz40_4=58, nut1=54, nut2=54, nut3=54, nut4=54, nut5=54, nut6=54, nut7=54, nut8=54)
 
 if __name__ == '__main__':
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
