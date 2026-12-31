@@ -6,6 +6,10 @@ from notes import N as NOTE,NOCMP,BOTH
 cred=open(os.path.join(here,'../orchestra-midi-from-scores/CREDITS.md')).read()
 J={'Bach_Air_on_the_G_String':('G線上のアリア','Air on the G String'),'Bach_Jesu_Joy_of_Mans_Desiring':('主よ、人の望みの喜びよ',"Jesu, Joy of Man's Desiring"),
 'Badarzewska_Maidens_Prayer':('乙女の祈り',"The Maiden's Prayer"),'Chopin_Nocturne_Op9_No2':('ノクターン 第2番','Nocturne Op. 9 No. 2'),
+'Mozart_Symphony_40_4_Allegro_assai':('交響曲第40番 第4楽章','Symphony No. 40, 4. Allegro assai'),
+'Mozart_Symphony_40_3_Menuetto':('交響曲第40番 第3楽章','Symphony No. 40, 3. Menuetto'),
+'Mozart_Symphony_40_2_Andante':('交響曲第40番 第2楽章','Symphony No. 40, 2. Andante'),
+'Mozart_Symphony_40_1_Molto_Allegro':('交響曲第40番 第1楽章','Symphony No. 40, 1. Molto Allegro'),
 'Bach_Violin_Partita_3_6_Gigue':('無伴奏バイオリンのパルティータ第3番 ジーグ','Violin Partita No. 3, Gigue'),
 'Bach_Violin_Partita_3_5_Bourree':('無伴奏バイオリンのパルティータ第3番 ブーレ','Violin Partita No. 3, Bourrée'),
 'Bach_Violin_Partita_3_4_Menuets':('無伴奏バイオリンのパルティータ第3番 メヌエット','Violin Partita No. 3, Menuets I & II'),
