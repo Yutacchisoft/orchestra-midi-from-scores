@@ -48,7 +48,7 @@ def vf(b,t,n,h,vi):
     if b in(41,42): return 14
     return 0
 def main(fn):
-    build(fn,'ショパン 幻想即興曲（作品66）',R,L,order,ln,pts(order,dy),pts(order,tp),lambda b,t:None,[[0,4]],lhk=.74,vf=vf)
+    build(fn,'ショパン 幻想即興曲（作品66）',R,L,order,ln,pts(order,dy),pts(order,tp),lambda b,t:None,[[0,8]],lhk=.74,vf=vf)
     BT=[ln(1)*i for i in range(len(order)+1)]; S={(round((BT[i]+e['t'])*1920),k) for i,b in enumerate(order) for x in R[b].split('|') for e in bar(x,4,b) for k in e['n']}
     finish(fn,order,ln,ped,keep=lambda n:(n[0],n[3]) in S) # 右手の旋律はペダルでも残さない
 if __name__=='__main__': main(sys.argv[1])

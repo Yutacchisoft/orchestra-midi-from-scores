@@ -27,5 +27,5 @@ def vf(b,t,n,h,vi):
     return 0
 if __name__=='__main__':
     fn=sys.argv[1]
-    build(fn,'ショパン 革命（練習曲 作品10-12）',R,L,order,bl,pts(order,dy),pts(order,tp),lambda b,t:None,[[0,4]],lhk=.84,vf=vf)
+    build(fn,'ショパン 革命（練習曲 作品10-12）',R,L,order,bl,pts(order,dy),pts(order,tp),lambda b,t:None,[[0,8]],lhk=.84,vf=vf)
     finish(fn,order,bl,ped,lambda n:n[3]>=74)

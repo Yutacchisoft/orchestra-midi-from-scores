@@ -200,6 +200,7 @@ def koi(): return full('koi', 'Pf', bar=3)
 def fan(): return full('fan', 'Pf', bar=4)
 def ero(): return full('ero', 'Pf', bar=3)
 def rai(): return full('rai', 'Pf', bar=4)
+def kir(): return full('kir', 'Pf', bar=2)
 def ekn1(): return full('ekn1', STR)
 def ekn2(): return full('ekn2', STR, bar=2)
 def ekn3(): return full('ekn3', STR, bar=3)
@@ -283,6 +284,7 @@ Chopin_Waltz_Op64_No1 koi
 Chopin_Fantaisie_Impromptu_Op66 fan
 Chopin_Polonaise_Op53 ero
 Chopin_Prelude_Op28_No15 rai
+Mozart_Variations_K265 kir
 Bach_Cello_Suite_1_1_Prelude cello1_1
 Bach_Cello_Suite_1_2_Allemande cello1_2
 Bach_Cello_Suite_1_3_Courante cello1_3
@@ -316,7 +318,7 @@ VOLUME = dict(
     ekn1=95, ekn2=95, ekn3=95, ekn4=95, nocturne=127, maiden=127, jtv=127, camp=111, fig=51,
     hallelujah=60, dies=53, sea11=86, sea12=86, sea13=86, sea21=86, sea22=86, sea23=86, sea31=86,
     sea32=86, sea33=86, sea41=86, sea42=86, sea43=86, fate1=53, fate2=53, fate3=53, fate4=53,
-    walkure=51, elgar=42, carmen_toreador=48, carmen_intermezzo=99, carmen_alcala=115, carmen_fate=65, carmen_aragonaise=62, carmen_habanera=74, carmen_seguidilla=89, carmen_boheme=64, carmen_couplets=59, verdi_dies=38, stars=50, tchaikovsky=65, newworld1=54, newworld2=54, newworld3=54, newworld4=54, hungarian5full=50, entertainer=127, promenade=50, ninth1=55, ninth2=55, ninth3=55, ninth4=55, orpheus=53, elise=127, moon1=127, moon2=127, moon3=127, pat1=127, pat2=127, pat3=127, turca=109, clair=127, et3=103, rev=98, koi=127, fan=122, ero=97, rai=127, cello1_1=120, cello1_2=120, cello1_3=120, cello1_4=120, cello1_5=120, cello1_6=120, vnp3_1=116, vnp3_2=116, vnp3_3=116, vnp3_4=116, vnp3_5=116, vnp3_6=116, moz40_1=58, moz40_2=58, moz40_3=58, moz40_4=58, nut1=54, nut2=54, nut3=54, nut4=54, nut5=54, nut6=54, nut7=54, nut8=54, donau=55)
+    walkure=51, elgar=42, carmen_toreador=48, carmen_intermezzo=99, carmen_alcala=115, carmen_fate=65, carmen_aragonaise=62, carmen_habanera=74, carmen_seguidilla=89, carmen_boheme=64, carmen_couplets=59, verdi_dies=38, stars=50, tchaikovsky=65, newworld1=54, newworld2=54, newworld3=54, newworld4=54, hungarian5full=50, entertainer=127, promenade=50, ninth1=55, ninth2=55, ninth3=55, ninth4=55, orpheus=53, elise=127, moon1=127, moon2=127, moon3=127, pat1=127, pat2=127, pat3=127, turca=109, clair=127, et3=103, rev=98, koi=127, fan=122, ero=97, rai=127, kir=127, cello1_1=120, cello1_2=120, cello1_3=120, cello1_4=120, cello1_5=120, cello1_6=120, vnp3_1=116, vnp3_2=116, vnp3_3=116, vnp3_4=116, vnp3_5=116, vnp3_6=116, moz40_1=58, moz40_2=58, moz40_3=58, moz40_4=58, nut1=54, nut2=54, nut3=54, nut4=54, nut5=54, nut6=54, nut7=54, nut8=54, donau=55)
 
 if __name__ == '__main__':
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

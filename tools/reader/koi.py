@@ -27,7 +27,7 @@ def ped(BT): # ペダルは印刷譜の印のとおり
 def main(fn):
     ac={(1,0),(36,2),(124,2)}
     vf=lambda b,t,n,h,vi:(8 if (b,t) in ac else -8 if t>=.75 and len(n)==1 and n[0]==80 and b in range(69,79) else 0)
-    build(fn,'ショパン 子犬のワルツ（ワルツ 作品64-1）',R,L,order,ln,pts(order,dy),pts(order,tp),lambda b,t:None,[[0,3]],lhk=.66,vf=vf)
+    build(fn,'ショパン 子犬のワルツ（ワルツ 作品64-1）',R,L,order,ln,pts(order,dy),pts(order,tp),lambda b,t:None,[[0,6]],lhk=.66,vf=vf)
     BT=[Q(0)]
     for b in order: BT.append(BT[-1]+ln(b))
     S={(round((BT[i]+e['t'])*1920),k) for i,b in enumerate(order) for e in bar(R[b].split('|')[0],ln(b),b) for k in e['n']}

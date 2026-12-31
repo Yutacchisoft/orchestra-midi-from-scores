@@ -45,7 +45,7 @@ def vf(b,t,n,h,vi):
     if 129<=b<=150: return 5 if t%1==0 else 0
     return 0
 def main(fn):
-    build(fn,'ショパン 英雄ポロネーズ（ポロネーズ第6番 作品53）',R,L,order,ln,pts(order,dy),pts(order,tp),lambda b,t:None,[[0,3]],lhk=.76,vf=vf)
+    build(fn,'ショパン 英雄ポロネーズ（ポロネーズ第6番 作品53）',R,L,order,ln,pts(order,dy),pts(order,tp),lambda b,t:None,[[0,6]],lhk=.76,vf=vf)
     BT=[ln(1)*i for i in range(len(order)+1)]; S={(round((BT[i]+e['t'])*1920),k) for i,b in enumerate(order) if b not in(81,82,101,102,100) for x in R[b].split('|') for e in bar(x,3,b) for k in e['n']}
     finish(fn,order,ln,ped,keep=lambda n:(n[0],n[3]) in S) # 右手の旋律はペダルでも残さない
 if __name__=='__main__': main(sys.argv[1])

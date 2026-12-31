@@ -36,7 +36,7 @@ def vf(b,t,n,h,vi):
     if b<28 or b>75: return (6 if t==0 else 0) if n!=[56] else 0 if t%1==0 else -4
     return 0
 def main(fn):
-    build(fn,'ショパン 前奏曲「雨だれ」（作品28 第15番）',R,L,order,ln,pts(order,dy),pts(order,tp),lambda b,t:None,[[0,4]],lhk=.74,vf=vf)
+    build(fn,'ショパン 前奏曲「雨だれ」（作品28 第15番）',R,L,order,ln,pts(order,dy),pts(order,tp),lambda b,t:None,[[0,8]],lhk=.74,vf=vf)
     BT=[ln(1)*i for i in range(len(order)+1)]; S={(round((BT[i]+e['t'])*1920),k) for i,b in enumerate(order) for x in R[b].split('|') for e in bar(x.replace('!',' '),4,b) for k in e['n']}
     finish(fn,order,ln,ped,keep=lambda n:(n[0],n[3]) in S) # 右手の旋律はペダルでも残さない
 if __name__=='__main__': main(sys.argv[1])
