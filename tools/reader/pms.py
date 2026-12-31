@@ -7,12 +7,24 @@ OLDHORN=True # 低音記号のホルンは1オクターブ低く書く古い習�
 KEYT={'C':0,'D':2,'E♭':3,'E':4,'F':5,'G':7,'A':9,'B♭':10,'B':11}
 def part(l):
     """楽器名 -> (パート, 記譜から実音への移調)"""
-    l=l.replace('♭','♭').strip(); w=l.lower(); m=re.match(r'^(B♭|E♭|A♭|[A-G])\.? (Cl|Clarinet|Hn|Tpt|Trumpet)',l) or re.search(r'(?:in) (B♭|E♭|[A-G])\b',l); k=KEYT[m[1]] if m and m[1] in KEYT else None
+    l=l.replace('♭','♭').strip(); l=re.sub(r'^Bb ','B♭ ',l); l=re.sub(r'^Eb ','E♭ ',l); l=l.replace('Bb alti','B♭ alti').replace('Cor.','Hn.')
+    if l.startswith('Clarinet') and l.endswith('inB'): l='B♭ Cl.'
+    w=l.lower()
+    if w.startswith('bass') and ('cl.' in w or 'clarinet' in w): return 'BCl',-14
+    if w.startswith('b cl'): return 'Cl',-2
+    if w.startswith('b♭ hn') or 'b♭ alti' in w: return 'Hn',-2
+    if w.startswith('tamb'): return 'Tamb',0
+    if w.startswith('glock'): return 'Glk',24
+    if w.startswith(('cell','vlc','vcs')): return 'Vc',0
+    if w=='bass': return 'Cb',-12
+    if w.startswith('tenor tr') or w.startswith('ten. tb'): return 'Tb',0
+    if w.startswith('bass tr') or w.startswith('bass tb'): return 'BTb',0
+    m=re.match(r'^(B♭|E♭|A♭|[A-G])\.? (Cl|Clarinet|Hn|Tpt|Trumpet)',l) or re.search(r'(?:in) (B♭|E♭|[A-G])\b',l); k=KEYT[m[1]] if m and m[1] in KEYT else None
     if w.startswith('picc'): return 'Picc',12
     if w.startswith('fl'): return 'Fl',0
     if 'english' in w or w.startswith('e. hn'): return 'CA',-7
     if w.startswith('ob'): return 'Ob',0
-    if ' cl' in w or w.startswith('cl'): return 'Cl',{0:0,9:-3,10:-2,3:3}[k if k is not None else 10]
+    if ' cl' in w or w.startswith('cl'): return 'Cl',{0:0,9:-3,10:-2,11:-2,3:3}[k if k is not None else 10]
     if w.startswith(('cbsn','contrabassoon')): return 'Cfg',-12
     if w.startswith('b') and ('bsn' in w or 'bassoon' in w): return 'Fg',0
     if 'hn' in w or 'horn' in w: return 'Hn',(k if k is not None else 5)-12
@@ -58,6 +70,8 @@ def perform(M,name=part):
         for g in S.gl:
             if g.k in('8va','8vb'):
                 i=above(g.y) if g.k=='8va' else staffof(g.y); L=[l for l in S.LN if abs(l[1]-l[3])<.05 and abs(l[1]-g.y)<2.5*sp and max(l[0],l[2])>g.x and min(l[0],l[2])>g.x-1 and abs(l[0]-l[2])<S.x1]
+                nx=min([h.x for h in S.gl if h.k in('8va','8vb') and h.x>g.x+1 and abs(h.y-g.y)<2.5*sp] or [1e9]); L=[l for l in L if min(l[0],l[2])<nx-1] # 同じ段に続けて次の記号があるときは、その手前まで
+                if L: y8=min(L,key=lambda l:min(l[0],l[2]))[1]; L=[l for l in L if abs(l[1]-y8)<.3] # 点線と同じ高さの線だけ（加線を外す）
                 L=[l for l in L if not any(abs(l[1]-(s.b+q*sp))<.1 for s in st for q in range(5))]; oct_.append((i,g.x-1.5*sp,max([max(l[0],l[2]) for l in L] or [g.x+4*sp]),12 if g.k=='8va' else -12)); log['オクターブ']+=1
         trs=[]
         for g in S.gl:

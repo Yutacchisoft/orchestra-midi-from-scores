@@ -1,0 +1,16 @@
+# 第九 第1楽章: 声部ごとの名前(voice)と、印刷譜17段の名前(staff)
+from nin import *
+def voice(l):
+    p,_=ninpart(l); s=l.strip(); d=re.findall(r'\d',s); d=int(d[0]) if d and p not in('Vn1','Vn2') else 1
+    if p=='Hn': return 'Hn'+str(d+2 if ('♭' in s and d<3) else d)
+    return p+str(d) if p in('Fl','Ob','Cl','Fg','Tp') else p
+def staff(v): return {'Hn1':'Hn1','Hn2':'Hn1','Hn3':'Hn2','Hn4':'Hn2','Tp1':'Tp','Tp2':'Tp'}.get(v,v)
+def named(v,k=1):
+    R=load(v,k)
+    for n in R.ev: n.v=voice(R.M[n.si].lab[n.i])
+    return R
+def written(k=1,v=None):
+    import os
+    R=named(v or int(os.environ.get('VER','1')),k)
+    for n in R.ev: n.part=staff(n.v)
+    return R

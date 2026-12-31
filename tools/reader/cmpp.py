@@ -3,7 +3,9 @@ from pms import *
 BOT={'G':30,'F':18,'C3':24,'C4':22,'C1':28}
 import os; SC=os.environ.get('SC','sc')
 DEF={'Va':'C3','Vc':'F','Cb':'F','Fg':'F','Cfg':'F','Tb':'F','A':'C3','T':'C4','B':'F','Tba':'C3','Tbt':'C4','Tbb':'F','Tu':'F'}
-CL=lambda nm:{'Va':['C3','G'],'Vc':['F','C4','G'],'Fg':['F','C4'],'Cb':['F'],'Cfg':['F'],'Hn':['G','F'],'A':['C3','G'],'T':['C4','G'],'Bc':['F'],'S':['G','C1']}.get(nm,[DEF.get(nm,'G')])
+CL=lambda nm:CL_(re.sub(r'(?<=Fl|Ob|Cl|Fg|Hn|Tp)\d$','',nm))
+import re
+CL_=lambda nm:{'Va':['C3','G'],'Vc':['F','C4','G'],'Fg':['F','C4'],'Cb':['F'],'Cfg':['F'],'Hn':['G','F'],'Tb':['F','C4'],'A':['C3','G'],'T':['C4','G'],'Bc':['F'],'S':['G','C1']}.get(nm,[DEF.get(nm,'G')])
 def load(d,a,z,ns):
     out=[]
     for p in range(a,z+1):
@@ -42,9 +44,32 @@ if __name__=='__main__':
                 e=ES.get((n0+j,nm))
                 if e and nm!='Tim': t+=len(e); m+=max(sum(1 for q in e if q-BOT[c] in r[i]) for c in CL(nm))
         return m/max(t,1)
+    for p_,b_ in (__import__('json').load(open(os.environ['BL'])) if os.environ.get('BL') else {}).items(): # 目で読んだ小節線
+        for s in SY:
+            if s.page==int(p_): s.bl=[float(x) for x in b_]
     st=[];n=1
     for s in SY: # 系の始まりの小節番号
         HP=hp(s,[s.x0+6*s.sp]+s.bl); g=st[-1]+len(SY[len(st)-1].bl) if st else 1; c=[(sm(HP,g+o)-.01*abs(o),g+o) for o in range(-3,4) if g+o>=(st[-1]+1 if st else 0)]; st.append(max(c)[1])
+    if os.environ.get('DP'): # 系の始まりの小節番号を、曲全体でいちばん合うように決める（見つけた小節線の数から変えるほど損）
+        best={1:(0,[])}
+        def refit(s,g,w): # 小節線を w 本に増減して、いちばん合う一致率
+            L=[s.bl]
+            for _ in range(abs(w-len(s.bl))):
+                q=[]
+                for bl in L:
+                    if w>len(s.bl): q+=[bl[:j]+[(bl[j-1] if j else s.x0+6*s.sp)+(bl[j]-(bl[j-1] if j else s.x0+6*s.sp))*f]+bl[j:] for j in range(len(bl)) for f in(.35,.5,.65) if bl[j]-(bl[j-1] if j else s.x0+6*s.sp)>5*s.sp]
+                    else: q+=[bl[:j]+bl[j+1:] for j in range(len(bl)-1)]
+                L=sorted(q,key=lambda bl:-sm(hp(s,[s.x0+6*s.sp]+bl),g))[:3]
+                if not L: return 0
+            return sm(hp(s,[s.x0+6*s.sp]+L[0]),g)
+        for si_,s in enumerate(SY):
+            HP=hp(s,[s.x0+6*s.sp]+s.bl); nb={}; c0=len(s.bl); V={g:sm(HP,g) for g in best}; ok_=max(V.values())>=.93
+            for g,(v_,path) in best.items():
+                for w in ([c0] if ok_ else range(max(1,c0-3),c0+3)):
+                    e=v_+((V[g] if w==c0 else refit(s,g,w))-.03*abs(w-c0))*w
+                    if g+w<=N+1 and (g+w not in nb or nb[g+w][0]<e): nb[g+w]=(e,path+[g])
+            m_=max(e for e,_ in nb.values()); best=dict(sorted(nb.items(),key=lambda t:-t[1][0])[:5])
+        st=best[N+1][1]
     for q in os.environ.get('ST','').split(','):
         if q: st[int(q.split('=')[0])]=int(q.split('=')[1])
     st[0]=1; st.append(N+1); bad_=0

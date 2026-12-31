@@ -134,7 +134,7 @@ def play(R,kind,order,tempo,title,progs):
                 if n.d<=2*u: emit(n,n.t,n.d/2,up,v); emit(n,n.t+n.d/2,n.d/2,n.m,v-4); continue # 3音入らないほど短い所は、上・元の2音
                 emit(n,n.t,u,n.m,v); emit(n,n.t+u,u,up,v-6); emit(n,n.t+2*u,n.d-2*u,n.m,v); continue
             if n.tr:
-                u=Q(1,2**(n.tr+max(len(n.e.beam),n.e.fl))); lim=40 if drum else 58
+                u=getattr(n,'tru',None) or Q(1,2**(n.tr+max(len(n.e.beam),n.e.fl))); lim=40 if drum else 58
                 while ms(u)<lim: u*=2
             else:
                 u=Q(1,16)

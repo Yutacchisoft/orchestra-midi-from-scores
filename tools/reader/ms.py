@@ -121,7 +121,7 @@ def read_ms0(fn,pages=None):
                 elif g[5]=='.': # 付点とスタッカートは同じ字なので、玉との位置で分ける
                     q=g[4]/4; st_=any(h[2]=='Maestro' and h[5] in('Ï','ú','w') and abs(h[0]+.45*q-g[0])<.42*q and .8*q<abs(h[1]-g[1])<3.2*q for h in G); gl.append(Obj(k='st' if st_ else 'dot',x=g[0],y=g[1],s=g[4],c=c))
                 continue
-            if g[2]=='BravuraText' and 0xe510<=c<=0xe51f: gl.append(Obj(k='8vb' if c in(0xe51b,0xe51c,0xe51d) else '8va',x=g[0],y=g[1],s=g[4],c=c)); continue # MuseScore のオクターブ記号
+            if 0xe510<=c<=0xe51f and c!=0xe51a and c!=0xe51b and ('Text' in g[2] or not mus(g[2])): gl.append(Obj(k='8vb' if c in(0xe51c,0xe51d) else '8va',x=g[0],y=g[1],s=g[4],c=c)); continue # MuseScore のオクターブ記号
             if g[2]=='MScoreRegular':
                 if c in M2: gl.append(Obj(k=M2[c],x=g[0],y=g[1],s=g[4],c=c))
                 continue
