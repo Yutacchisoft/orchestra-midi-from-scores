@@ -3,7 +3,7 @@ from draw import *; from piano import bar,curve; from lychk import NF,BASE,nm
 from collections import Counter,defaultdict
 from fractions import Fraction as Q
 import re,json,zlib
-def clean(t): return re.sub(r'[\[\]]','',t)
+def clean(t): return re.sub(r'[\[\]&]','',t)
 def slurs(t):
     """スラーの始まりから、最後の音の1つ前まで=次の音へつなぐ音の番号"""
     on=False; r=set()
@@ -11,12 +11,17 @@ def slurs(t):
         if '[' in w: on=True
         if ']' in w: on=False
         if on: r.add(i)
+        if '&' in w: on=False # 次の小節までつなぐ
     assert not on,t; return r
-def read1(fn,pages=None,clef0=18,nkey=1):
-    p=PDF(fn); OUT=[]
+TEX={'\x07':'noteheads','\x08':'noteheads','\t':'noteheads','4':'sharp accid','\\':'sharp accid','^':'accid','6':'accid','G':'clefs.G'} # MusiXTeX の字体
+def read1(fn,pages=None,clef0=18,nkey=1,tex=False,join=False):
+    """tex: MusiXTeX で作った楽譜。join: 行の終わりに小節線が無いとき、次の行の頭とつなぐ"""
+    p=PDF(fn); OUT=[]; carry=None
     for n,k in enumerate(p.pages(),1):
         if pages and n not in pages: continue
-        G,LN,FL,CV=draw(p,k); G=[tuple(g[:5])+('@'+NF[g[5].replace('\uf03f','?')],)+tuple(g[6:]) for g in G if g[5].replace('\uf03f','?') in NF and g[2] in('EngraverFontSet','Opus','Maestro','NorfolkStd','OpusStd')]
+        G,LN,FL,CV=draw(p,k)
+        if tex: G=[tuple(g[:5])+('@'+TEX[g[5]],)+tuple(g[6:]) for g in G if g[2]=='TeXMUSIX20-Regular' and g[5] in TEX]
+        else: G=[tuple(g[:5])+('@'+NF[g[5].replace('\uf03f','?')],)+tuple(g[6:]) for g in G if g[5].replace('\uf03f','?') in NF and g[2] in('EngraverFontSet','Opus','Maestro','NorfolkStd','OpusStd')]
         big=max((float(g[4]) for g in G),default=0)
         H=[(min(l[0],l[2]),l[1],max(l[0],l[2])) for l in LN if abs(l[1]-l[3])<.1 and abs(l[2]-l[0])>150]+[(min(a[0] for a in f),(min(a[1] for a in f)+max(a[1] for a in f))/2,max(a[0] for a in f)) for f in FL if max(a[0] for a in f)-min(a[0] for a in f)>150 and max(a[1] for a in f)-min(a[1] for a in f)<1]
         hl=[]
@@ -28,13 +33,16 @@ def read1(fn,pages=None,clef0=18,nkey=1):
             t,b=hl[s],hl[s+4]; u=(t-b)/8; top=(hl[s-1]+t)/2 if s else 999; bot=(hl[s+5]+b)/2 if s+5<len(hl) else b-40
             q=[min(l[0] for l in H if abs(l[1]-t)<1)-1]
             for x in sorted({a for a,lo,hi in V if abs(hi-t)<.8 and abs(lo-b)<.8}): # 五線と同じ長さの符尾（音符の棒）は小節線とみなさない
-                if any('noteheads' in g[5] and bot<g[1]<top and -.8<x-g[0]<7 for g in G): continue
+                if tex:
+                    if not any(a==x and abs(hi-t)<.15 and -.35<lo-b<-.1 for a,lo,hi in V) or any('noteheads' in g[5] and abs(g[1]-t)<3 and -.3<x-g[0]<.4 for g in G): continue # この版の小節線は五線より下へ少しだけ出る
+                elif any('noteheads' in g[5] and bot<g[1]<top and -.8<x-g[0]<7 for g in G): continue
                 if x-q[-1]>6: q.append(x)
             e=max(l[2] for l in H if abs(l[1]-t)<1)
-            if e-q[-1]>20: q.append(e+2) # 小節の途中で行が変わる所
-            key={}; clef=clef0
+            opened=e-q[-1]>20
+            if opened: q.append(e+2) # 小節の途中で行が変わる所
+            key={}; clef=clef0; k0=len(OUT)
             for a,z in zip(q,q[1:]):
-                g=sorted((x for x in G if a-1<x[0]<z-1.5 and bot<x[1]<top),key=lambda x:x[0]); st={}; N=[]; heads=[x for x in g if 'noteheads' in x[5]]
+                g=sorted((x for x in G if a-1<x[0]<z-1.5 and bot<x[1]<top),key=lambda x:x[0]); fresh=len(OUT)==k0; st=dict(carry[1]) if fresh and carry else {}; N=[]; heads=[x for x in g if 'noteheads' in x[5]]
                 c=[x for x in g if 'clefs' in x[5]]; ks=[]
                 if c:
                     px=c[0][0]+16
@@ -50,7 +58,9 @@ def read1(fn,pages=None,clef0=18,nkey=1):
                         else: st[pos+clef]=v
                     elif 'noteheads' in w:
                         d=pos+clef; N.append((x[0],d//7*12+12+BASE[d%7]+st.get(d,key.get(d%7,0))))
-                if N: OUT.append((n,sorted(N)))
+                if N and fresh and carry: OUT[-1]=(OUT[-1][0],OUT[-1][1]+[(x+1000,m) for x,m in sorted(N)]); k0=-1; carry=None
+                elif N: OUT.append((n,sorted(N)))
+                if join and N and opened and z==q[-1]: carry=(1,st)
     return OUT
 def check1(BS,S,blen,name=''):
     bars=list(S); bars=bars if 'u' not in S else [b for b in S if b!='u']

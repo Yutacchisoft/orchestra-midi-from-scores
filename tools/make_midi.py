@@ -172,6 +172,12 @@ def cello1_3(): return full('cello1_3', 'VcS', bar=3)
 def cello1_4(): return full('cello1_4', 'VcS', bar=3)
 def cello1_5(): return full('cello1_5', 'VcS', bar=3)
 def cello1_6(): return full('cello1_6', 'VcS', bar=3)
+def vnp3_1(): return full('vnp3_1', 'VnS', bar=3)
+def vnp3_2(): return full('vnp3_2', 'VnS', bar=6)
+def vnp3_3(): return full('vnp3_3', 'VnS', bar=4)
+def vnp3_4(): return full('vnp3_4', 'VnS', bar=3)
+def vnp3_5(): return full('vnp3_5', 'VnS', bar=4)
+def vnp3_6(): return full('vnp3_6', 'VnS', bar=3)
 def ekn1(): return full('ekn1', STR)
 def ekn2(): return full('ekn2', STR, bar=2)
 def ekn3(): return full('ekn3', STR, bar=3)
@@ -252,7 +258,13 @@ Bach_Cello_Suite_1_2_Allemande cello1_2
 Bach_Cello_Suite_1_3_Courante cello1_3
 Bach_Cello_Suite_1_4_Sarabande cello1_4
 Bach_Cello_Suite_1_5_Menuets cello1_5
-Bach_Cello_Suite_1_6_Gigue cello1_6"""
+Bach_Cello_Suite_1_6_Gigue cello1_6
+Bach_Violin_Partita_3_1_Prelude vnp3_1
+Bach_Violin_Partita_3_2_Loure vnp3_2
+Bach_Violin_Partita_3_3_Gavotte vnp3_3
+Bach_Violin_Partita_3_4_Menuets vnp3_4
+Bach_Violin_Partita_3_5_Bourree vnp3_5
+Bach_Violin_Partita_3_6_Gigue vnp3_6"""
 
 # 曲ごとの音量（コントロール 7。1曲の中では全パート同じ）。聴いた大きさを約 -18 LUFS にそろえる値。組の曲は1つの値
 # Per-piece volume (CC 7, the same for every part), chosen so pieces play at about -18 LUFS. Movements of one work share a value.
@@ -261,7 +273,7 @@ VOLUME = dict(
     ekn1=95, ekn2=95, ekn3=95, ekn4=95, nocturne=127, maiden=127, jtv=127, camp=111, fig=51,
     hallelujah=60, dies=53, sea11=86, sea12=86, sea13=86, sea21=86, sea22=86, sea23=86, sea31=86,
     sea32=86, sea33=86, sea41=86, sea42=86, sea43=86, fate1=53, fate2=53, fate3=53, fate4=53,
-    walkure=51, elgar=42, carmen_toreador=48, carmen_intermezzo=99, carmen_alcala=115, carmen_fate=65, carmen_aragonaise=62, carmen_habanera=74, carmen_seguidilla=89, carmen_boheme=64, carmen_couplets=59, verdi_dies=38, stars=50, tchaikovsky=65, newworld1=54, newworld2=54, newworld3=54, newworld4=54, hungarian5full=50, entertainer=127, promenade=50, ninth1=55, ninth2=55, ninth3=55, ninth4=55, orpheus=53, elise=127, moon1=127, moon2=127, moon3=127, turca=109, clair=127, et3=103, cello1_1=120, cello1_2=120, cello1_3=120, cello1_4=120, cello1_5=120, cello1_6=120)
+    walkure=51, elgar=42, carmen_toreador=48, carmen_intermezzo=99, carmen_alcala=115, carmen_fate=65, carmen_aragonaise=62, carmen_habanera=74, carmen_seguidilla=89, carmen_boheme=64, carmen_couplets=59, verdi_dies=38, stars=50, tchaikovsky=65, newworld1=54, newworld2=54, newworld3=54, newworld4=54, hungarian5full=50, entertainer=127, promenade=50, ninth1=55, ninth2=55, ninth3=55, ninth4=55, orpheus=53, elise=127, moon1=127, moon2=127, moon3=127, turca=109, clair=127, et3=103, cello1_1=120, cello1_2=120, cello1_3=120, cello1_4=120, cello1_5=120, cello1_6=120, vnp3_1=116, vnp3_2=116, vnp3_3=116, vnp3_4=116, vnp3_5=116, vnp3_6=116)
 
 if __name__ == '__main__':
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
