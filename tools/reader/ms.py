@@ -71,6 +71,11 @@ def words(G,fonts,gap=1.3):
     for w in o: w.t=w.t.replace('\t',' ').replace('\xa0',' ').strip()
     return [w for w in o if w.t]
 EXACT=0 # この段数までの系では、五線の端から端までぴったりの線だけを小節線とみる
+_W={}
+def wide(p,pg): # MaestroWide の足し文字: ページごとに符号が変わるので、字の幅で見分ける（319=1小節休み、343=16分休符）
+    if (id(p),pg) not in _W: _W[id(p),pg]={chr(c):{319.0:'·',343.0:'Å'}[v] for nm,two,w,dw,u in __import__('draw').Fonts(p,pg).f.values() if nm=='MaestroWide' and min(w)==33 and len(w)<12 for c,v in w.items() if v in(319.0,343.0)}
+    return _W[id(p),pg]
+MA.setdefault('t',MA['?']) # 下に8の付いた低音記号（1オクターブ下げるのは使う側で）
 def read_ms(fn,pages=None):
     # 読み取り結果を道具の版ごとに保存しておき、二度目からは速く読む
     import pickle,hashlib,os
@@ -83,7 +88,7 @@ def read_ms0(fn,pages=None):
     p=PDF(fn); out=[]
     for pn,pg in enumerate(p.pages(),1):
         if pages and pn not in pages: continue
-        G,LN,FL,CV=draw(p,pg); o8=any(g[2]=='Opus' for g in G); G=opus8(G) if o8 else G; CV=CV+[[min(f),max(f)] for f in FL if len(f)>20] if o8 else CV; FL=[f for f in FL if len(f)<=20] if o8 else FL; pm=any(g[2].startswith('PriMus') for g in G); FL=rects(FL,LN) if pm else barrects(FL,LN) if any((g[5] or ' ')[0]=='@' for g in G) else FL; mus=lambda f:f.startswith(('PriMus','Maestro','FinaleMaestro','Leland','Bravura','MScore','Emmentaler')) and 'Text' not in f
+        G,LN,FL,CV=draw(p,pg); G=[tuple(g[:2])+('Maestro',)+tuple(g[3:5])+(wide(p,pg).get(g[5],g[5]),)+tuple(g[6:]) if g[2]=='MaestroWide' else g for g in G]; o8=any(g[2]=='Opus' for g in G); G=opus8(G) if o8 else G; CV=CV+[[min(f),max(f)] for f in FL if len(f)>20] if o8 else CV; FL=[f for f in FL if len(f)<=20] if o8 else FL; pm=any(g[2].startswith('PriMus') for g in G); FL=rects(FL,LN) if pm else barrects(FL,LN) if any((g[5] or ' ')[0]=='@' for g in G) else FL; mus=lambda f:f.startswith(('PriMus','Maestro','FinaleMaestro','Leland','Bravura','MScore','Emmentaler')) and 'Text' not in f
         gl=[];dy=[]
         S0_=[]
         if sum(1 for l in LN if l[4]<.05)>.8*len(LN)>500: LN,FL=bundle(LN,FL); S0_=[0]*10
