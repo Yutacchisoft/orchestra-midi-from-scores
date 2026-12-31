@@ -5,7 +5,7 @@ import os; SC=os.environ.get('SC','sc')
 DEF={'Va':'C3','Vc':'F','Cb':'F','Fg':'F','Cfg':'F','Tb':'F','BTb':'F','A':'C3','T':'C4','B':'F','Tba':'C3','Tbt':'C4','Tbb':'F','Tu':'F'}
 CL=lambda nm:CL_(re.sub(r'(?<=Fl|Ob|Cl|Fg|Hn|Tp)\d$','',nm))
 import re
-CL_=lambda nm:{'Va':['C3','G'],'Vc':['F','C4','G'],'Fg':['F','C4'],'Cb':['F'],'Cfg':['F'],'Hn':['G','F'],'Tb':['C3','C4','F'],'BTb':['F'],'A':['C3','G'],'T':['C4','G'],'Bc':['F'],'S':['G','C1']}.get(nm,[DEF.get(nm,'G')])
+CL_=lambda nm:{'Va':['C3','G'],'Vc':['F','C4','G'],'Fg':['F','C4'],'Cb':['F'],'Cfg':['F'],'Hn':['G','F'],'Tb':['C3','C4','F'],'BTb':['F'],'A':['C3','G'],'T':['C4','G'],'Bc':['F'],'S':['G','C1'],**({'S':['C1'],'sS':['C1'],'A':['C3'],'sA':['C3'],'T':['C4'],'sT':['C4'],'T1':['C4'],'T2':['C4'],'Bs':['F'],'sBs':['F'],'Tb1':['C3','C4'],'Tb2':['C4','C3']} if 'LAYN' in os.environ else {})}.get(nm,[DEF.get(nm,'G')])
 def load(d,a,z,ns):
     out=[]
     for p in range(a,z+1):
@@ -31,7 +31,7 @@ def load(d,a,z,ns):
     return out
 if __name__=='__main__':
     d,k,a,z=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]); names=sys.argv[5].split(','); fix=dict(tuple(map(int,q.split('='))) for q in sys.argv[6:]) # fix: 系の番号=小節数の補正
-    SY=load(d,a,z,len(names)); r_=os.environ.get('SYR'); SY=[x for q in r_.split(',') for x in SY[slice(*map(int,q.split(':')))]] if r_ else SY; W_=__import__('importlib').import_module(os.environ['MOD']).written if os.environ.get('MOD') else None; R=((W_(k) if W_.__code__.co_argcount else W_()) if os.environ.get('MOD') else perform(movements(P+f'dl_{d}/s.pdf')[k-1])); N=len(R.B); n=1; bad=[]
+    SY=load(d,a,z,len(names)); r_=os.environ.get('SYR'); SY=[x for q in r_.split(',') for x in SY[slice(*map(int,q.split(':')))]] if r_ else SY; W_=__import__('importlib').import_module(os.environ['MOD']).written if os.environ.get('MOD') else None; R=((W_(k) if W_.__code__.co_argcount else W_()) if os.environ.get('MOD') else perform(movements(P+f'dl_{d}/s.pdf')[k-1])); N=len(R.B); LO=int(os.environ.get('LO','1')); N=int(os.environ.get('HI',N)); n=LO; bad=[]
     E=defaultdict(list); clef={}
     for q in R.ev:
         p=q.part; p='Fg' if p=='Cfg' and 'Cfg' not in names else p; E[q.bar.no,p].append(q)
@@ -47,11 +47,11 @@ if __name__=='__main__':
     for p_,b_ in (__import__('json').load(open(os.environ['BL'])) if os.environ.get('BL') else {}).items(): # 目で読んだ小節線
         for s in SY:
             if s.page==int(p_): s.bl=[float(x) for x in b_]
-    st=[];n=1
+    st=[];n=LO
     for s in SY: # 系の始まりの小節番号
-        HP=hp(s,[s.x0+6*s.sp]+s.bl); g=st[-1]+len(SY[len(st)-1].bl) if st else 1; c=[(sm(HP,g+o)-.01*abs(o),g+o) for o in range(-3,4) if g+o>=(st[-1]+1 if st else 0)]; st.append(max(c)[1])
+        HP=hp(s,[s.x0+6*s.sp]+s.bl); g=st[-1]+len(SY[len(st)-1].bl) if st else LO; c=[(sm(HP,g+o)-.01*abs(o),g+o) for o in range(-3,4) if g+o>=(st[-1]+1 if st else 0)]; st.append(max(c)[1])
     if os.environ.get('DP'): # 系の始まりの小節番号を、曲全体でいちばん合うように決める（見つけた小節線の数から変えるほど損）
-        best={1:(0,[])}
+        best={LO:(0,[])}
         def refit(s,g,w): # 小節線を w 本に増減して、いちばん合う一致率
             L=[s.bl]
             for _ in range(abs(w-len(s.bl))):
@@ -62,8 +62,10 @@ if __name__=='__main__':
                 L=sorted(q,key=lambda bl:-sm(hp(s,[s.x0+6*s.sp]+bl),g))[:3]
                 if not L: return 0
             return sm(hp(s,[s.x0+6*s.sp]+L[0]),g)
+        FX_=dict(tuple(map(int,q.split('='))) for q in os.environ.get('ST','').split(',') if q)
         for si_,s in enumerate(SY):
-            HP=hp(s,[s.x0+6*s.sp]+s.bl); nb={}; c0=len(s.bl); V={g:sm(HP,g) for g in best}; ok_=max(V.values())>=.93
+            if si_ in FX_: best={g:t for g,t in best.items() if g==FX_[si_]}; assert best,('ST に合う道がない',si_)
+            HP=hp(s,[s.x0+6*s.sp]+s.bl); nb={}; c0=len(s.bl); V={g:sm(HP,g) for g in best}; ok_=max(V.values())>=.93 and si_+1<len(SY) and si_+1 not in FX_
             for g,(v_,path) in best.items():
                 for w in ([c0] if ok_ else range(max(1,c0-3),c0+3)):
                     e=v_+((V[g] if w==c0 else refit(s,g,w))-.03*abs(w-c0))*w
@@ -72,7 +74,7 @@ if __name__=='__main__':
         st=best[N+1][1]
     for q in os.environ.get('ST','').split(','):
         if q: st[int(q.split('=')[0])]=int(q.split('=')[1])
-    st[0]=1; st.append(N+1); bad_=0
+    st[0]=LO; st.append(N+1); bad_=0
     for i,s in enumerate(SY):
         w=st[i+1]-st[i]; L=[s.bl]
         for _ in range(abs(w-len(s.bl))):
@@ -87,21 +89,21 @@ if __name__=='__main__':
         if L[0]!=s.bl: print('  系',i,'p',s.page,'小節',st[i],'線',len(s.bl),'->',w)
         s.bl=L[0] if L else s.bl
         if i==0 and s.bl[0]-s.x0<9*s.sp: s.x0=s.bl[0]-5.5*s.sp
-    print('系',len(SY),'小節',sum(len(s.bl) for s in SY),'/',N,'一致',[round(sm(hp(s,[s.x0+6*s.sp]+s.bl),n0),2) for s,n0 in zip(SY,st)])
-    if sum(len(s.bl) for s in SY)!=N: sys.exit()
+    print('系',len(SY),'小節',sum(len(s.bl) for s in SY),'/',N-LO+1,'一致',[round(sm(hp(s,[s.x0+6*s.sp]+s.bl),n0),2) for s,n0 in zip(SY,st)])
+    if sum(len(s.bl) for s in SY)!=N-LO+1: sys.exit()
     RT=defaultdict(Counter); MS=[]; tot=ok=trem=0; E_all=defaultdict(list)
     for q in R.ev: E_all[q.bar.no].append(q)
     def FIRST(s,i,l,r): return [h for h in s.G[i].H if l+.8*s.sp<h[0]<r-.5*s.sp and h[3]>.93 and h[2]==1][:1] if names[i]!='Tim' else []
-    import json; GEO={};n_=1
+    import json; GEO={};n_=LO
     for s in SY:
         e_=[s.x0+6*s.sp]+s.bl
         for j in range(len(s.bl)): GEO[n_]=(s.page,e_[j],e_[j+1],[g.t for g in s.G],s.sp); n_+=1
-    json.dump(GEO,open(f'sc/{d}_{k}_geo.json','w'))
+    json.dump(GEO,open(f'sc/{d}_{k}_geo'+os.environ.get('TAG','')+'.json','w'))
     for si,s in enumerate(SY):
         x=s.x0+6*s.sp; ed=[x]+s.bl
         for j in range(len(s.bl)):
             for i,nm in enumerate(names):
-                if nm=='Tim': continue
+                if nm in('Tim','BD','Cym','Tri','CB'): continue
                 H=[h for h in s.G[i].H if ed[j]-.3*s.sp<h[0]<ed[j+1]-.2*s.sp]; L=E.get((n,nm),[]); 
                 if not L: continue
                 exp=Counter((lambda t:t[1]*7+t[0])(q.h.let[::1]) for q in L)
@@ -126,5 +128,5 @@ if __name__=='__main__':
                     c=[h for h in H if h not in used and h[3]>.93 and 0<abs(h[1]-e)<=4 and abs(fr(h)-f0)<.09 and not any(g is not h and abs(g[1]-h[1])<=1 and abs(g[0]-h[0])<1.35*s.sp for g in H) and -8<=h[1]<=16]
                     if c: h=min(c,key=lambda h:abs(fr(h)-f0)+.02*abs(h[1]-e)); bad.append((n,nm,s.page,round(ed[j]),round(ed[j+1]),round(s.G[i].t),round(s.sp,1),c0,o0,e,h[1],round(h[0]),h[2],h[3],round(f0,2),round(fr(h),2),str(ex[(e,f0)][0].t-ex[(e,f0)][0].bar.t),[f'{q.part}{q.uid[1]+1}' for q in ex[(e,f0)]]))
             n+=1
-    import json; json.dump(MS,open(f'sc/{d}_{k}_ms.json','w')); json.dump(bad,open(f'sc/{d}_{k}_bad.json','w')); print({('五線内','下','もっと下','上','もっと上')[k_]:round(v[True]/sum(v.values()),3) for k_,v in sorted(RT.items())}); print('略記',trem,end=' '); print('玉',tot,'一致',ok,f'{ok/tot:.3f}','置き換わりの候補',len(bad))
+    import json; json.dump(MS,open(f'sc/{d}_{k}_ms'+os.environ.get('TAG','')+'.json','w')); json.dump(bad,open(f'sc/{d}_{k}_bad'+os.environ.get('TAG','')+'.json','w')); print({('五線内','下','もっと下','上','もっと上')[k_]:round(v[True]/sum(v.values()),3) for k_,v in sorted(RT.items())}); print('略記',trem,end=' '); print('玉',tot,'一致',ok,f'{ok/tot:.3f}','置き換わりの候補',len(bad))
     for b in bad[:int(os.environ.get("NB",60))]: print('  ',b)

@@ -1,5 +1,5 @@
 # ベートーベン第九: 2つの打ち直し版(v=1: IMSLP #929852, v=2: #929853)を読む。raw(v) は読み取り結果を保存して使い回す
-import os,sys,pickle; os.environ['BADOK']='1'; sys.setrecursionlimit(200000)
+import os,sys,pickle; os.environ['BADOK']='1'; os.environ['SAMEX']='1'; sys.setrecursionlimit(200000)
 import ms2; from ms2 import *
 import pms; from pms import P
 pms.OLDHORN=False; D={1:'dl_nin',2:'dl_nin2'}
@@ -10,7 +10,7 @@ def raw(v):
 import dvo; from dvo import fix,pickup
 from pms import perform
 PG2={1:(5,52),2:(53,89),3:(90,105),4:(106,193)} # 2つめの版は楽章が分かれずに読めるので、ページで分ける
-ODD={(1,1,20):[296]} # 小節線と見間違えた所 (版,楽章,ページ): x
+ODD={(1,1,20):[(20,296)],(1,4,121):[(2,373)],(2,4,108):[(2,126),(2,136),(2,166),(2,365)]} # 小節線と見間違えた所 (版,楽章,ページ): (段の数,x)
 KEY=[('b ?♭?asso|B ?basso',-14)]
 def ninpart(l):
     """段の名前 -> (楽器, 実音との差)"""
@@ -41,8 +41,10 @@ def mov(v,k):
     M=raw(v)
     M=M[k-1] if v==1 else [s for s in M[0] if PG2[k][0]<=s.page<=PG2[k][1]]
     for s in M:
-        for x in ODD.get((v,k,s.page),[]):
+        for n,x in ODD.get((v,k,s.page),[]):
+            if (n==2)!=(len(s.S)==2): continue
             q=min(s.bars,key=lambda b:abs(b-x)); assert abs(q-x)<1; s.bars.remove(q); s.bl=[b for b in s.bl if b!=q]
+        if ODD.get((v,k,s.page)) and len(s.S)==2: s.bl=[b for b in s.bl if min(abs(b-x) for x in s.bars)<=.7] # 小節の頭の音の棒を小節線と見間違えると、その音が落ちる
         for j in [j for j,q in enumerate(s.S) if q.n==1][::-1]: # 点線を一線の段と見間違えたもの
             if '' in s.lab and s.lab.index('') in (j,j-1): s.S.pop(j); s.lab.pop(s.lab.index(''))
     return M

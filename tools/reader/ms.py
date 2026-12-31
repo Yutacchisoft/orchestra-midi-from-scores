@@ -1,3 +1,4 @@
+import os
 # MuseScore で打ち直された総譜(SMuFL の記号番号つき) -> notes.build が読む形
 from omr import *
 import statistics,re
@@ -139,6 +140,7 @@ def read_ms0(fn,pages=None):
         for l in H:
             y=round(l[1],1); k=next((q for q in(y,round(y-.1,1),round(y+.1,1)) if q in Y),y); a=Y.setdefault(k,[1e9,-1e9,0]); a[0]=min(a[0],l[0],l[2]);a[1]=max(a[1],l[0],l[2]);a[2]+=abs(l[2]-l[0])
         ys=sorted(([y]+v for y,v in Y.items() if v[2]>.8*(v[1]-v[0]) and v[1]-v[0]>100),reverse=True)
+        if os.environ.get('SAMEX'): VL=[(l[0],min(l[1],l[3]),max(l[1],l[3])) for l in LN if abs(l[0]-l[2])<.05 and abs(l[1]-l[3])>5]; ys=[a for a in ys if any(abs(v[0]-a[1])<1.5 and v[1]-1<=a[0]<=v[2]+1 for v in VL)] # 点線(cresc. のつづき)を五線の1本と見間違えないように、左端に縦線がある線だけにする
         five=[];i=0;st=[]
         dd=Counter(round(a[0]-b[0],1) for a,b in zip(ys,ys[1:])).most_common(1)[0][0] if len(ys)>1 else 2.8
         while i<len(ys):

@@ -16,7 +16,7 @@ for k in sorted(set(a)|set(b)):
 print('記号',sum(map(len,a.values())),sum(map(len,b.values())),'違う',len(W))
 for (n,x,y),v in sorted(W.items()): print(n,'1[',x,'] 2[',y,']',','.join(v))
 def hr(R):
-    u={x:v for v,x in R.uid.items()}; no=lambda t:next((b.no+float((t-b.t)/b.len) for b in R.B if b.t<=t<b.t+b.len),548)
+    u={x:v for v,x in R.uid.items()}; no=lambda t:next((b.no+float((t-b.t)/b.len) for b in R.B if b.t<=t<b.t+b.len),R.B[-1].no+1)
     return {(u[q],s,round(no(p),1),round(no(e),1)) for q,p,e,s in R.hair if q in u}
 x,y=hr(A),hr(B); print('増減',len(x),len(y))
 near=lambda p,Y:any(p[:2]==q[:2] and abs(p[2]-q[2])<1.1 and abs(p[3]-q[3])<2.1 for q in Y)

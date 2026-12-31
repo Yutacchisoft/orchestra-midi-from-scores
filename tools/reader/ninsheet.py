@@ -2,6 +2,9 @@
 import sys,json,os; SH='au' if os.environ.get('AUTO') else 'sh'; from PIL import Image,ImageDraw
 k=int(sys.argv[1]); names=sys.argv[2].split(','); A=json.load(open(f'ninimg/arb{k}.json')); G=json.load(open(f'sc/nin_{k}_geo.json'))
 staff=lambda v:{'Hn1':'Hn1','Hn2':'Hn1','Hn3':'Hn2','Hn4':'Hn2','Tp1':'Tp','Tp2':'Tp','Tb1':'Tb','Tb2':'Tb'}.get(v,v)
+NB_=lambda b:names
+if k==4: import nin4; NB_=nin4.names; staff=None
+def st_(v,b): return nin4.staff4(v,NB_(b)) if k==4 else staff(v)
 def verdict(u,v):
     a,b=u.split(),v.split(); f=lambda L:bool(L) and all(x[-1]=='○' for x in L)
     pc=lambda L:sorted((x.split(':')[0],x.split(':')[1][0],x[-2]) for x in L)
@@ -18,9 +21,11 @@ for q,p,u,v in A:
 json.dump(D,open(f'ninimg/ver{k}.json','w')); print({r:list(D.values()).count(r) for r in(0,1,2)})
 seen=set(); C=[]
 for q,p,u,v in U:
-    i=names.index(staff(q[1])); key=(q[0],i)
+    
+    if st_(q[1],q[0])=='なし': print('段なし',q,u,v); continue
+    i=NB_(q[0]).index(st_(q[1],q[0])); key=(q[0],i)
     if key in seen: continue
-    seen.add(key); page,l,r,tops,sp=G[str(q[0])]; C.append((q,page,l,r,tops[i],sp,[(x[0][1],x[2],x[3]) for x in U if x[0][0]==q[0] and staff(x[0][1])==staff(q[1])]))
+    seen.add(key); page,l,r,tops,sp=G[str(q[0])]; C.append((q,page,l,r,tops[i],sp,[(x[0][1],x[2],x[3]) for x in U if x[0][0]==q[0] and st_(x[0][1],q[0])==st_(q[1],q[0])]))
 W=int(os.environ.get('W','1500')); im=None; n=0; L=[]
 import functools
 @functools.lru_cache(4)

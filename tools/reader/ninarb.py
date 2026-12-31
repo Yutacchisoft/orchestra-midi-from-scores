@@ -7,12 +7,17 @@ def notes(R):
     return D
 if __name__=='__main__':
     k,a,z,names=int(sys.argv[1]),int(sys.argv[2]),int(sys.argv[3]),sys.argv[4].split(',')
-    A,B=rd(1,k),rd(2,k); a_,b_=notes(A),notes(B); G=json.load(open(f'sc/nin_{k}_geo.json')); SY={(s.page,round(g.t)):(s,g) for s in cmpp.load('nin',a,z,len(names)) for g in s.G}
+    if k==4:
+        import nin4; from nin4 import staff4; NB_=nin4.names
+    else: NB_=lambda b:names; staff4=lambda v,N:staff(v)
+    A,B=rd(1,k),rd(2,k); a_,b_=notes(A),notes(B); G=json.load(open(f'sc/nin_{k}_geo.json')); SY={(s.page,round(g.t)):(s,g) for l in (nin4.LAY if k==4 else [(a,z,0,0,' '.join(names))]) for s in cmpp.load('nin',l[0],l[1],len(l[4].split())) for g in s.G}
     NM='C Db D Eb E F Gb G Ab A Bb B'.split(); nm=lambda m:NM[m%12]+str(m//12-1); out=[]
     for q in sorted(set(a_)|set(b_)):
         x,y=a_.get(q,{}),b_.get(q,{}); px={t for t in x}-set(y); py=set(y)-set(x)
         if not px and not py: continue
-        g=G[str(q[0])]; page,l,r,tops,sp=g; i=names.index(staff(q[1])); s,st=SY[page,round(tops[i])]
+        g=G[str(q[0])]; page,l,r,tops,sp=g; names=NB_(q[0]); sf_=staff4(q[1],names)
+        if sf_ not in names: out.append((q,page,'段なし '+str(len(px)),'段なし '+str(len(py)))); continue
+        i=names.index(sf_); s,st=SY[page,round(tops[i])]
         P_=[h for h in st.RW if l-.3*sp<h[0]<r-.2*sp]
         allx=[n for n in A.ev if n.bar.no==q[0]]; lo=min([n.x for n in allx]+[1e9])
         def look(n):
