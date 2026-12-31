@@ -1,0 +1,58 @@
+# リスト「愛の夢」第3番: Kistner の初版(#13549、1850年ごろ)の17〜22ページを見て書き起こし。長さは4分音符=1
+# 小節番号は弱起を1とする。小さい音符の速い所(26・27・61〜63)は書かれた8分音符のまま数える（27は初版では26の続き）。C音記号などは無い
+from pat_src import Mv
+m=Mv(); A=m.A; AB=dict(B='b',E='b',A='b',D='b')
+def a(s): # 5つの8分音符の並び。先に8分休み
+    return ' '.join('r:1/2 '+x.strip()+(' r' if len(x.split())==4 else '') for x in s.split('/'))
+def x(s): return a(s+'/'+s)
+m.K=AB
+A(1,'r:1','! E3:1'); A(2,'C4:3 r:3 | '+x('E4 A4 C5 A4 E4'),'! r:3 C4:3 | A2:1 r:5'); A(3,'C4:3~ C4:2 r:1 | '+x('En4 B4 C5 B4 En4'),'! r:5 C4:1 | G2:1 r:5')
+A(4,'C4:2 r:1 D4:2 r:1 | '+x('E4 An4 C5 An4 E4'),'! r:2 C4:1 r:2 C4:1 | F2:1 r:5'); A(5,'C4:3 r:3 | '+x('Dn4 A4 C5 A4 Dn4'),'! r:3 F3:1 r F3 | B1:1 r:5')
+A(6,'r:6 | '+a('D4 E4 C5 E4 D4/D4 E4 G4 E4 D4'),'! F3:1 G3 A3 C4:2 B3:1 | E2:1 r:2 E3:1 r:2'); A(7,'r:6 | '+a('C4 E4 A4 E4 C4/A3 C4 A4 E4 A3'),'! A3:3 r:2 E3:1 | A2:1 r:2 A1:1 r:2')
+A(8,'r:3 C4:3 | '+x('E4 A4 C5 A4 E4'),'! C4:3 r:3 | A2:1 r:5'); A(9,'C4:3~ C4:2 r:1 | '+x('En4 B4 C5 B4 En4'),'! r:5 C4:1 | G2:1 r:2 Gb2:1 r:2')
+A(10,'C4:2 r:4 | '+a('E4 An4 C5 An4 E4/E4 F4 C5 An4 E4'),'! r:2 C4:1 D4:2 C4:1 | F2:1 r:2 F3+An3:1 r:2'); A(11,'r:6 | '+a('Dn4 A4 F5 C5 A4/A3 B3 F4 Dn4 B3'),'! F4:3 r:2 F3:1 | B2:1 r:2 B1:1 r:2')
+A(12,'r:6 | '+a('B3 D4 G4 E4 D4/D4 E4 G4 E4 D4'),'! F3:1 G3 A3 C4:2 B3:1 | E2:1 r:2 E3:1 r:2'); A(13,'r:11/2 A3:1/2 | '+a('C4 E4 A4 E4 C4/C4 A4 E4 C4'),'! A3:1 r:5 | A2:1 r:2 A1:1 r:2')
+A(14,'r:5/2 G3:1/2 A3:2~ A3:1/2 B3 | '+a('D4 A4 Fb4 D4/D4 A4 Fb4 D4'),'! A3:5/2 r:7/2 | Fb2:1 r:2 D2+Fb3:1 r:2'); A(15,'C4:2 r:7/2 C4:1/2 | '+a('E4 C5 A4 E4 C4/E4 C5 A4 E4'),'A2+E3:1 r:2 A1:1 r:2')
+A(16,'r:5/2 Bn3:1/2 C4:2~ C4:1/2 Dn4 | '+a('F4 C5 A4 F4/F4 C5 A4 F4'),'! C4:5/2 r:7/2 | A2:1 r:2 F2+A3:1 r:2'); A(17,'En4:3 En4:3 | '+x('G4 C5 En5 C5 G4'),'C2+G3:1 r:5')
+A(18,'En4:3 En4:3 | '+x('An4 C5 En5 C5 An4'),'An2+En3+C4:1 r:5'); A(19,'En4:3 Bn3:3 | '+a('G#4 Bn4 En5 Bn4 G#4/En4 G#4 Bn4 G#4 En4'),'En2+Bn2+G#3:1 r:5')
+A(20,'C#4:3 r:2 G#3:1 | '+a('En4 G#4 C#5 G#4 En4/C#4 En4 G#4 En4 C#4'),'En2+G#3:1 r:5'); A(21,'A#3:3 D4:3 | '+a('D#4 F##4 A#4 F##4 D#4/Fb4 A4 D5 A4 Fb4'),'! r:5 Cb4:1 | D#2+F##3:1 r:2 Fb2+A3:1 r:2')
+A(22,'B3:1 r:2 D4:3 | '+a('E4 G4 B4 G4 E4/Fb4 A4 D5 A4 Fb4'),'! r:1 An3 B3 r:2 Cb4:1 | E2+G3:1 r:2 Fb2+A3:1 r:2'); A(23,'B3:1 r:2 Fb4:3 | '+a('E4 G4 B4 G4 E4/A4 B4 Fb5 B4 A4'),'! r:1 An3 B3 r A3 B3 | E2+G3:1 r:2 D2+D3:1 r:2')
+A(24,'r:6','! Fb4:1 E4 D4 Cb4 B3 A3'); A(25,'r:6','! G3:1 r:2 E2:1/2 B2 D3 G3 B3 D4')
+up=['Fb4+A4','E4+G4','A4+D5','G4+B4','D5+Fb5','B4+E5','Fb5+A5','E5+G5','A5+D6','G5+B5']
+hi='D6+Fb6 B5+E6 Fb6+A6 E6+G6 A6+D7 G6+B6 D7+Fb7 B6+E7 D7+Fb7 B6+E7 A6+D7 G6+B6 Fb6+A6 E6+G6 Fb6+A6 E6+G6 D6+Fb6 B5+E6'.split()
+lo='A5+D6 G5+B5 A5+D6 G5+B5 Fb5+A5 E5+G5 D5+Fb5 B4+E5 D5+Fb5 B4+E5 A4+D5 G4+B4'.split(); t='A4+D5 G4+B4'.split()
+A(26,'r:1 '+' '.join(q+':1/2' for q in up+hi+lo[:6]),'Fb4:1/2 E4 r:1 Fb4:1/2 E4 A4 G4 D5 B4 Fb5 E5 A5 G5 D6 B5 Fb6 E6 A6 G6 A6 G6 Fb6 E6 D6 B5 D6 B5 A5 G5 Fb5 E5 Fb5 E5 D5 B4')
+A(27,' '.join(q+':1/2' for q in lo[6:]+t*12)+' r:2 Dn5:1','A4:1/2 G4 A4 G4 Fb4 E4 '+'Fb4 E4 '*12+'r:3')
+m.K=dict(F='#',C='#',G='#',D='#',A='#')
+A(28,'D5:3 D5:3 | '+x('D4 F4 B4 F4 D4'),'B2:1 r:5 | '+x('F3 B3 D4 B3 F3')); A(29,'D5:5 D5:1 | '+x('D4 F##4 C5 F##4 D4'),'A2:1 r:5 | '+x('F##3 C4 D4 C4 F##3'))
+A(30,'D5:2 D5:1 E5:2 D5:1 | '+a('D4 F4 C5 F4 D4/D4 F4 B#4 F4 D4'),'An2:1 r:2 G2:1 r:2 | '+a('F3 C4 D4 C4 F3/F3 B#3 D4 B#3 F3')); A(31,'D5:3 G4:1 r G4 | '+a('D4 E#4 B4 E#4 D4/B3 C4 E#4 C4 B3'),'C2:1 r:5 | '+a('E#3 B3 D4 B3 E#3/C3 E#3 B3 E#3 C3'))
+A(32,'G4:1 A4 B4 D5:2 C5:1 | '+a('C4 E4 F4 E4 C4/E4 F4 A4 F4 E4'),'F2:1 r:5 | '+a('E3 F3 C4 F3 E3/F3 A3 E4 A3 F3')); A(33,'C5:1 B4 G4 F4 r r:1/2 F4 | r:1/2 D4 F4 D4 G4 C##4 D4 r:5/2','r:1/2 B2 F3 B3 E#3 B3 F3 D4 C4 B3 G3 F3')
+A(34,'D5:3 D5:3 | '+a('D4 F4 B4 F4 D4/D4 F##4 C5 F##4 D4'),'B2:1 r:2 A2:1 r:2 | '+a('F3 B3 D4 B3 F3/F##3 C4 D4 C4 F##3')); A(35,'D5:5 D5:1 | '+a('D4 F4 B#4 F4 D4/Eb4 F4 Cn5 F4 Eb4'),'An2:1 r:2 Ab2:1 r:2 | '+a('F3 B#3 D4 B#3 F3/F3 Cn4 Eb4 Cn4 F3'))
+A(36,'D5:2 E5:1 D5:2 E5:1 | '+x('E4 Gn4 Cn5 Gn4 E4'),'Gn2:1 r:5 | '+x('Gn3 Cn4 E4 Cn4 Gn3')); A(37,'Fn5:5 An3+An4:1 | '+a('Fn4 An4 Cn5 An4 Fn4')+' r:3','Gn2:1 r:5 | '+a('An3 Cn4+Dn4 Fn4 Cn4+Dn4 An3')+' r:3')
+A(38,'An3+An4:1 B3+B4 Cn4+Cn5 E4+E5:2 Dn4+Dn5:1','r:1/2 Gn2 Dn3+Fn3 An3 Dn3+Fn3 Gn2 Gn2+Fn3+B3:1 r:2')
+m.K={}; q='C5+F5+Ab5+C6'; z='E5+A5+C6+E6'
+A(39,'C4+G4+C5:1 r:9/2 C5+C6:1/2','C2+E3:1 C5:1/2 E4 G4 C4 E4 G3 C4 E3 G3 C3'); A(40,f'{q}:2~ {q}:1/2 B4+F5+Ab5+B5 {q}:2~ {q}:1/2 D5+F5+Ab5+D6','F2+F3:1 Ab4:1/2 C4 F4 Ab3 C4 F3 Ab3 C3 F3 Ab2')
+A(41,'E5+G5+E6:2~ E5+G5+E6:1/2 D5+G5+D6 C5+G5+C6:1 r:3/2 E5+E6:1/2','C2+C3:1 C5:1/2 E4 G4 C4 E4 G3 C4 E3 G3 C3'); A(42,f'{z}:2~ {z}:1/2 D#5+A5+C6+D#6 {z}:2~ {z}:1/2 F#5+F#6','A1+A2:1 C5:1/2 E4 A4 C4 E4 A3 C4 E3 A3 C3')
+g='G#5+G#6'; A(43,f'{g}:3 {g}:3 | '+x('B4 E5 G#4 B4 E5'),'E2+E3:3 E2+E3:3 | '+x('B3 G#3 E4 B3 G#3')); A(44,f'{g}:11/2 {g}:1/2 | r:1/2 B#4 F#5 G#4 B#4 F#5 G#5 B#4 F#5 G#4 r:1','D#2+D#3:3 r:3 | r:1/2 B#3 G#3 F#4 B#3 G#3 D#3 B#3 G#3 F#4 B#3 G#3')
+A(45,f'{g}:5/2 {g}:1/2 A5+A6:5/2 {g}:1/2 | r:1/2 B4 F#5 G#4 r:1 r:1/2 B4 E#5 G#4 r:1','D2+D3:3 C#2+C#3:3 | '+a('B3 G#3 F#4 B3 G#3/B3 G#3 E#4 B3 G#3')); A(46,f'{g}:3 C#5+C#6:1 r C#5+C#6','F#2:1/2 E3 A#3 A#3 E4 G#4 G#4 E4 A#3 A#3 E3 F#2')
+A(47,'C#5+A5+C#6:1 D#5+A5+B5+D#6 E5+A5+B5+E6 G#5+B5+D#6+G#6:2 F#5+F#6:1','B1:1/2 B2 F#3 A3 C#4 E4 G#4 D#4 B3 A3 D#3 B2'); A(48,'F#5+G#5+B5+F#6:1 E5+E6 C#5+F##5+C#6 B4+G#5+B5 r B4+B5','E2:1/2 B2 E3 G#3 A#3 E4 B3 G#4 E4 B3 G#3 B2')
+A(49,f'{g}:3 {g}:3 | '+a('B4 E5 G#4 B4 E5/B#4 F#5 G#4 B#4 F#5'),'E2+E3:3 D#2+D#3:3 | '+a('B3 G#3 E4 B3 G#3/B#3 G#3 F#4 B#3 G#3')); A(50,f'{g}:6 | r:1/2 B4 E#5 G#4 B4 E#5 Ab5 B4 F5 Ab4 B4 F5','D2+D3:3 r:3 | r:1/2 B3 G#3 E#4 B3 G#3 Db3 B3 Ab3 F4 B3 Ab3')
+A(51,'Ab5+Ab6:3 Ab5+Ab6:3 | '+a('C5 F5 Ab4 C5 F5/Db5 F5 Ab4 Db5 F5'),'C2+C3:3 B1+B2:3 | '+a('C4 Ab3 F4 C4 Ab3/Db4 Ab3 F4 Db4 Ab3'))
+m.K=AB; l1='B1+B2:1 r:5 | r:1/2 A3 Dn4 F4 Dn4 A3 F3 A3 Dn4 F4 Dn4 A3'; l2='E2:1/2 D3 F3 A3 B3 D4 F4 D4 B3 A3 F3 D3'; q='C5+F5+A5+C6'
+A(52,'A5+Dn6+A6:2 G5+G6:1 F5+F6 G4+G5 A4+A5',l1); A(53,q+':3 B4+B5:1 r A5+A6',l2); A(54,'A5+Dn6+A6:3/2 G5+G6:1/2 B5+B6:1/3 A5+A6 G5+G6 F5+F6:1 G4+G5 A4+A5',l1); A(55,q+':3 B4+B5:1 r A5+A6',l2)
+A(56,'A5+Dn6+A6:3/2 G5+G6:1/2 B5+B6 A5+A6 Cb6+Cb7 B5+B6 G6+G7:1 r:1/2 F6+F7','Cb2+Cb3:3 B1+B2:1 r:2 | '+a('A3 Dn4 F4 Dn4 A3/F3 A3 Dn4 A3 F3')); A(57,'E6+E7:1/2 Dn6+Dn7 C6+C7 B5+B6 A5+A6 G5+G6 F5+F6:1 G4+G5 A4+A5','r:6')
+A(58,q+':2 B4+B5:1 E5+A5+B5+E6:2 D5+D6:1',l2); A(59,'G5+B5+D6+G6:2 F5+F6:1 C6+F6+C7:2 B5+B6:1','E2:1/2 D3 F3 A3 B3 D4 A4 F4 D4 A3 F3 D3'); A(60,'F6+G6+B6+D7+F7:6','E2:1/2 B2 D3 G3 B3 D4 G4 B4 D5 G5 B5 D6')
+A(61,'<8 En6:1/2 C6 E6 Cb6 Dn6 B5 D6 An5 C6 A5 Bn5 G5 B5 Gb5 An5 F5 A5 Fb5 G5 E5 F#5 Dn5 F5 D5 En5 C5 E5 Cb5 Dn5 B4 D5 An4 C5 A4 Bn4 G4 B4 Gb4 8> An5 F5 A5 Fb5 G5 E5 F#5 Dn5 F5 Dn5',
+ '<8 G5:1/2 B5 Gb5 An5 F5 A5 En5 G5 E5 Gb5 Dn5 F5 D5 En5 C5 E5 Cb5 Dn5 B4 D5 An4 C5 A4 Bn4 G4 B4 Gb4 An4 F4 A4 8> En5 G5 E5 Gb5 Dn5 F5 D5 En5 C5 E5 Cb5 Dn5 B4 D5 An4 C5 A4 Cb5')
+A(62,'F5:1/2 E5 D5 B4 G4 Dn4 E4 G4 B4 D5 Dn5 F5 E5 G5 B5 D6 Dn6 F6 <8 E5 G5 B5 D6 En6 F6 C6 D6 An5 B5 F#5 G5 En5 F5 C5 D5 8> An5 B5 F#5 G5 En5 F5 C5 D5 An4 B4 F#4 G4 En4 F4 | D5:1/2 r:47/2','G4+B4:1/2 r:47/2')
+A(63,'Dn4:1/2 E4 Fb4 E4 F4 E4 F#4 E4 G4 E4 A4 E4 An4 E4 B4 E4 Bn4 r r:2 E4:1','r:12')
+def c(b,p,n=None): return f'{b}:1 r {p} {n or p} r:2'
+A(64,'C5:3 C5:3 | '+x('C4 E4 A4 E4 C4'),c('A2','E5+A5+C6')); A(65,'C5:4 r:1 C5:1 | '+x('C4 En4 B4 En4 C4'),c('G2','En5+B5+C6')); A(66,'C5:2 C5:1 D5:2 C5:1 | '+x('E4 F4 An4 F4 E4'),c('F2','E5+An5+C6','E5+An5+D6'))
+A(67,'C5:3 F4:1 r F4 | '+a('A3 Dn4 F4 Dn4 A3/A3 B3 Dn4 B3 A3'),c('B1+B2','Dn5+F5+C6','Dn5+F5')); A(68,'F4:1 G4 A4 C5:2 B4:1 | '+a('B3 D4 E4 D4 B3/D4 E4 G4 E4 D4'),'E2+E3:1 r B4+D5 D5+E5+G5 r:2 | r:2 A5:1 C6:2 B5:1')
+A(69,'A4:3 r:2 E4:1 | r:1/2 C4 E4 F4 E4 C4 A3 C4 E4 F4 E4 A4',c('A1+A2','C5+E5+A5')); A(70,'C5:3 C5:3 | '+a('Dn4 E4 A4 E4 C4/C4 E4 A4 E4 C4'),c('A2+E3+C4','E5+A5+C6')); A(71,'C5:4 r:1 C5:1 | '+x('C4 En4 B4 En4 C4'),c('G2+En3+B3','En5+B5+C6'))
+A(72,'C5:2 C5:1 D5:2 C5:1 | '+a('C4 F4 An4 F4 C4/C4 Gb4 An4 Gb4 C4'),'F2+An3:3 E2+Gb3:3'); A(73,'F5:6 | '+a('F4 A4 C5 A4 F4/F4 A4 Bn4 A4 F4'),c('Dn2+F3','A5+C6+F6','A5+Bn5+F6')); A(74,'r:3 B4:3 | '+a('B3 Fb4 A4 Fb4 B3/B3 Fb4 G4 Fb4 B3'),c('D2+Fb3','Fb5+A5+B5','Fb5+G5+B5'))
+A(75,'E5:6 | '+a('E4 Gb4 B4 Gb4 E4/E4 Gb4 An4 Gb4 E4'),c('C2+E3','Gb5+B5+E6','Gb5+An5+E6')); A(76,'r:3 A4:3 | '+a('A3 Dn4 Gb4 Dn4 A3/A3 Dn4 F4 Dn4 A3'),c('Cb2+Dn3','Dn5+Gb5+A5','Dn5+F5+A5')); A(77,'D5:5 C5:1 | '+a('D4 F4 A4 F4 D4/D4 Fb4 A4 Fb4 D4'),c('B1+D3','F5+A5+D6','Fb5+A5+D6'))
+A(78,'C5:2 B4:1 C5:2 B4:1 | '+a('D4 Fb4 G4 Fb4 D4/D4 E4 G4 E4 D4'),'E2:6 | r:3 G3:3'); A(79,'C4+E4+A4:1 r:3/2 C4:1/2 E4 A4 C5 E5 A5 B5','r:1/2 A1 A2 E3 A3 r:7/2')
+A(80,"E5+C6:2 En5+C6:1 F5+C6 Gb5+D6 Gb5+C6","A4+C5:2 G4+B4:1 F4+An4 E4+An4 E4+An4"); A(81,"A5+F6:1 r:5","Dn4+Cb5:1 r:5"); A(82,"D5+B5:2 Dn5+B5:1 E5+B5 Fb5+C6 Fb5+B5","Gb4+B4:2 Fb4+A4:1 E4+G4 D4+G4 D4+G4"); A(83,"Gb5+E6:1 r:5","C4+An4:1 r:5")
+A(84,'C#4+En4+C#5:6','C#2+An3:6'); A(85,'B4:5 C5:1 | F4:4 E4:2 | D4:6','A3:3 G3:3 | E2:6'); A(86,'A4:6 | C4:4 Bn3:1 C4','E3:4 Dn3:1 E3 | A2:6'); A(87,'A4:6 | E4:3 D4:2 C4:1','G3:3 F3:2 E3:1 | A2:6'); A(88,'C4+A4:6','A2+E3:6')
+R,L=m.R,m.L; order=list(range(1,89)); ln=lambda b:{1:1,26:18,27:18,61:24,62:24,63:12}.get(b,6)

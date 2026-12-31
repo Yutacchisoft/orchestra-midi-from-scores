@@ -6,7 +6,7 @@ def read(fn,pages=None):
     p=PDF(fn); OUT=[]
     for n,k in enumerate(p.pages(),1):
         if pages and n not in pages: continue
-        G,LN,FL,CV=draw(p,k); G=[g for g in G if 'Emmentaler' in g[2] and 'Brace' not in g[2]] or [tuple(g[:5])+('@'+NF[g[5]],)+tuple(g[6:]) for g in G if g[2] in('NorfolkStd','EngraverFontSet','FinaleMaestro') and g[5] in NF]; big=max((float(g[4]) for g in G),default=0)
+        G,LN,FL,CV=draw(p,k); G=[g for g in G if 'Emmentaler' in g[2] and 'Brace' not in g[2]] or [tuple(g[:5])+('@'+NF[g[5]],)+tuple(g[6:]) for g in G if g[2] in('NorfolkStd','EngraverFontSet','FinaleMaestro','OpusStd') and g[5] in NF]; big=max((float(g[4]) for g in G),default=0)
         H=[l for l in LN if abs(l[1]-l[3])<.1 and l[2]-l[0]>150]+[(min(a[0] for a in f),(min(a[1] for a in f)+max(a[1] for a in f))/2,max(a[0] for a in f),0) for f in FL if max(a[0] for a in f)-min(a[0] for a in f)>150 and max(a[1] for a in f)-min(a[1] for a in f)<1]
         hl=[]
         for y in sorted({round(l[1],1) for l in H},reverse=True):
