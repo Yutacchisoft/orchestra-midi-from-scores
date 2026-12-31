@@ -1,0 +1,247 @@
+# バッハ 無伴奏チェロ組曲第1番 BWV1007 の書き起こし（旧バッハ全集 第27巻1、1879年）
+# 4分音符=1。[ ]=スラー、T(上)=トリル、m(下)=モルデント、g(..)=前打音、|=同時に鳴る別の声部
+def rep(s): return s+' '+s
+def lines(t,start=1): return {start+i:l.strip() for i,l in enumerate(x for x in t.strip().split('\n'))}
+S16=lambda s:s.replace(' ',':1/4 ',1) if ':' not in s.split()[0] else s
+P={}
+P['c1a']=lines('''
+[G2 D3 B3] A3 B3 D3 B3 D3 *2
+[G2 E3 C4] B3 C4 E3 C4 E3 *2
+[G2 F#3 C4] B3 C4 F#3 C4 F#3 *2
+[G2 G3 B3] A3 B3 G3 B3 G3 [G2 G3 B3] A3 B3 G3 B3 F#3
+[G2 E3 B3] A3 B3 G3 F#3 G3 E3 G3 F#3 G3 B2 D3 C#3 B2
+[C#3 G3 A3] G3 A3 G3 A3 G3 *2
+[F#3 A3 D4] C#4 D4 A3 G3 A3 F#3 A3 G3 A3 D3 F#3 E3 D3
+[E2 B2 G3] F#3 G3 B2 G3 B2 *2
+E2 C#3 D3 E3 D3 C#3 B2 A2 [G3 F#3 E3] D4 C#4 B3 A3 G3
+[F#3 E3 D3] D4 A3 D4 F#3 A3 [D3 E3 F#3] A3 G3 F#3 E3 D3
+G#3 [D3 F3 E3] F3 D3 G#3 D3 B3 [D3 F3 E3] F3 D3 G#3 D3
+[C3 E3 A3] B3 C4 A3 E3 D3 [C3 E3 A3] B3 C4 A3 F#3 E3
+[D#3 F#3 D#3] F#3 A3 F#3 A3 F#3 *2
+[G3 F#3 E3] G3 F#3 G3 A3 F#3 G3 F#3 E3 D3 C3 B2 A2 G2
+[F#2 C3 D3] C3 D3 C3 D3 C3 *2
+[G2 B2 F3] E3 F3 B2 F3 B2 *2
+[G2 C3 E3] D3 E3 C3 E3 C3 *2
+[G2 F#3 C4] B3 C4 F#3 C4 F#3 *2
+[G2 D3 B3] A3 B3 G3 F#3 E3 D3 C3 B2 A2 G2 F#2 E2 D2
+[C#2 A2 E3] F#3 G3 E3 F#3 G3 *2
+[C2 A2 D3] E3 F#3 D3 E3 F#3 *2
+[C2 A2 D3] F#3 [B3 C#4 D4:1/2~] D4:1/4 A2 B2 C3 D3 E3 F#3 G3
+A3 F#3 D3 E3 F#3 G3 A3 B3 C4 A3 F#3 G3 A3 B3 C4 D4
+[Eb4 D4 C#4 D4] [D4 C4 B3 C4] C4 A3 F#3 E3 D3 A2 B2 C3
+[D2 A2 D3] F#3 A3 B3 C4 A3 [B3 G3 D3] C3 B2 G2 A2 B2
+[D2 G2 B2] D3 G3 A3 B3 G3 [C#4 Bb3 A3 Bb3] [Bb3 A3 G#3 A3]
+[A3 G3 F#3] G3 G3 E3 C#3 B2 [A2 C#3 E3] G3 A3 C#4 D4 C#4
+[D4 A3 F#3] E3 F#3 A3 D3 F#3 A2 D3 C#3 B2 A2 G2 F#2 E2
+D2:1/2 [C4:1/4 B3 A3 G3 F#3 E3] D3 [C4 B3 A3 G3 F#3 E3 D3]
+C3 [B3 A3 G3 F#3 E3 D3 C3] B2 [A3 G3 F#3 E3 D3 C3 B2]
+A2 [G3 F#3 E3] F#3 A3 D3 A3 E3 A3 F#3 A3 G3 A3 E3 A3
+F#3 A3 D3 A3 G3 A3 E3 A3 F#3 A3 D3 A3 G3 A3 E3 A3
+F#3 A3 D3 A3 E3 A3 F#3 A3 G3 A3 A3 A3 B3 A3 D3 A3
+A3 A3 B3 A3 C4 A3 D3 A3 B3 A3 C4 A3 D4 A3 B3 A3
+C4 A3 B3 A3 C4 A3 A3 A3 B3 A3 A3 A3 B3 A3 G3 A3
+A3 A3 G3 A3 A3 A3 F#3 A3 G3 A3 F#3 A3 G3 A3 E3 A3
+F#3 A3 D3 E3 F3 D3 F#3 D3 G3 D3 G#3 D3 A3 D3 Bb3 D3
+B3 D3 C4 D3 C#4 D3 D4 D3 Eb4 D3 E4 D3 F4 D3 F#4 D3
+[G4 B3 D3] B3 G4 B3 G4 B3 *2
+[G4 A3 D3] A3 G4 A3 G4 A3 *2
+[F#4 C4 D3] C4 F#4 C4 F#4 C4 *2
+G2+B3+G4:4
+''')
+P['c1b']={0:'B3',**lines('''
+B3:1~ B3:1/4 [A3 G3 F#3] [G3 D3 E3 F#3] [G3 A3 B3 C4] | G2+D3:1 r:3
+[D4 B3 G3 F#3] [G3 E3 D3 C3] [B2 C3 D3 E3] [F#3 G3 A3 B3]
+[C4 A3 G3 F#3] G3 E3 F#3 G3 [A2 D3 F#3 G3] A3 B3 C4 A3
+[B3 G3] [G3 D3] [D3 B2] [B2 G2] G2:3/4 B3:1/4 C4 B3 A3 G3
+[A3 B3 C4] A3 [G3 F#3 G3] A3 D#3:3/4T(E3) C4:1/4 B3 A3 G3 F#3
+[G3 E3] [E3 B2] [B2 G2] [G2 E2] E2:3/4 B2:1/4 E3 G3 F#3 A3
+[G3 F#3 E3] F#3 G3 C#4 [G3 F#3 G3] C#4 [E3 F#3 G3] E3 A2 G3
+F#3:1/2m(E3) D3:1/4 E3 F#3 D3 G3 E3 F#3 D3 F#3 G3 A3 B3 C4 A3
+[B3 D3 G2] D3 B3 G3 A3 F#3 G3 E3 G3 A3 B3 C#4 D4 B3
+[C#4 E3 G2] E3 C#4 A3 B3 D4 C#4 A3 D4 B3 C#4 A3 E4 G3
+F#3:3/4T(G3) D4:1/4 [A3 G3] [F#3 E3] D3 A3 G3 E3 F#3 D3 A3 C3
+B2:3/4T(C3) G3:1/4 [D3 C3] [B2 A2] G2 D3 C3 A2 B2 G2 D3 F#2
+[E2 G2 A2 B2 C#3 D3 E3 F#3 G3 A3 C#4 D4 E4 A3] G4:1/2
+D3 G4 F#4 E4 F#4 D4 A3 D4 [D3 F#3 A3] C4 B3:3/4T(C4) A3:1/4
+G2+D3+B3:3/4 A3:1/4 [G3 F#3 E3] D4 C#4 E4 A3 G3 F#3 D3 A2 C#3
+D2:3/4 A2:1/4 D3 F#3 A3 C#4 D4 A3 F#3 D3 D2:3/4
+A3:1~ A3:1/4 F#3 G3 A3 [D3 E3 F#3] G3 A3 F#3 D3 C3 | D3:1~ D3:1/4 r:11/4
+[B2 D3 G3] F#3 G3 A3 B3 C4 D4 B3 A3 G3 [F3 E3 F3] D4
+E3:1/2T(F#3) g(D3)C3 C4:1/4 A2 B2 C3 D2 C4 B3 C4 D4 B3 C4 A3
+G#3:1/2T(A3) E3 B3:1/4 D3 C3 B2 C3 E3 F#3 G#3 A3 [C4 B3 A3]
+D4:1/2 [B2:1/4 C3] [D3 E3 F3] A2 G#2:3/4T(A2) E3:1/4 B3 D4 C4 B3
+A2+E3+C4:3/4 B3:1/4 A3 G3 F3 E3 F3 D3 Bb3 A3 [Bb3 C4 D4] A3
+[G#3 A3 B3] E3 F3 [D3 C3 B2] C3 E3 A3 B3 B3:3/4T(C4) A3:1/4 | r:3 E3:1
+A2+E3+A3:3/4 B3:1/4 C4 B3 C4 G3 [F#3 G3 A3] E3 D3 C3 B2 A2
+[G2 D3 F#3] C4 B3 A3 G3 A3 B3 C4 D4 E4 D4 E4 F4 D4
+E4:1/2 G3 C3:1/4 D4 C4 B3 [A3 B3 C4] E4 D4:3/4 C4:1/4
+D4:1/2 A3 B2:1/4 [C4 B3 A3] [G3 F#3 E3] G3 B3 D4 C4 B3
+C4:1/2 G3 A2:1/4 [E3 F#3 G3] F#3 [A3 B3 C4] D3 C3 B2 A2
+[G2 D3 F#3] A3 C4 A3 F#3 D3 G2+D3+B3:3/4 D3:1/4 E3 G3 A3 C#4
+D4 [A3 F#3 E3] D3 F3 G3 B3 C4 [G3 E3 D3] C3 E3 A3 C4
+[F#3 A3 C4] E4 D4:3/4 C3:1/4 B2 G3 A2 G2 D2 A2 G3 F#3
+G3 G2 B2 D3 G3 B3 D4 F#4 G4 D4 B3 G3 G2:3/4
+'''),'u':'A3'}
+P['c1c']={0:'G3:1/2',**lines('''
+G3:1/2 D3 G2 [B3:1/4 C4 D4 C4 B3 A3]
+B3:1/2 D3 G2 [G3:1/4 A3 B3:1/2] G3
+E3:1/2 C3 C2 [A3:1/4 B3 C4 B3 A3 G3]
+F#3:1/2 D3 D2 [D3:1/4 E3 F#3 G3 A3 B3]
+[C4 B3 C4] A3 [C4 B3 C4] A3 D3 C4 B3 A3
+[B3 A3 B3] G3 [B3 A3 B3] G3 C3 B3 A3 G3
+[F#3 A3 D4] D3 G3:1/2 B2 D2 F#3
+G2+G3:3/2 [B3:1/4 A3 G3 F#3 E3 D3]
+E4:1/2 C#4 A3 [B3:1/4 C#4] D4 [F#3 E3 D3]
+A2:1/2 D4 C#4T(D4) [B3:1/4 A3] D4 A3 B3 F#3
+[G3 F#3 G3] E3 [G3 F#3 G3] E3 A2 G3 F#3 E3
+[F#3 E3 F#3] D3 [F#3 E3 F#3] D3 G2 F#3 E3 D3
+[D4 C#4 B3 A3] D4:1/2 [C#4:1/4 B3] A3 G3 F#3 E3
+[D3 E3 D3] F#3 [D3 E3 D3] G3 [D3 E3 D3] A3
+[D3 E3 D3] B3 [D3 E3 D3] C#4 [D3 E3 D3] D4
+[G3 F#3 E3 D3 C#3 B2 A2] G3 F#3:3/4T(G3) E3:1/4
+[A3 G3 B3 A3 G3 F#3 E3 D3] A2:1/2 C#3
+D2:2 r:1/2
+A3:1/2 F#3 D3 [E3:1/4 F#3 G3 F#3 E3 D3]
+D4:1/2 F#3 C3 [B2:1/4 C3 D3 C3 B2 A2]
+B2 [G3 A3 B3 C4 B3 A3 G3] F#3:1/2 D4
+B3:1/2 G3 G2 [B3:1/4 A3 C4 B3 A3 G3]
+A3:1/2 F#3 D#3:1/4 [A3 B3 C4 B3 A3 G3 F#3]
+G3:1/2 E3 E2 [G3:1/4 F#3 A3 G3 F#3 E3]
+[F3 E3 F3] A3 [F3 E3 F3] A3 C4 B3 C4 A3
+D#4:1~ D#4:1/4 [C4 B3 A3] [G3 F#3] [A3 D#3]
+G2:1/2 B3 [A3:1/4 G3] [F#3 E3] B2:1/2 D#3
+E2:3/2 [E3:1/4 F#3 G3 A3 B3 C4]
+D4:1/2 F3 B2 [E3:1/4 F3 G3 F3 E3 D3]
+E3:1/2 C3 C2 [C3:1/4 D3 E3 F#3 G3 E3]
+[C#3 G3 A3] G3 A3 G3 C#3 G3 C#3 G3 A3 G3
+[C3 F#3 A3] F#3 A3 F#3 C3 F#3 C3 F#3 A3 F#3
+B2 [D3 E3 F3] G2 [F3 E3 D3] E3 [D4 C4 B3]
+F#3 [A3 B3 C4] D3 [C4 B3 A3] B3:1/2 G2
+C2:1/2 [B3:1/4 A3 C4 B3 A3 G3] D3:1/2 F#3
+[G2 A2 G2] B2 [G2 A2 G2] C3 [G2 A2 G2] D3
+[G2 A2 G2] E3 [G2 A2 G2] F#3 [G2 A2 G2] G3
+[C4 B3 A3 G3 F#3 E3 D3] C4 B3:3/4T(C4) A3:1/4
+[D4 C4 D4] B3 [D4 C4 D4] B3 E3 D4 C4 B3
+[C4 B3 C4] A3 [C4 B3 C4] A3 D3 C4 B3 A3
+B3 A3 B3 G3 C3 B3 A3 G3 D3:1/2 F#3
+G2+G3:2 r:1/2
+'''),'u':'A3:1/2'}
+P['c1d']=lines('''
+B3:1 [C4:3/2 B3:1/2] | G2+D3:1 G2+E3:2
+[F#3 A3 B3] C4 B3:1T(C4) [A3:1/2 G3] | r:1 G2+D3:1 r:1
+D4:1/2 F3 [E3:3/4 D3:1/12 C3 B2 C3:1/2] E3
+F#3 [C4 B3 G3] F#3:1T(G3) [E3:1/2 D3] | r:1 D2+A2:1 r:1
+A3 [F#3 D3 C3] B2:3/4 G2:1/4 [B2 D3 G3 A3]
+B3 [G3 E3 D3] C#3:3/4T(D3) [A2:1/8 B2 C#3:1/4 D3 E3 F#3]
+G3 [C#4 D4 C#4] D4 A3 G3 F#3 [E3 G3] [F#3 D3]
+[A2 D3 E3] C#3 D3:1 D2
+F#3:1/2 E3:1/4 D3 C4:3/2 B3:1/4 A3 | D2+A2:1/2 r:1/2 D2+A2+F#3:3/2 r:1/2
+B3 [F#3 G3 E3] D#3:3/4T(E3) E3:1/4 F#3 G3 A3 B3 | G2+D3:1/4 r:3/4 A2:3/4 r:5/4
+D#3 [A3 B3 C4] B3:1/2T(C4) [A3:1/4 G3] [F#3 E3] [A3 F#3]
+[G3 E3] [F#3 D#3] E3:1 E2
+D3:3/4 [E3:1/8 F3] E3:3/4 F#3:1/4 [G3 A3 B3 C4] | B2:1/2 r:1/2 C2+G2:3/4 r:5/4
+G#2 [D4 C4 B3] C4:3/4 B3:1/4 A3 G3 F#3 E3 | r:1 A2+E3:3/4 r:5/4
+D3:1~ D3:1/4 E3 F#3 G3 [A3 C4] [B3 G3] | r:1/4 B2 C3 A2 B2 r:7/4
+[D3 G3 A3] F#3 G3:1 G2
+''')
+P['c1e']=lines('''
+[G2 D3 B3:1] [A3:1/2 B3:1/4 C4]
+[B3 A3] [G3 F#3] [G3 D3]
+[E3 G3] [C4 A3] [F#3 D4]
+B3:2T(C4) A3:1 | G2+D3:2 D3:1
+[A2 F#3 C4:1] [B3:1/2 C4:1/4 D4]
+[C4 B3] [A3 G3] [F#3 E3]
+[F#3 G3:1/4 A3] G3:1/2 F#3 E3 F#3
+D3:1 A2 D2
+[D3 F#3 A3:1] [G3:1/2 A3:1/4 B3]
+[A3 G3] [F#3 E3] [D3 F#3]
+B2 [D3 G#3 A3] B3 D4
+A2 [D4 C4 B3] C4:1
+[D#3 F#3 A3] C4 B3 A3
+[B3 E3 G2] A3 C4 B3
+[A3 G3 F#3] E3 B2 D#3
+E2:3/2 E3:1/2 D3 C3
+[B2 D3 G3:1] [D3:1/2 E3:1/4 F3]
+[F3 D3] [E3 C3] C2 B2
+[C#3 E3 A3:1] [E3:1/2 F#3:1/4 G3]
+[G3 E3] [F#3 D3] D2 A2
+[D3 F#3 A3] C4 B3 D4
+[E3 G3 B3] D4 C4 E4
+D4 F#3 G3 B2 D2 F#3
+G2+G3:3
+[Bb3 A3 Bb3] D3 Eb3 G2
+F2:1 A3 D3
+[G3 F#3 G3] Bb2 C3 Eb2
+[D2 A2 D3] G3 F#3 A3
+[Bb3 A3 Bb3] D3 Eb3 G2
+F2:1 A3 D3
+[G3 F#3 G3] Bb2 C3 E2
+[D2 G3] F#3:2
+[D3 F#3 A3] C4 Eb4 D4
+[C4 Bb3 A3 Bb3] G3:1
+[C3 E3 G3] Bb3 D4 C4
+[Bb3 A3 G3 A3] F3 Eb3
+D3 F3 [Bb3 A3 Bb3] D3
+Eb3 G3 [Bb3 A3 Bb3] D4
+C4 Eb4 D4 Bb3 F3 A3
+Bb3 F3 D3 F3 Bb2:1
+[B2 D3 F3] Ab3 G3 F3
+[Eb3 G3 C4 D4] Eb4:1
+[A2 C3 Eb3] G3 F3 Eb3
+[D3 F3 Bb3 C4] D4:1
+[F#2 A2 C3] Eb3 D3 C3
+Bb2 D3 [G3 A3 Bb3] G3
+C3 [Bb3 A3 G3] D3 F#3
+G2:3
+''')
+P['c1f']={0:'D3',**lines('''
+G3 [D3 E3] E3 [C3 D3]
+D3' G3' D3' B2 G2 D3
+[G3:1/4 A3 B3:1/2] A3 [A3:1/4 B3 C4:1/2] B3
+[B3:3/2T(C4) A3:1] A3:1/2 | G2+D3:3/2 D3:1 r:1/2
+B3 [F#3 G3] G3 [E3 G3]
+A3 [E3 F#3] F#3 [D3 F#3]
+G3' B3' G3' E3 B2 D3
+[C#3 E3 A3] A2:1 E3:1/2
+[F3 E3] G3 [G3 F3] A3
+[A3 G3] Bb3 [Bb3 A3] G3
+[F3 E3] D3 [A2 D3] C#3
+D3 A2 F#2 D2:1
+[A3 F#3 G3] [G3 E3 F#3]
+[F#3:1/4 G3 A3:1/2] F#3 D3 [C4 B3]
+[B3 G3 A3] [A3 F#3 G3]
+[G3:1/4 A3 B3:1/2] G3 E3 [D4 C4]
+A3 [D4 C4] D3 [C4 B3]
+G3 [C4 B3] C3 [B3 A3]
+[G3 F#3] E3 [B2 E3] D#3
+E3 B2 G2 E2:1 G3:1/2
+A3 [F#3 G3] [C#4:1/4 D4 E4:1/2] F#3
+G3 [E3 F3] [B3:1/4 C4 D4:1/2] E3
+F3 [D3 E3] [A3:1/4 B3 C4:1/2] A3
+[F#3:1/4 G3 A3:1/2] F#3 D3:1 A3:1/2
+[Bb3 A3 C4] [C4 Bb3 D4]
+[D4 C4 Eb4] [Eb4 D4 C4]
+Bb3 [A3 G3] [D3 G3] F#3
+G3 [B2:1/4 C3 D3:1/2] [G2 B2] D3
+G3 [E3:1/4 F3 G3:1/2] [B2 C3] E3
+A3 [F#3:1/4 G3 A3:1/2] [C#3 D3] F#3
+B3 [G3:1/4 A3 B3:1/2] [D#3 E3] C4
+[E3 F#3] D4 [F#3 G3] E4
+[D3 E3:1/4 F#3 G3 A3] [B3:1/2 G3] F#3
+G3 D3 B2 G2:1
+'''),'u':'A3'}
+DEF=dict(c1a='1/4',c1b='1/4',c1c='1/4',c1d='1/4',c1e='1/2',c1f='1/2') # 長さを書いていないときの最初の長さ
+LEN=dict(c1a=lambda b:4,c1b=lambda b:{0:Q(1,4),'u':Q(1,4),16:Q(15,4),32:Q(15,4)}.get(b,4),c1c=lambda b:{0:Q(1,2),'u':Q(1,2),18:Q(5,2),42:Q(5,2)}.get(b,3),
+         c1d=lambda b:3,c1e=lambda b:3,c1f=lambda b:{0:Q(1,2),'u':Q(1,2),12:Q(5,2),34:Q(5,2)}.get(b,3))
+from fractions import Fraction as Q
+import re
+for n,S in P.items():
+    for b,t in S.items():
+        if '*2' in t: t=t.replace('*2',''); t=t+' '+t
+        v=[]
+        for x in t.split('|'):
+            w=x.split(); 
+            if not re.search(r':[\d/]+',w[0]):
+                m=re.match(r"(\[?[A-Gr][#b\d+A-G]*)(.*)$",w[0]); w[0]=m.group(1)+':'+DEF[n]+m.group(2)
+            v.append(' '.join(w))
+        S[b]='|'.join(v)
