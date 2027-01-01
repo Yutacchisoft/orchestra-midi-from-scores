@@ -11,6 +11,7 @@ SM.update({0xe07a:'G',0xe07b:'C',0xe07c:'F',0xf472:'G',0xf473:'C',0xf474:'F',0xe
 SM.update({0xf4be:'H4',0xf4bd:'H2',0xf4bc:'H1',0xe567:'turn'}) # Dorico の Bravura
 # MuseScore 2 の MScore（番号が共通の決まりになる前のもの）
 M2={0x32:'2',0xe09a:'c',0xe100:'R1',0xe101:'R2',0xe102:'R1',0xe103:'R2',0xe107:'R4',0xe109:'R8',0xe10a:'R16',0xe10e:'#',0xe113:'n',0xe114:'b',0xe11a:'bb',0xe127:'dot',0xe12b:'H1',0xe12c:'H2',0xe12d:'H4',0xe171:'tr',0xe17f:'wav',0xe190:'fl1',0xe194:'fl1',0xe191:'fl2',0xe197:'fl2',0xe19a:'C',0xe19c:'F',0xe19e:'G',0xe4a0:'acc',0xe4a1:'acc',0xe4a2:'st',0xe4a3:'st',0xe4a4:'ten',0xe4a5:'ten'}
+M23={**M2,**{0x30+i:str(i) for i in range(10)},0xe1a0:'perc',0xe17a:'brk'} # MuseScore 2.3 の MScore
 DY={0x520:'p',0x521:'m',0x522:'f',0x524:'s',0x525:'z',0x529:'pppp',0x52a:'ppp',0x52b:'pp',0x52c:'mp',0x52d:'mf',0x52f:'ff',0x530:'fff',0x531:'ffff',0x534:'fp',0x535:'fz',0x536:'sf',0x537:'sfp',0x539:'sfz',0x53b:'sffz'}
 MUS=('Leland','Bravura','Emmentaler','MScore','Edwin')
 # Finale の Maestro（文字は Mac の並びを Latin-1 で読んだもの）
@@ -99,6 +100,7 @@ def read_ms0(fn,pages=None):
             g=fd.pop(0); k=g[5]; x=g[0]
             if fd and abs(fd[0][1]-g[1])<1 and 0<fd[0][0]-g[0]<8: h=fd.pop(0); k+=h[5]; x=(x+h[0])/2
             gl.append(Obj(k=k,x=x,y=g[1],s=g[4],c=0))
+        m23=any(g[2]=='MScore' and g[5]=='\ue12d' for g in G)
         for g in G:
             c=ord(g[5][0]) if g[5] else 0
             if g[5] and g[5][0]=='@':
@@ -128,6 +130,9 @@ def read_ms0(fn,pages=None):
                     q=g[4]/4; st_=any(h[2]=='Maestro' and h[5] in('Ï','ú','w') and abs(h[0]+.45*q-g[0])<.42*q and .8*q<abs(h[1]-g[1])<3.2*q for h in G); gl.append(Obj(k='st' if st_ else 'dot',x=g[0],y=g[1],s=g[4],c=c))
                 continue
             if 0xe510<=c<=0xe51f and c!=0xe51a and c!=0xe51b and ('Text' in g[2] or not mus(g[2])): gl.append(Obj(k='8vb' if c in(0xe51c,0xe51d) else '8va',x=g[0],y=g[1],s=g[4],c=c)); continue # MuseScore のオクターブ記号
+            if g[2]=='MScore' and m23:
+                if c in M23: gl.append(Obj(k=M23[c],x=g[0],y=g[1],s=g[4],c=c))
+                continue
             if g[2]=='MScoreRegular':
                 if c in M2: gl.append(Obj(k=M2[c],x=g[0],y=g[1],s=g[4],c=c))
                 continue

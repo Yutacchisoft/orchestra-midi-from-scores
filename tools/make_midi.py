@@ -212,6 +212,7 @@ def swan4(): s = full('tchaikovsky_swan_4', 'Fl Ob Cl Fg Hn Tim Ha So VcS Vn1 Vn
 def swan5(): s = full('tchaikovsky_swan_5', 'Picc Fl Ob Cl Fg Hn Tp Tb Tim Dr Vn1 Vn2 Va Vc Cb', progs=[(0, 'Dr', 48)], bar=4); s.boost = NUTB; s.offbeat = ('Picc',); return s # 初版の印刷譜で確認: ピッコロは「16分2つ＋8分」の形で、長い音が裏に来る
 def swan6(): s = full('tchaikovsky_swan_6', 'Picc Fl Ob Cl Fg Hn Tp Tb Tim Dr Ha Vn1 Vn2 Va Vc Cb', progs=[(0, 'Dr', 48)], bar=4); s.boost = NUTB; return s
 def moldau(): s = full('smetana_moldau', 'Picc Fl Ob Cl Fg Hn Tp Tb Tim Dr Ha Vn1 Vn2 Va Vc Cb', dict(BTb='Tb'), progs=[(0, 'Dr', 48)], bar=3); s.boost = NUTB; s.meters = [(t, n, d) if n == 6 else (t, n // 2, 2) for t, n, d in s.meters]; return s # 8分の6 → 4分の2（農民の結婚）→ 4分の4（月の光）→ 8分の6
+def jupiter(): s = full('holst_jupiter', 'Fl Ob Cl Fg Hn Tp Tb Tu Tim Dr Ha Vn1 Vn2 Va Vc Cb', dict(Picc='Fl', CA='Ob', BCl='Cl', Cfg='Fg', BTb='Tb', TTu='Hn', Gl='Ha'), progs=[(0, 'Dr', 48), (0, 'Ha', 9), (430, 'Ha', 46), (553, 'Ha', 9), (F(1803, 2), 'Ha', 46), (922, 'Ha', 9)], bar=2); s.boost = NUTB; return s # チャンネルは16までなので、ピッコロはフルート、イングリッシュホルンはオーボエ、バスクラリネットはクラリネット、コントラファゴットはファゴット、バストロンボーンはトロンボーン、テナーチューバはホルンと共用。グロッケンは、ハープの休みの間にハープと共用。4分の2と4分の3が入れ替わる
 def ekn1(): return full('ekn1', STR)
 def ekn2(): return full('ekn2', STR, bar=2)
 def ekn3(): return full('ekn3', STR, bar=3)
@@ -331,6 +332,7 @@ Tchaikovsky_Swan_Lake_4_Scene_Odette_and_the_Prince swan4
 Tchaikovsky_Swan_Lake_5_Hungarian_Dance swan5
 Tchaikovsky_Swan_Lake_6_Final_Scene swan6
 Smetana_The_Moldau moldau
+Holst_The_Planets_4_Jupiter jupiter
 Strauss_II_Blue_Danube donau"""
 
 # 曲ごとの音量（コントロール 7。1曲の中では全パート同じ）。聴いた大きさを約 -18 LUFS にそろえる値。組の曲は1つの値
@@ -340,7 +342,7 @@ VOLUME = dict(
     ekn1=95, ekn2=95, ekn3=95, ekn4=95, nocturne=127, maiden=127, jtv=127, camp=111, fig=51,
     hallelujah=60, dies=53, sea11=86, sea12=86, sea13=86, sea21=86, sea22=86, sea23=86, sea31=86,
     sea32=86, sea33=86, sea41=86, sea42=86, sea43=86, fate1=53, fate2=53, fate3=53, fate4=53,
-    walkure=51, elgar=42, carmen_toreador=48, carmen_intermezzo=99, carmen_alcala=115, carmen_fate=65, carmen_aragonaise=62, carmen_habanera=74, carmen_seguidilla=89, carmen_boheme=64, carmen_couplets=59, verdi_dies=38, stars=50, tchaikovsky=65, newworld1=54, newworld2=54, newworld3=54, newworld4=54, hungarian5full=50, entertainer=127, promenade=50, ninth1=55, ninth2=55, ninth3=55, ninth4=55, orpheus=53, elise=127, moon1=127, moon2=127, moon3=127, pat1=127, pat2=127, pat3=127, turca=109, clair=127, et3=103, rev=98, koi=127, fan=122, ero=97, rai=127, kir=127, ama=127, ai=113, gym=127, tra=127, cello1_1=120, cello1_2=120, cello1_3=120, cello1_4=120, cello1_5=120, cello1_6=120, vnp3_1=116, vnp3_2=116, vnp3_3=116, vnp3_4=116, vnp3_5=116, vnp3_6=116, moz40_1=58, moz40_2=58, moz40_3=58, moz40_4=58, nut1=54, nut2=54, nut3=54, nut4=54, nut5=54, nut6=54, nut7=54, nut8=54, swan1=41, swan2=40, swan3=80, swan4=105, swan5=46, swan6=49, moldau=48, donau=55)
+    walkure=51, elgar=42, carmen_toreador=48, carmen_intermezzo=99, carmen_alcala=115, carmen_fate=65, carmen_aragonaise=62, carmen_habanera=74, carmen_seguidilla=89, carmen_boheme=64, carmen_couplets=59, verdi_dies=38, stars=50, tchaikovsky=65, newworld1=54, newworld2=54, newworld3=54, newworld4=54, hungarian5full=50, entertainer=127, promenade=50, ninth1=55, ninth2=55, ninth3=55, ninth4=55, orpheus=53, elise=127, moon1=127, moon2=127, moon3=127, pat1=127, pat2=127, pat3=127, turca=109, clair=127, et3=103, rev=98, koi=127, fan=122, ero=97, rai=127, kir=127, ama=127, ai=113, gym=127, tra=127, cello1_1=120, cello1_2=120, cello1_3=120, cello1_4=120, cello1_5=120, cello1_6=120, vnp3_1=116, vnp3_2=116, vnp3_3=116, vnp3_4=116, vnp3_5=116, vnp3_6=116, moz40_1=58, moz40_2=58, moz40_3=58, moz40_4=58, nut1=54, nut2=54, nut3=54, nut4=54, nut5=54, nut6=54, nut7=54, nut8=54, swan1=41, swan2=40, swan3=80, swan4=105, swan5=46, swan6=49, moldau=48, jupiter=48, donau=55)
 
 if __name__ == '__main__':
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

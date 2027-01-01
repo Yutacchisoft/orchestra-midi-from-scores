@@ -89,7 +89,7 @@ def perform(M,name=part):
                 for x,h in sorted([(h.x,h) for e in E for h in e.h],key=lambda z:(z[0],-z[1].y)):
                     if id(h) in done: continue
                     done.add(id(h))
-                    if pt in('Dr','Tri','Cym','BD'): h.m=h.w=h.nom=60; h.hasacc=False; h.let=(0,4); h.kk={}; continue
+                    if pt in('Dr','Tri','Cym','BD','Tamb'): h.m=h.w=h.nom=60; h.hasacc=False; h.let=(0,4); h.kk={}; continue
                     c=[c for c in clefs if c[0]<x][-1]; l,o=letter(c,h.pos); h.let=(l,o)
                     if h.acc: acc[l,o]=AC[h.acc]
                     h.nom=12*(o+1)+STP[l]+acc.get((l,o),key.get(l,0)); h.w=h.nom+sum(v for j,a,z,v in oct_ if j==i and a<=x<=z); h.m=h.w+tr+(12 if pt=='Hn' and c[1]=='F' and OLDHORN else 0); h.kk=key; h.hasacc=bool(h.acc)
