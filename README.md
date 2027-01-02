@@ -11,7 +11,7 @@
 
 ## How they were made
 
-Claude, Anthropic's AI, read or transcribed public scores from IMSLP. Problems a human listener noticed were fixed too. These are not transcribed by ear, and not reworked from other people's MIDI files.
+An AI read or transcribed public scores from IMSLP. Pieces made up to 2027-01-01 are by Claude, Anthropic's AI; pieces added from 2027-01-02 on are by Muse, Meta's AI. The maker of each piece is listed in the "Made by" column of [CREDITS.md](CREDITS.md). Problems a human listener noticed were fixed too. These are not transcribed by ear, and not reworked from other people's MIDI files.
 
 1. Read the notes out of a typeset score, or transcribe a printed one by eye
 2. Check by program that every bar has the right number of beats
